@@ -1,5 +1,5 @@
 <!doctype html>
-<html <?php language_attributes(); ?>  data-theme="dark">
+<html <?php language_attributes(); ?>  data-theme="light">
 <head>
 	<title>
 		<?php
