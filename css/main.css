@@ -2806,5 +2806,14 @@ textarea,
     transition-duration: 0s !important;
   }
 }
+button.ghost {
+  --pico-background-color: transparent;
+  --pico-border-color: transparent;
+  --pico-box-shadow: none;
+}
+button.ghost:hover {
+  --pico-background-color: transparent;
+  --pico-border-color: transparent;
+}
 
 /*# sourceMappingURL=main.css.map */

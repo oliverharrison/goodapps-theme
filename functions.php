@@ -216,3 +216,25 @@ add_filter( 'wp_revisions_to_keep', 'pico_revisions_to_keep', 10, 2 );
 function pico_revisions_to_keep( $num, $post ) {
 	return 5;
 }
+
+/* Add toggle for light and dark themes */
+add_action('wp_head', 'goodapps_theme_toggle_script', 1);
+function goodapps_theme_toggle_script() {
+    echo "<script>
+        (function() {
+            const saved = localStorage.getItem('theme');
+            if (saved) {
+                document.documentElement.setAttribute('data-theme', saved);
+            }
+        })();
+    </script>\n";
+}
+
+/* Enqueue the script to handle the theme toggle */
+wp_enqueue_script(
+    'theme-toggle',
+    get_stylesheet_directory_uri() . '/js/theme-toggle.js',
+    [],
+    filemtime(get_stylesheet_directory() . '/js/theme-toggle.js'),
+    true // load in footer
+);

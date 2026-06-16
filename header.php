@@ -35,5 +35,8 @@
 					</form>
 				</li>
 			</ul>
+			<button id="theme-toggle" class="ghost" aria-label="Toggle dark/light mode">
+				<span class="theme-icon">☀️</span>
+			</button>
 		</nav>
 	</header>

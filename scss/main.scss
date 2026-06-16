@@ -3,3 +3,13 @@
 );
 
 // Custom Styles
+button.ghost {
+    --pico-background-color: transparent;
+    --pico-border-color: transparent;
+    --pico-box-shadow: none;
+    
+    &:hover {
+        --pico-background-color: transparent;
+        --pico-border-color: transparent;
+    }
+}
