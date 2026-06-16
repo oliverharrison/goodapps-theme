@@ -7,9 +7,14 @@ button.ghost {
     --pico-background-color: transparent;
     --pico-border-color: transparent;
     --pico-box-shadow: none;
-    
+    color: var(--pico-contrast);
+
     &:hover {
         --pico-background-color: transparent;
         --pico-border-color: transparent;
+        color: var(--pico-primary);
     }
 }
+
+[data-theme="light"] .icon-moon { display: none; }
+[data-theme="dark"] .icon-sun { display: none; }
