@@ -2,20 +2,6 @@
   $theme-color: "jade"
 );
 
-// Custom Styles
-button.ghost {
-  --pico-background-color: transparent;
-  --pico-border-color: transparent;
-  --pico-box-shadow: none;
-  color: var(--pico-contrast);
-
-  &:hover {
-    --pico-background-color: transparent;
-    --pico-border-color: transparent;
-    color: var(--pico-primary);
-  }
-}
-
 [data-theme="light"] .icon-moon {
   display: none;
 }
@@ -23,81 +9,127 @@ button.ghost {
   display: none;
 }
 
+/* ======================
+  GOOD APPS GUIDE DESIGN TOKENS
+  ====================== */
 :root {
-  /* =========
-     Brand Colours
-     ========= */
+  /* BRAND */
+  --goodapps-teal: 31, 138, 131; // #1f8a83
+  --goodapps-teal-alt: 23, 105, 99; // #176963
+  --goodapps-coral: 239, 91, 74; // #ef5b4a
+  --goodapps-red: 227, 59, 59; // #e33b3b
+  --goodapps-leaf: 79, 138, 91; // #4f8a5b
+  --goodapps-mustard: 216, 154, 61; // #d89a3d
+  --goodapps-paper: 250, 247, 242; // #faf7f2
+  --goodapps-paper-alt: 241, 237, 231; // #f1ede7
+  --goodapps-ink: 34, 34, 34; // #222222
+  --goodapps-muted: 102, 102, 102; // #666666
 
-  --gag-teal: #1f8a83;
-  --gag-teal-dark: #176963;
-  --gag-coral: #ef5b4a;
-  --gag-red: #e33b3b;
-  --gag-leaf: #4f8a5b;
-  --gag-mustard: #d89a3d;
-  --gag-paper: #faf7f2;
-  --gag-paper-dark: #f1ede7;
-  --gag-ink: #222222;
-  --gag-muted: #666666;
+  /* SEMANTIC COLORS */
+  --color-primary: rgb(var(--goodapps-teal));
+  --color-primary-alt: rgb(var(--goodapps-teal-alt));
+  --color-secondary: rgb(var(--goodapps-mustard));
+  --color-tertiary: rgb(var(--goodapps-coral));
 
-  --color-success: var(--gag-leaf);
-  --color-warning: var(--gag-mustard);
-  --color-highlight: var(--gag-coral);
-  --color-danger: var(--gag-red);
+  --color-accent: rgb(var(--goodapps-red));
+  --color-highlight: rgb(var(--goodapps-leaf));
+  --color-text: rgb(var(--goodapps-ink));
+  --color-text-muted: rgb(var(--goodapps-muted));
+  --color-surface: rgb(var(--goodapps-paper));
+  --color-surface-alt: rgb(var(--goodapps-paper-alt));
+  --color-border: rgb(var(--goodapps-ink) / 0.1);
+  --color-divider: rgb(var(--goodapps-ink) / 0.2);
 
-  /* =========
-     Corners
-     ========= */
+  --color-success: rgb(var(--goodapps-leaf));
+  --color-warning: rgb(var(--goodapps-mustard));
+  --color-danger: rgb(var(--goodapps-red));
 
-  --gag-radius-sm: 8px;
-  --gag-radius: 16px;
-  --gag-radius-lg: 24px;
+  /*** INTERACTION STATES ***/
 
-  /* =========
-     Shadows
-     ========= */
+  /* BASE */
+  --interaction-hover-scale: 1.02;
+  --interaction-active-scale: 0.98;
+  --interaction-press-scale: 0.98;
+  --interaction-press-y: 1px;
 
-  --gag-shadow: 0 2px 6px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.08);
+  /* SURFACE */
+  --interaction-surface-hover: color-mix(
+    in srgb,
+    var(--color-surface) 92%,
+    var(--color-text)
+  );
 
-  /* =========
-     Motion
-     ========= */
+  --interaction-surface-active: color-mix(
+    in srgb,
+    var(--color-surface) 88%,
+    var(--color-text)
+  );
 
-  --gag-fast: 150ms;
-  --gag-normal: 250ms;
-  --gag-slow: 450ms;
-  --gag-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --pico-font-family: "Inter", system-ui, sans-serif;
-  --heading-font: "Fraunces", serif;
-}
+  /* PRIMARY */
+  --interaction-primary-hover: color-mix(
+    in srgb,
+    var(--color-primary) 85%,
+    black
+  );
 
-[data-theme="light"],
-:root:not([data-theme="dark"]) {
-  --pico-background-color: var(--gag-paper);
-  --pico-card-background-color: white;
-  --pico-card-border-color: #ebe5dd;
-  --pico-dropdown-background-color: white;
-  --pico-muted-border-color: #e5ddd3;
-  --pico-color: var(--gag-ink);
-  --pico-muted-color: var(--gag-muted);
-  --pico-primary: var(--gag-teal);
-  --pico-primary-hover: var(--gag-teal-dark);
-  --pico-primary-background: var(--gag-teal);
-  --pico-primary-border: var(--gag-teal);
-  --pico-primary-focus: rgba(31, 138, 131, 0.25);
-  --pico-border-radius: 16px;
-  --pico-box-shadow: var(--gag-shadow);
-}
+  --interaction-primary-active: color-mix(
+    in srgb,
+    var(--color-primary) 75%,
+    black
+  );
 
-/* ==========================================================
-   GOOD APPS GUIDE DESIGN TOKENS
-   ========================================================== */
+  /* OPACITY */
+  --interaction-hover-opacity: 0.85;
+  --interaction-active-opacity: 0.75;
+  --interaction-disabled-opacity: 0.45;
 
-:root {
-  /* ========================================================
-     TYPOGRAPHY
-     ======================================================== */
+  /* FOCUS */
+  --interaction-focus-ring: 0 0 0 var(--focus-ring-width)
+    rgb(var(--goodapps-teal) / 0.25);
 
-  --font-family-body:
+  --interaction-focus-ring-inset: inset 0 0 0 var(--focus-ring-width)
+    rgb(var(--goodapps-teal) / 0.25);
+
+  /* DISABLED */
+  --interaction-disabled-cursor: not-allowed;
+  --interaction-disabled-filter: grayscale(0.2);
+
+  /* MOTION */
+  --interaction-transition: all var(--duration-fast) var(--ease-standard);
+
+  /* BRAND MOTIF */
+  --brand-doodle-opacity: 0.9;
+  --brand-stamp-rotation: -6deg;
+  --brand-card-rotation: -0.5deg;
+
+  /* SHADOWS */
+  --shadow-sm: 0 0.125rem 0.375rem rgb(0 0 0 / 0.05);
+  --shadow-md: 0 0.5rem 1.5rem rgb(0 0 0 / 0.08);
+  --shadow-lg: 0 1rem 2.5rem rgb(0 0 0 / 0.1);
+
+  /* MOTION */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 450ms;
+
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-gentle: ease-in-out;
+
+  /* TRANSITIONS */
+  --transition-standard: all var(--duration-normal) var(--ease-standard);
+  --transition-fast: all var(--duration-fast) var(--ease-standard);
+  --transition-bounce: all var(--duration-normal) var(--ease-bounce);
+
+  /* REDUCED MOTION (use in components) */
+  --motion-safe-transition: var(--transition-standard);
+  --motion-safe-transform: none;
+
+  /* INTERACTION TIMING */
+  --interaction-transition: all var(--duration-fast) var(--ease-standard);
+
+  /* TYPOGRAPHY */
+  --pico-font-family:
     "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
   --font-family-heading: "Fraunces", Georgia, serif;
@@ -108,11 +140,7 @@ button.ghost {
   --line-height-body: 1.6;
   --line-height-heading: 1.2;
 
-  /* ========================================================
-     SPACING SCALE
-     Everything derives from this.
-     ======================================================== */
-
+  /* SPACING SCALE */
   --space-0: 0;
   --space-1: 0.25rem; // 4px
   --space-2: 0.5rem; // 8px
@@ -125,11 +153,7 @@ button.ghost {
   --space-9: 6rem; // 96px
   --space-10: 8rem; // 128px
 
-  /* ========================================================
-     BORDER RADIUS
-     Uses spacing tokens.
-     ======================================================== */
-
+  /* BORDER RADIUS */
   --radius-xs: var(--space-2);
   --radius-sm: var(--space-3);
   --radius-md: var(--space-4);
@@ -139,66 +163,31 @@ button.ghost {
   --radius-pill: 999rem;
   --radius-circle: 50%;
 
-  /* ========================================================
-     BORDERS
-     ======================================================== */
-
+  /* BORDERS */
   --border-width-thin: 1px;
   --border-width-medium: 2px;
   --border-width-thick: 3px;
 
-  /* ========================================================
-     SHADOWS
-     ======================================================== */
-
-  --shadow-sm: 0 0.125rem 0.375rem rgb(0 0 0 / 0.05);
-  --shadow-md: 0 0.5rem 1.5rem rgb(0 0 0 / 0.08);
-  --shadow-lg: 0 1rem 2.5rem rgb(0 0 0 / 0.1);
-
-  /* ========================================================
-     MOTION
-     ======================================================== */
-
-  --duration-fast: 150ms;
-  --duration-normal: 250ms;
-  --duration-slow: 450ms;
-
-  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-gentle: ease-in-out;
-
-  /* ========================================================
-     HOVER EFFECTS
-     ======================================================== */
-
+  /* HOVER EFFECTS */
   --hover-lift: calc(var(--space-2) * -0.5);
   --hover-scale: 1.02;
   --hover-rotation: -1deg;
   --hover-shadow: var(--shadow-md);
 
-  /* ========================================================
-     ICONOGRAPHY
-     ======================================================== */
-
+  /* ICONOGRAPHY */
   --icon-size-xs: var(--space-4);
   --icon-size-sm: var(--space-5);
   --icon-size-md: var(--space-6);
   --icon-size-lg: var(--space-7);
   --icon-size-xl: var(--space-8);
 
-  /* ========================================================
-     LAYOUT WIDTHS
-     ======================================================== */
-
+  /* LAYOUT WIDTHS */
   --container-sm: 40rem;
   --container-md: 60rem;
   --container-lg: 75rem;
   --container-xl: 90rem;
 
-  /* ========================================================
-     COMPONENT SPACING
-     ======================================================== */
-
+  /* COMPONENT SPACING */
   --card-padding: var(--space-5);
   --card-gap: var(--space-4);
   --section-gap: var(--space-8);
@@ -211,49 +200,48 @@ button.ghost {
   --input-padding-inline: var(--space-4);
   --input-padding-block: var(--space-3);
 
-  /* ========================================================
-     SEMANTIC COLOURS
-     ======================================================== */
-
-  --color-primary: var(--gag-teal);
-  --color-highlight: var(--gag-coral);
-  --color-success: var(--gag-leaf);
-  --color-warning: var(--gag-mustard);
-  --color-danger: var(--gag-red);
-  --color-muted: var(--gag-muted);
-
-  /* ========================================================
-     BRAND MOTIF
-     ======================================================== */
-
-  --brand-heart-color: var(--gag-red);
-  --brand-star-color: var(--gag-coral);
-  --brand-doodle-opacity: 0.9;
-  --brand-stamp-rotation: -6deg;
-  --brand-card-rotation: -0.5deg;
-
-  /* ========================================================
-     Z-INDEX
-     ======================================================== */
-
+  /* Z-INDEX */
   --z-dropdown: 100;
   --z-sticky: 200;
   --z-overlay: 500;
   --z-modal: 1000;
   --z-toast: 1100;
 
-  /* ========================================================
-     TRANSITIONS
-     ======================================================== */
-
-  --transition-standard: all var(--duration-normal) var(--ease-standard);
-  --transition-fast: all var(--duration-fast) var(--ease-standard);
-  --transition-bounce: all var(--duration-normal) var(--ease-bounce);
-
-  /* ========================================================
-     ACCESSIBILITY
-     ======================================================== */
-
+  /* ACCESSIBILITY */
   --focus-ring-width: 3px;
   --focus-ring-offset: 2px;
+}
+
+/* ======================
+  THEME OVERRIDES
+  ====================== */
+[data-theme="light"],
+:root:not([data-theme="dark"]) {
+  --pico-background-color: var(--color-surface);
+  --pico-card-background-color: white;
+  --pico-card-border-color: var(--color-surface-alt);
+  --pico-dropdown-background-color: white;
+  --pico-muted-border-color: var(--color-surface-alt);
+  --pico-color: var(--color-text);
+  --pico-muted-color: var(--color-text-muted);
+  --pico-primary: var(--color-primary);
+  --pico-primary-hover: var(--color-primary-alt);
+  --pico-primary-background: var(--color-primary);
+  --pico-primary-border: var(--color-primary);
+  --pico-primary-focus: rgb(var(--goodapps-teal) / 0.25);
+  --pico-border-radius: var(--radius-md);
+  --pico-box-shadow: var(--shadow-md);
+}
+
+button.ghost {
+  --pico-background-color: transparent;
+  --pico-border-color: transparent;
+  --pico-box-shadow: none;
+  color: var(--pico-contrast);
+
+  &:hover {
+    --pico-background-color: transparent;
+    --pico-border-color: transparent;
+    color: var(--pico-primary);
+  }
 }
