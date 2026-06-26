@@ -2806,16 +2806,23 @@ textarea,
     transition-duration: 0s !important;
   }
 }
-[data-theme=light] .icon-moon {
-  display: none;
-}
-
-[data-theme=dark] .icon-sun {
-  display: none;
+:root {
+  /* base motion timing */
+  --motion-fast: 120ms;
+  --motion-base: 180ms;
+  --motion-slow: 260ms;
+  /* easing */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* default stack behaviour (fallbacks) */
+  --stack-1-x: 3px;
+  --stack-1-y: 4px;
+  --stack-2-x: 6px;
+  --stack-2-y: 8px;
+  --card-tilt: 0deg;
 }
 
 /* ======================
-  GOOD APPS GUIDE DESIGN TOKENS
+  TOKENS
   ====================== */
 :root {
   /* BRAND */
@@ -3021,6 +3028,17 @@ textarea,
   --pico-box-shadow: var(--shadow-md);
 }
 
+[data-theme=light] .icon-moon {
+  display: none;
+}
+
+[data-theme=dark] .icon-sun {
+  display: none;
+}
+
+/* ======================
+  BUTTONS
+  ====================== */
 button.ghost {
   --pico-background-color: transparent;
   --pico-border-color: transparent;
@@ -3031,6 +3049,41 @@ button.ghost:hover {
   --pico-background-color: transparent;
   --pico-border-color: transparent;
   color: var(--pico-primary);
+}
+
+.card {
+  transition: transform var(--motion-base) var(--ease-out), box-shadow var(--motion-base) var(--ease-out);
+  position: relative;
+  display: flex;
+  gap: var(--card-gap);
+  padding: var(--card-padding);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transform: translate(var(--micro-x, 0px), var(--micro-y, 0px));
+  transition: transform var(--motion-base) var(--ease-out), box-shadow var(--motion-base) var(--ease-out);
+}
+.card::before, .card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  transition: inherit;
+}
+.card:hover {
+  transform: translateY(var(--hover-lift)) rotate(calc(var(--card-tilt) * 1.2));
+  box-shadow: var(--shadow-lg);
+}
+.card:hover::before {
+  opacity: 1;
+  transform: translate(var(--stack-1-x), var(--stack-1-y));
+}
+.card:hover::after {
+  opacity: 1;
+  transform: translate(var(--stack-2-x), var(--stack-2-y));
 }
 
 /*# sourceMappingURL=main.css.map */

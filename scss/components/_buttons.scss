@@ -1,0 +1,18 @@
+/* ======================
+  BUTTONS
+  ====================== */
+
+button {
+  &.ghost {
+    --pico-background-color: transparent;
+    --pico-border-color: transparent;
+    --pico-box-shadow: none;
+    color: var(--pico-contrast);
+
+    &:hover {
+      --pico-background-color: transparent;
+      --pico-border-color: transparent;
+      color: var(--pico-primary);
+    }
+  }
+}

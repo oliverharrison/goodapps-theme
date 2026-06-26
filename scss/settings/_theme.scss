@@ -1,0 +1,28 @@
+/* ======================
+  THEME OVERRIDES
+  ====================== */
+[data-theme="light"],
+:root:not([data-theme="dark"]) {
+  --pico-background-color: var(--color-surface);
+  --pico-card-background-color: white;
+  --pico-card-border-color: var(--color-surface-alt);
+  --pico-dropdown-background-color: white;
+  --pico-muted-border-color: var(--color-surface-alt);
+  --pico-color: var(--color-text);
+  --pico-muted-color: var(--color-text-muted);
+  --pico-primary: var(--color-primary);
+  --pico-primary-hover: var(--color-primary-alt);
+  --pico-primary-background: var(--color-primary);
+  --pico-primary-border: var(--color-primary);
+  --pico-primary-focus: rgb(var(--goodapps-teal) / 0.25);
+  --pico-border-radius: var(--radius-md);
+  --pico-box-shadow: var(--shadow-md);
+}
+
+[data-theme="light"] .icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .icon-sun {
+  display: none;
+}
