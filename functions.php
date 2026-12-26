@@ -1,5 +1,8 @@
 <?php
 
+/* Apps content type */
+require get_theme_file_path( 'inc/apps.php' );
+
 /* Enqueue compiled styles */
 add_action( 'wp_enqueue_scripts', 'theme_enqueue_styles' );
 function theme_enqueue_styles() {

@@ -1,0 +1,71 @@
+<?php
+/**
+ * Apps: the directory's content type and taxonomies.
+ */
+
+add_action( 'init', 'goodapps_register_apps' );
+function goodapps_register_apps() {
+	// Taxonomies come first so /apps/platform/linux/ is matched before /apps/{app}/.
+	$taxonomies = array(
+		'app_category' => array( 'Categories', 'Category', 'category' ),
+		'app_platform' => array( 'Platforms', 'Platform', 'platform' ),
+		'app_privacy'  => array( 'Privacy labels', 'Privacy label', 'privacy' ),
+	);
+
+	foreach ( $taxonomies as $taxonomy => list( $plural, $singular, $slug ) ) {
+		$is_category = 'app_category' === $taxonomy;
+
+		$args = array(
+			'labels'             => array(
+				'name'          => $plural,
+				'singular_name' => $singular,
+				'add_new_item'  => "Add $singular",
+				'edit_item'     => "Edit $singular",
+				'search_items'  => "Search $plural",
+				'all_items'     => "All $plural",
+			),
+			'hierarchical'       => $is_category,
+			'show_admin_column'  => true,
+			'show_in_rest'       => true,
+			'show_in_quick_edit' => $is_category,
+			'rewrite'            => array(
+				'slug'       => "apps/$slug",
+				'with_front' => false,
+			),
+		);
+
+		// Platforms and privacy labels are set from the versions, not by hand.
+		if ( ! $is_category ) {
+			$args['meta_box_cb']  = false;
+			$args['show_in_menu'] = false;
+		}
+
+		register_taxonomy( $taxonomy, 'app', $args );
+	}
+
+	register_post_type(
+		'app',
+		array(
+			'labels'       => array(
+				'name'          => 'Apps',
+				'singular_name' => 'App',
+				'add_new_item'  => 'Add App',
+				'edit_item'     => 'Edit App',
+				'new_item'      => 'New App',
+				'view_item'     => 'View App',
+				'search_items'  => 'Search Apps',
+				'not_found'     => 'No apps found',
+				'all_items'     => 'All Apps',
+			),
+			'public'       => true,
+			'has_archive'  => 'apps',
+			'show_in_rest' => true,
+			'menu_icon'    => 'dashicons-screenoptions',
+			'supports'     => array( 'title', 'revisions' ),
+			'rewrite'      => array(
+				'slug'       => 'apps',
+				'with_front' => false,
+			),
+		)
+	);
+}
