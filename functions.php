@@ -1,5 +1,8 @@
 <?php
 
+/* Apps content type */
+require get_theme_file_path( 'inc/apps.php' );
+
 /* Enqueue compiled styles */
 add_action( 'wp_enqueue_scripts', 'theme_enqueue_styles' );
 function theme_enqueue_styles() {
@@ -149,12 +152,6 @@ function pico_remove_admin_bar_wp_menu() {
 
 /* Disable Gutenberg */
 add_filter( 'use_block_editor_for_post', '__return_false' );
-
-/* Remove the "post" admin menu */
-add_action( 'admin_menu', 'pico_remove_post_menu' );
-function pico_remove_post_menu() {
-	remove_menu_page('edit.php');
-}
 
 /* Remove Category and Tag Taxonomies */
 add_action('init', function(){
