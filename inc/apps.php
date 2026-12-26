@@ -72,3 +72,37 @@ function goodapps_register_apps() {
 		)
 	);
 }
+
+/**
+ * Copy each version's platforms and privacy label to the app's taxonomies,
+ * so the directory can be filtered by them.
+ */
+add_action( 'acf/save_post', 'goodapps_sync_app_terms', 20 );
+function goodapps_sync_app_terms( $post_id ) {
+	if ( ! is_numeric( $post_id ) || 'app' !== get_post_type( $post_id ) ) {
+		return;
+	}
+
+	$versions  = get_field( 'versions', $post_id ) ?: array();
+	$platforms = array_merge( array(), ...array_map( fn( $version ) => (array) $version['platforms'], $versions ) );
+	$privacy   = array_column( $versions, 'privacy' );
+
+	goodapps_set_terms_from_choices( $post_id, $platforms, 'app_platform', 'field_app_version_platforms' );
+	goodapps_set_terms_from_choices( $post_id, $privacy, 'app_privacy', 'field_app_version_privacy' );
+}
+
+/**
+ * Assign terms by slug, creating any that don't exist yet with the label from the ACF field.
+ */
+function goodapps_set_terms_from_choices( $post_id, $slugs, $taxonomy, $field_key ) {
+	$slugs   = array_unique( array_filter( $slugs ) );
+	$choices = acf_get_field( $field_key )['choices'] ?? array();
+
+	foreach ( $slugs as $slug ) {
+		if ( ! term_exists( $slug, $taxonomy ) ) {
+			wp_insert_term( $choices[ $slug ] ?? $slug, $taxonomy, array( 'slug' => $slug ) );
+		}
+	}
+
+	wp_set_object_terms( $post_id, array_values( $slugs ), $taxonomy );
+}
