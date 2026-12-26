@@ -228,10 +228,13 @@ function goodapps_theme_toggle_script() {
 }
 
 /* Enqueue the script to handle the theme toggle */
-wp_enqueue_script(
-    'theme-toggle',
-    get_stylesheet_directory_uri() . '/js/theme-toggle.js',
-    [],
-    filemtime(get_stylesheet_directory() . '/js/theme-toggle.js'),
-    true // load in footer
-);
+add_action( 'wp_enqueue_scripts', 'goodapps_enqueue_theme_toggle' );
+function goodapps_enqueue_theme_toggle() {
+	wp_enqueue_script(
+		'theme-toggle',
+		get_stylesheet_directory_uri() . '/js/theme-toggle.js',
+		[],
+		filemtime( get_stylesheet_directory() . '/js/theme-toggle.js' ),
+		true // load in footer
+	);
+}

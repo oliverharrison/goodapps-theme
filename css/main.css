@@ -2806,6 +2806,38 @@ textarea,
     transition-duration: 0s !important;
   }
 }
+/* ======================
+  FONTS
+  ====================== */
+/* Paths are relative to css/main.css */
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces-italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
 :root {
   /* base motion timing */
   --motion-fast: 120ms;
@@ -2826,16 +2858,16 @@ textarea,
   ====================== */
 :root {
   /* BRAND */
-  --goodapps-teal: 31, 138, 131;
-  --goodapps-teal-alt: 23, 105, 99;
-  --goodapps-coral: 239, 91, 74;
-  --goodapps-red: 227, 59, 59;
-  --goodapps-leaf: 79, 138, 91;
-  --goodapps-mustard: 216, 154, 61;
-  --goodapps-paper: 250, 247, 242;
-  --goodapps-paper-alt: 241, 237, 231;
-  --goodapps-ink: 34, 34, 34;
-  --goodapps-muted: 102, 102, 102;
+  --goodapps-teal: 31 138 131;
+  --goodapps-teal-alt: 23 105 99;
+  --goodapps-coral: 239 91 74;
+  --goodapps-red: 227 59 59;
+  --goodapps-leaf: 79 138 91;
+  --goodapps-mustard: 216 154 61;
+  --goodapps-paper: 250 247 242;
+  --goodapps-paper-alt: 241 237 231;
+  --goodapps-ink: 34 34 34;
+  --goodapps-muted: 102 102 102;
   /* SEMANTIC COLORS */
   --color-primary: rgb(var(--goodapps-teal));
   --color-primary-alt: rgb(var(--goodapps-teal-alt));
@@ -3034,6 +3066,15 @@ textarea,
 
 [data-theme=dark] .icon-sun {
   display: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  --pico-font-family: var(--font-family-heading);
 }
 
 /* ======================
