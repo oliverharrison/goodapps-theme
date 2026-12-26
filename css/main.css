@@ -2826,16 +2826,16 @@ textarea,
   ====================== */
 :root {
   /* BRAND */
-  --goodapps-teal: 31, 138, 131;
-  --goodapps-teal-alt: 23, 105, 99;
-  --goodapps-coral: 239, 91, 74;
-  --goodapps-red: 227, 59, 59;
-  --goodapps-leaf: 79, 138, 91;
-  --goodapps-mustard: 216, 154, 61;
-  --goodapps-paper: 250, 247, 242;
-  --goodapps-paper-alt: 241, 237, 231;
-  --goodapps-ink: 34, 34, 34;
-  --goodapps-muted: 102, 102, 102;
+  --goodapps-teal: 31 138 131;
+  --goodapps-teal-alt: 23 105 99;
+  --goodapps-coral: 239 91 74;
+  --goodapps-red: 227 59 59;
+  --goodapps-leaf: 79 138 91;
+  --goodapps-mustard: 216 154 61;
+  --goodapps-paper: 250 247 242;
+  --goodapps-paper-alt: 241 237 231;
+  --goodapps-ink: 34 34 34;
+  --goodapps-muted: 102 102 102;
   /* SEMANTIC COLORS */
   --color-primary: rgb(var(--goodapps-teal));
   --color-primary-alt: rgb(var(--goodapps-teal-alt));
