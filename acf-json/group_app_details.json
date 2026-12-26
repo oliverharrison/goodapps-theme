@@ -1,0 +1,275 @@
+{
+    "key": "group_app_details",
+    "title": "App details",
+    "fields": [
+        {
+            "key": "field_app_tagline",
+            "label": "Tagline",
+            "name": "tagline",
+            "type": "text",
+            "instructions": "One short line for the app card."
+        },
+        {
+            "key": "field_app_icon",
+            "label": "Icon",
+            "name": "icon",
+            "type": "image",
+            "return_format": "id",
+            "preview_size": "thumbnail",
+            "library": "all"
+        },
+        {
+            "key": "field_app_developer",
+            "label": "Developer",
+            "name": "developer",
+            "type": "text",
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_app_website",
+            "label": "Website",
+            "name": "website",
+            "type": "url",
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_app_open_source",
+            "label": "Open source",
+            "name": "open_source",
+            "type": "true_false",
+            "ui": 1,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_app_source_url",
+            "label": "Source code",
+            "name": "source_url",
+            "type": "url",
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_app_open_source",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ]
+        },
+        {
+            "key": "field_app_versions",
+            "label": "Versions",
+            "name": "versions",
+            "type": "repeater",
+            "layout": "block",
+            "button_label": "Add version",
+            "min": 1,
+            "collapsed": "field_app_version_platforms",
+            "instructions": "One row per listing. Tick several platforms when they share a listing, privacy label and price.",
+            "sub_fields": [
+                {
+                    "key": "field_app_version_platforms",
+                    "label": "Platforms",
+                    "name": "platforms",
+                    "type": "checkbox",
+                    "required": 1,
+                    "layout": "horizontal",
+                    "return_format": "value",
+                    "choices": {
+                        "ios": "iOS",
+                        "ipados": "iPadOS",
+                        "macos": "macOS",
+                        "linux": "Linux"
+                    },
+                    "parent_repeater": "field_app_versions"
+                },
+                {
+                    "key": "field_app_version_link",
+                    "label": "Link",
+                    "name": "link",
+                    "type": "url",
+                    "instructions": "App Store, Flathub, or the download page.",
+                    "parent_repeater": "field_app_versions"
+                },
+                {
+                    "key": "field_app_version_privacy",
+                    "label": "Privacy label",
+                    "name": "privacy",
+                    "type": "select",
+                    "required": 1,
+                    "default_value": "unknown",
+                    "return_format": "value",
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "not-collected": "Data Not Collected",
+                        "not-linked": "Data Not Linked to You",
+                        "linked": "Data Linked to You",
+                        "unknown": "Unknown"
+                    },
+                    "parent_repeater": "field_app_versions"
+                },
+                {
+                    "key": "field_app_version_privacy_source",
+                    "label": "Privacy label from",
+                    "name": "privacy_source",
+                    "type": "select",
+                    "default_value": "app-store",
+                    "return_format": "value",
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "instructions": "Linux apps and Mac apps outside the App Store have no Apple label.",
+                    "choices": {
+                        "app-store": "App Store label",
+                        "assessment": "Our assessment"
+                    },
+                    "parent_repeater": "field_app_versions"
+                },
+                {
+                    "key": "field_app_version_verified",
+                    "label": "Last verified",
+                    "name": "verified",
+                    "type": "date_picker",
+                    "display_format": "F j, Y",
+                    "return_format": "Y-m-d",
+                    "first_day": 1,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "instructions": "Leave empty until you have checked the label yourself.",
+                    "parent_repeater": "field_app_versions"
+                },
+                {
+                    "key": "field_app_version_purchase",
+                    "label": "Purchase model",
+                    "name": "purchase_model",
+                    "type": "select",
+                    "allow_null": 1,
+                    "return_format": "value",
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "free": "Free",
+                        "freemium": "Freemium",
+                        "one-time": "One-time purchase",
+                        "subscription": "Subscription",
+                        "free-unlock": "Free + one-time unlock"
+                    },
+                    "parent_repeater": "field_app_versions"
+                },
+                {
+                    "key": "field_app_version_tiers",
+                    "label": "In-app purchases",
+                    "name": "tiers",
+                    "type": "repeater",
+                    "layout": "table",
+                    "button_label": "Add purchase",
+                    "sub_fields": [
+                        {
+                            "key": "field_app_tier_name",
+                            "label": "Name",
+                            "name": "name",
+                            "type": "text",
+                            "parent_repeater": "field_app_version_tiers"
+                        },
+                        {
+                            "key": "field_app_tier_type",
+                            "label": "Type",
+                            "name": "type",
+                            "type": "select",
+                            "choices": {
+                                "one-time": "One-time",
+                                "subscription": "Subscription"
+                            },
+                            "return_format": "value",
+                            "parent_repeater": "field_app_version_tiers"
+                        }
+                    ],
+                    "parent_repeater": "field_app_versions"
+                },
+                {
+                    "key": "field_app_version_notes",
+                    "label": "Notes",
+                    "name": "notes",
+                    "type": "textarea",
+                    "rows": 2,
+                    "instructions": "Anything that needs context, e.g. \"sync requires an account\".",
+                    "parent_repeater": "field_app_versions"
+                }
+            ]
+        },
+        {
+            "key": "field_app_review",
+            "label": "Review",
+            "name": "review",
+            "type": "post_object",
+            "post_type": [
+                "post"
+            ],
+            "allow_null": 1,
+            "return_format": "id",
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_app_credit",
+            "label": "Submitted by",
+            "name": "submission_credit",
+            "type": "text",
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "app"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1798312451
+}

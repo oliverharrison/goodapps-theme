@@ -1,6 +1,9 @@
 <?php
 /**
  * Apps: the directory's content type and taxonomies.
+ *
+ * The ACF fields live in acf-json/group_app_details.json. Each app is one entry
+ * with a "versions" repeater, one row per listing (e.g. iOS + iPadOS, macOS, Linux).
  */
 
 add_action( 'init', 'goodapps_register_apps' );
