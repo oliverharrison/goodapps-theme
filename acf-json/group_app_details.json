@@ -154,7 +154,7 @@
                     "name": "verified",
                     "type": "date_picker",
                     "display_format": "F j, Y",
-                    "return_format": "Y-m-d",
+                    "return_format": "j F Y",
                     "first_day": 1,
                     "wrapper": {
                         "width": "50",
@@ -456,5 +456,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1798400871
+    "modified": 1798401163
 }

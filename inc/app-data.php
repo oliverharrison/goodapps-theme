@@ -13,10 +13,17 @@ function goodapps_privacy_labels() {
 	);
 }
 
-/* An app's label: one of the keys above, or empty if it hasn't been checked. */
+/**
+ * An app's overall label: one of the keys above. Empty until every platform has been
+ * checked, so a label never speaks for a version nobody has looked at.
+ */
 function goodapps_app_privacy( $post_id = null ) {
-	$labels = wp_list_pluck( get_the_terms( $post_id ?: get_the_ID(), 'app_privacy' ) ?: array(), 'slug' );
-	return count( $labels ) > 1 ? 'varies' : ( $labels[0] ?? '' );
+	$versions = array_filter( (array) get_field( 'versions', $post_id ?: get_the_ID() ) );
+	$labels   = array_unique( array_map( fn( $version ) => (string) $version['privacy'], $versions ) );
+	if ( ! $labels || in_array( '', $labels, true ) ) {
+		return '';
+	}
+	return count( $labels ) > 1 ? 'varies' : reset( $labels );
 }
 
 function goodapps_privacy_badge( $label ) {
@@ -55,4 +62,121 @@ function goodapps_app_icon( $size = 'thumbnail' ) {
 	$icon = get_field( 'icon' );
 	$id   = is_array( $icon ) ? $icon['ID'] : $icon;
 	return $id ? wp_get_attachment_image( $id, $size, false, array( 'alt' => '' ) ) : '';
+}
+
+function goodapps_purchase_models() {
+	return array(
+		'free'         => array( 'Free', '' ),
+		'freemium'     => array( 'Freemium', 'Free to start, with paid extras' ),
+		'one-time'     => array( 'One-time purchase', 'Pay once and keep it' ),
+		'subscription' => array( 'Subscription', 'Pay monthly or yearly' ),
+		'free-unlock'  => array( 'Free, with a one-time unlock', 'Pay once for the full version' ),
+	);
+}
+
+/* Hearts for a rating out of five. */
+function goodapps_hearts( $rating ) {
+	$rating = (float) $rating;
+	$hearts = '';
+	for ( $i = 1; $i <= 5; $i++ ) {
+		$hearts .= $i <= round( $rating ) ? goodapps_icon( 'heart', 22 ) : str_replace( '<svg ', '<svg opacity="0.25" ', goodapps_icon( 'heart', 22 ) );
+	}
+	return "<span>$hearts <strong>$rating out of 5</strong></span>";
+}
+
+/* The name and icon for a link, based on where it goes. */
+function goodapps_link_details( $url ) {
+	$host  = preg_replace( '/^www\./', '', (string) wp_parse_url( $url, PHP_URL_HOST ) );
+	$known = array(
+		'apps.apple.com' => array( 'App Store', 'ios' ),
+		'flathub.org'    => array( 'Flathub', 'linux' ),
+		'snapcraft.io'   => array( 'Snapcraft', 'linux' ),
+		'github.com'     => array( 'GitHub', 'open-source' ),
+		'gitlab.com'     => array( 'GitLab', 'open-source' ),
+		'codeberg.org'   => array( 'Codeberg', 'open-source' ),
+	);
+	return $known[ $host ] ?? array( $host, 'external' );
+}
+
+/**
+ * Every place to get the app or read more, without repeats: the listings first,
+ * then the source code, the website and any extra links.
+ */
+function goodapps_app_links() {
+	$links = array();
+	$add   = function ( $url, $note, $label = '', $icon = '' ) use ( &$links ) {
+		$key = untrailingslashit( strtok( (string) $url, '?' ) );
+		if ( ! $key ) {
+			return;
+		}
+		list( $name, $default_icon ) = goodapps_link_details( $url );
+		if ( isset( $links[ $key ] ) ) {
+			$links[ $key ]['label'] = $label ?: $links[ $key ]['label'];
+			if ( ! $label ) {
+				$links[ $key ]['note'] = implode( ', ', array_unique( array_filter( array( $links[ $key ]['note'], $note ) ) ) );
+			}
+			return;
+		}
+		$links[ $key ] = array(
+			'url'   => $url,
+			'label' => $label ?: $name,
+			'note'  => $note,
+			'icon'  => $icon ?: $default_icon,
+		);
+	};
+
+	$names = goodapps_platforms();
+	foreach ( (array) get_field( 'versions' ) as $version ) {
+		$platforms = array_intersect_key( $names, array_flip( (array) ( $version['platforms'] ?? array() ) ) );
+		$icon      = array_key_first( $platforms ) ?? '';
+		$add( $version['link'] ?? '', implode( ', ', $platforms ), '', $icon );
+	}
+	$add( get_field( 'source_url' ), 'Source code' );
+	$website = get_field( 'website' );
+	$add( $website, preg_replace( '/^www\./', '', (string) wp_parse_url( (string) $website, PHP_URL_HOST ) ), 'Website', 'external' );
+	foreach ( (array) get_field( 'links' ) as $link ) {
+		if ( $link ) {
+			$add( $link['url'], goodapps_link_details( $link['url'] )[0], $link['label'] );
+		}
+	}
+	return $links;
+}
+
+/* Up to three published apps from the same categories. */
+function goodapps_similar_apps() {
+	$categories = wp_list_pluck( get_the_terms( get_the_ID(), 'app_category' ) ?: array(), 'term_id' );
+	if ( ! $categories ) {
+		return array();
+	}
+	return get_posts(
+		array(
+			'post_type'    => 'app',
+			'numberposts'  => 3,
+			'post__not_in' => array( get_the_ID() ),
+			'tax_query'    => array(
+				array(
+					'taxonomy' => 'app_category',
+					'terms'    => $categories,
+				),
+			),
+		)
+	);
+}
+
+/* Turn a textarea with one point per line into a list. */
+function goodapps_points( $text ) {
+	$points = array_filter( array_map( 'trim', explode( "\n", (string) $text ) ) );
+	return $points ? '<ul><li>' . implode( '</li><li>', array_map( 'esc_html', $points ) ) . '</li></ul>' : '';
+}
+
+/* Print a list of posts as cards, using parts/app-card.php or parts/review-card.php. */
+function goodapps_cards( $posts, $part ) {
+	global $post;
+	echo '<ul class="cards">';
+	foreach ( $posts as $post ) {
+		setup_postdata( $post );
+		get_template_part( "parts/$part" );
+	}
+	echo '</ul>';
+	wp_reset_postdata();
 }

@@ -1,0 +1,195 @@
+/* ======================
+  APP PAGE
+  Main text with details beside it. Reviews and the suggestion form use this too.
+  ====================== */
+.with-aside {
+  display: grid;
+  gap: var(--section-gap) var(--space-6);
+  align-items: start;
+
+  @media (min-width: 62em) {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+  }
+
+  > div > section + section {
+    margin-top: var(--section-gap);
+  }
+
+  > aside {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  > div article,
+  > aside article {
+    font-size: var(--text-card);
+    line-height: 1.5rem;
+  }
+
+  article h2 {
+    font-size: 1.3rem;
+    line-height: 1.6rem;
+  }
+}
+
+nav[aria-label="Breadcrumb"] {
+  margin-bottom: calc(var(--space-2) - var(--section-gap));
+  font-size: var(--text-card);
+  font-weight: 600;
+
+  li {
+    padding-block: 0;
+  }
+
+  li + li::before {
+    content: "/";
+    margin-right: var(--space-2);
+    color: var(--muted);
+  }
+}
+
+// App icon, words, illustration
+@media (min-width: 48em) {
+  main > header:has(> img) {
+    grid-template-columns: auto 1fr auto;
+    align-items: start;
+
+    > svg {
+      align-self: center;
+    }
+  }
+}
+
+main > header > img {
+  width: 6.4rem;
+  height: 6.4rem;
+  border-radius: 1.3rem;
+}
+
+main > header mark {
+  margin-bottom: var(--space-3);
+}
+
+.screenshots {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0 0 var(--space-1);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+
+  li {
+    flex: none;
+    margin: 0;
+    list-style: none;
+    scroll-snap-align: start;
+  }
+
+  img {
+    width: auto;
+    height: 16rem;
+    border: 1px solid var(--border);
+    border-radius: 0.8rem;
+  }
+}
+
+.with-aside .grid article {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+
+  > * {
+    margin: 0;
+  }
+
+  p {
+    color: var(--muted);
+  }
+}
+
+.with-aside article > footer {
+  background: none;
+}
+
+.with-aside article > footer p {
+  margin: 0;
+  color: var(--muted);
+}
+
+strong {
+  color: var(--text);
+}
+
+p > svg,
+dd svg,
+small > svg {
+  vertical-align: middle;
+}
+
+/* AT A GLANCE */
+dl {
+  margin: 0;
+}
+
+dt {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+dd {
+  margin: 0;
+
+  & + dt {
+    margin-top: var(--space-2);
+  }
+}
+
+/* GET THE APP */
+#get {
+  scroll-margin-top: var(--space-3);
+
+  ul {
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    margin: 0;
+    list-style: none;
+
+    & + li {
+      border-top: 1px solid var(--border);
+    }
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding-block: var(--space-2);
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  li:first-child a {
+    padding-top: 0;
+  }
+
+  li:last-child a {
+    padding-bottom: 0;
+  }
+
+  svg {
+    flex: none;
+    color: var(--text);
+  }
+
+  strong {
+    display: block;
+    color: var(--teal);
+  }
+
+  a:hover strong {
+    text-decoration: underline;
+  }
+}
