@@ -30,6 +30,21 @@ function goodapps_logo( $version = 'wide' ) {
 	return goodapps_svg( 'logo', $version, ...$sizes[ $version ], label: get_bloginfo( 'name' ) );
 }
 
+/**
+ * Get an illustration at a given width: "bird", "songbird", "sprig", "sun" or "sparkle".
+ */
+function goodapps_illustration( $name, $width ) {
+	$shapes = array(
+		'bird'     => 390 / 440,
+		'songbird' => 452 / 500,
+		'sprig'    => 215 / 340,
+		'sun'      => 1,
+		'sparkle'  => 1,
+	);
+
+	return goodapps_svg( 'illustrations', $name, $width, round( $width * $shapes[ $name ] ) );
+}
+
 function goodapps_svg( $file, $id, $width, $height, $label = '' ) {
 	$path = "images/$file.svg";
 	$url  = add_query_arg( 'v', filemtime( get_theme_file_path( $path ) ), get_theme_file_uri( $path ) ) . "#$id";
@@ -37,10 +52,11 @@ function goodapps_svg( $file, $id, $width, $height, $label = '' ) {
 
 	// Sizes are in rem, where 1rem is 20px, so images grow with the text.
 	return sprintf(
-		'<svg %s style="width:%srem;height:%srem"><use href="%s"/></svg>',
+		'<svg %s viewBox="0 0 %d %d" style="width:%srem"><use href="%s"/></svg>',
 		$role,
+		$width,
+		$height,
 		$width / 20,
-		$height / 20,
 		esc_url( $url )
 	);
 }

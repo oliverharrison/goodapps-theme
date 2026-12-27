@@ -1,0 +1,242 @@
+@use "../settings/paper" as *;
+
+/* ======================
+  CARDS
+  Pico styles every <article> as a card. These look cut from paper by hand,
+  and in a .cards list they fan out like a hand of cards when pointed at.
+  ====================== */
+@each $cut in 1, 2, 3, 4 {
+  article:nth-of-type(4n + #{$cut}) {
+    --sheet: #{paper($cut, #fffdf7, #e4d6bc)};
+  }
+
+  [data-theme="dark"] article:nth-of-type(4n + #{$cut}) {
+    --sheet: #{paper($cut, #1e554c, #3a7569, 2)};
+  }
+}
+
+article {
+  --pico-block-spacing-vertical: var(--space-3);
+  --pico-block-spacing-horizontal: var(--space-3);
+  margin: 0;
+  border: 1px solid transparent;
+  border-image: var(--sheet) 30 fill / 1.5rem; // keeps the corners in shape at any size
+  background: none;
+  box-shadow: none;
+  filter: var(--sheet-shadow-rest);
+}
+
+.cards {
+  --fan-speed: 0.55s cubic-bezier(0.3, 0.7, 0.3, 1);
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+
+  > li {
+    // Which way this card fans, and the colours behind it
+    --turn: 1;
+    --tilt: calc(var(--turn) * -0.7deg); // js/site.js picks a new one on each hover
+    --back: var(--fan-coral);
+    --middle: var(--fan-mustard);
+    --front: var(--fan-leaf);
+
+    position: relative;
+    display: grid;
+    isolation: isolate;
+    list-style: none;
+
+    &:nth-child(even) {
+      --turn: -1;
+    }
+
+    &:nth-child(3n + 2) {
+      --back: var(--fan-mustard);
+      --middle: var(--fan-leaf);
+      --front: var(--fan-teal);
+    }
+
+    &:nth-child(3n) {
+      --back: var(--fan-leaf);
+      --middle: var(--fan-teal);
+      --front: var(--fan-coral);
+    }
+
+    // Each card is cut differently
+    @for $cut from 1 through 4 {
+      &:nth-child(4n + #{$cut}) {
+        --cut: #{paper($cut, #000)};
+        --card-sheet: #{paper($cut, #fffdf7, #e4d6bc)};
+        --sheet-focus: #{paper($cut, #fffdf7, #017660, 3)};
+
+        [data-theme="dark"] & {
+          --card-sheet: #{paper($cut, #1e554c, #3a7569, 2)};
+          --sheet-focus: #{paper($cut, #1e554c, #ffc24d, 3)};
+        }
+      }
+    }
+  }
+
+  // Four layers: two behind the <li>, one behind the <article>, then its paper.
+  > li::before,
+  > li::after,
+  article::before,
+  article::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transition: transform var(--fan-speed), filter var(--fan-speed);
+  }
+
+  // Tucked just inside the top paper, so nothing shows until the cards fan out
+  > li::before,
+  > li::after,
+  article::before {
+    inset: 3px;
+    mask: var(--cut) center / 100% 100% no-repeat;
+  }
+
+  > li::before {
+    z-index: -2;
+    background: var(--back);
+  }
+
+  > li::after {
+    z-index: -1;
+    background: var(--middle);
+  }
+
+  article {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    border: 0;
+    filter: none;
+    font-size: var(--text-card);
+    line-height: 1.5rem;
+    transition: transform var(--fan-speed);
+
+    &::before {
+      z-index: -2;
+      background: var(--front);
+    }
+
+    &::after {
+      z-index: -1;
+      background: var(--card-sheet) center / 100% 100% no-repeat;
+      filter: var(--sheet-shadow-rest);
+    }
+  }
+
+  article > * {
+    margin: 0;
+  }
+
+  // Set the labels apart from the text above
+  article > header + p + * {
+    margin-top: var(--space-1);
+  }
+
+  // Keep labels lined up along the bottom of each row
+  article > header + p {
+    flex-grow: 1;
+  }
+
+  article > header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--space-2);
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+
+    img {
+      grid-row: span 2;
+      width: 2.8rem;
+      height: 2.8rem;
+      border-radius: 0.6rem;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      font-size: var(--text-label);
+      line-height: 1rem;
+    }
+  }
+
+  h3 {
+    --pico-font-size: 1.2rem;
+    margin: 0;
+    align-self: end;
+  }
+
+  // The whole card is the link
+  h3 a {
+    color: inherit;
+    text-decoration: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  article:has(h3 a:focus-visible)::after {
+    background-image: var(--sheet-focus);
+  }
+}
+
+@mixin fan {
+  &::before {
+    transform: translate(calc(var(--turn) * 0.5rem), 0.3rem) rotate(calc(var(--turn) * 4.5deg));
+  }
+
+  &::after {
+    transform: translate(calc(var(--turn) * 0.25rem), 0.15rem) rotate(calc(var(--turn) * 2.5deg));
+  }
+
+  article {
+    transform: translateY(-0.2rem) rotate(var(--tilt));
+
+    &::before {
+      transform: translate(calc(var(--turn) * -0.3rem), 0.45rem) rotate(calc(var(--turn) * -3deg));
+    }
+
+    &::after {
+      filter: var(--sheet-shadow-lift);
+    }
+  }
+}
+
+@media (hover: hover) {
+  .cards > li:hover {
+    @include fan;
+  }
+}
+
+.cards > li:active {
+  @include fan;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards *,
+  .cards *::before,
+  .cards *::after,
+  .cards > li::before,
+  .cards > li::after {
+    transition: none;
+  }
+}

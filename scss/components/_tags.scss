@@ -1,0 +1,84 @@
+/* ======================
+  PLATFORMS AND PRIVACY LABELS
+  ====================== */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  font-size: var(--text-label);
+  line-height: 1.2rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0.05rem 0.6rem 0.05rem 0.4rem;
+    border-radius: 2rem;
+    background: var(--tag);
+    list-style: none;
+  }
+
+  // Chosen filters, which can be removed
+  li:has(a) {
+    padding: 0;
+    background: none;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 2rem;
+    background: var(--hover);
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  li:last-child a:not([aria-label]) {
+    background: none;
+    color: var(--teal);
+  }
+}
+
+mark {
+  // Labels are light in both themes, so they always use the light icons
+  --light-art: inline;
+  --dark-art: none;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  padding: 0.2rem 0.7rem 0.2rem 0.45rem;
+  border-radius: 2rem;
+  background: var(--card);
+  color: var(--text);
+  font-size: var(--text-label);
+  font-weight: 600;
+  line-height: 1.2rem;
+
+  &[data-privacy="not-collected"] {
+    background: var(--not-collected);
+    color: var(--not-collected-text);
+  }
+
+  &[data-privacy="minimal"] {
+    background: var(--minimal);
+    color: var(--minimal-text);
+  }
+
+  &[data-privacy="transparent"] {
+    background: var(--transparent);
+    color: var(--transparent-text);
+  }
+
+  &[data-privacy="varies"] {
+    background: var(--varies);
+    color: var(--varies-text);
+  }
+}

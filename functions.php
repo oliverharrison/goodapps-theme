@@ -3,6 +3,10 @@
 /* Apps content type */
 require get_theme_file_path( 'inc/apps.php' );
 
+/* The guide */
+require get_theme_file_path( 'inc/app-data.php' );
+require get_theme_file_path( 'inc/guide.php' );
+
 /* Logo, icons and favicon */
 require get_theme_file_path( 'inc/images.php' );
 
