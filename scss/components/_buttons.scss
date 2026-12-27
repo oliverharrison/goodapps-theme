@@ -16,3 +16,8 @@ button {
     }
   }
 }
+
+[data-theme="light"] .icon-moon,
+[data-theme="dark"] .icon-sun {
+  display: none;
+}
