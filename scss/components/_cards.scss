@@ -11,7 +11,7 @@
   }
 
   [data-theme="dark"] article:nth-of-type(4n + #{$cut}) {
-    --sheet: #{paper($cut, #1e554c, #3a7569)};
+    --sheet: #{paper($cut, #1e554c, #3a7569, 2)};
   }
 }
 
@@ -72,7 +72,7 @@ article {
         --sheet-focus: #{paper($cut, #fffdf7, #017660, 3)};
 
         [data-theme="dark"] & {
-          --card-sheet: #{paper($cut, #1e554c, #3a7569)};
+          --card-sheet: #{paper($cut, #1e554c, #3a7569, 2)};
           --sheet-focus: #{paper($cut, #1e554c, #ffc24d, 3)};
         }
       }
