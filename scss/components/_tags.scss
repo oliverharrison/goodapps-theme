@@ -16,15 +16,15 @@
     gap: 0.3rem;
     margin: 0;
     padding: 0.05rem 0.6rem 0.05rem 0.4rem;
-    border: 1px solid var(--border);
     border-radius: 2rem;
+    background: var(--tag);
     list-style: none;
   }
 
   // Chosen filters, which can be removed
   li:has(a) {
     padding: 0;
-    border: 0;
+    background: none;
   }
 
   a {
@@ -46,6 +46,10 @@
 }
 
 mark {
+  // Labels are light in both themes, so they always use the light icons
+  --light-art: inline;
+  --dark-art: none;
+
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -74,6 +78,7 @@ mark {
   }
 
   &[data-privacy="varies"] {
-    box-shadow: inset 0 0 0 1px var(--control-border);
+    background: var(--varies);
+    color: var(--varies-text);
   }
 }

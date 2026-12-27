@@ -1,18 +1,34 @@
+@use "../settings/paper" as *;
+
 /* ======================
   CARDS
-  Pico styles every <article> as a card. These are cut slightly unevenly,
+  Pico styles every <article> as a card. These look cut from paper by hand,
   and in a .cards list they fan out like a hand of cards when pointed at.
   ====================== */
+@each $cut in 1, 2, 3, 4 {
+  article:nth-of-type(4n + #{$cut}) {
+    --sheet: #{paper($cut, #fffdf7, #e4d6bc)};
+  }
+
+  [data-theme="dark"] article:nth-of-type(4n + #{$cut}) {
+    --sheet: #{paper($cut, #1e554c, #3a7569)};
+  }
+}
+
 article {
   --pico-block-spacing-vertical: var(--space-3);
   --pico-block-spacing-horizontal: var(--space-3);
   margin: 0;
-  border: 1px solid var(--border);
-  border-radius: 0.95rem 0.8rem 1.05rem 0.85rem / 0.8rem 1rem 0.85rem 1.05rem;
-  box-shadow: var(--shadow-rest);
+  border: 1px solid transparent;
+  border-image: var(--sheet) 30 fill / 1.5rem; // keeps the corners in shape at any size
+  background: none;
+  box-shadow: none;
+  filter: var(--sheet-shadow-rest);
 }
 
 .cards {
+  --fan-speed: 0.55s cubic-bezier(0.3, 0.7, 0.3, 1);
+
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
   gap: var(--space-3);
@@ -22,6 +38,7 @@ article {
   > li {
     // Which way this card fans, and the colours behind it
     --turn: 1;
+    --tilt: calc(var(--turn) * -0.7deg); // js/site.js picks a new one on each hover
     --back: var(--fan-coral);
     --middle: var(--fan-mustard);
     --front: var(--fan-leaf);
@@ -46,6 +63,20 @@ article {
       --middle: var(--fan-teal);
       --front: var(--fan-coral);
     }
+
+    // Each card is cut differently
+    @for $cut from 1 through 4 {
+      &:nth-child(4n + #{$cut}) {
+        --cut: #{paper($cut, #000)};
+        --card-sheet: #{paper($cut, #fffdf7, #e4d6bc)};
+        --sheet-focus: #{paper($cut, #fffdf7, #017660, 3)};
+
+        [data-theme="dark"] & {
+          --card-sheet: #{paper($cut, #1e554c, #3a7569)};
+          --sheet-focus: #{paper($cut, #1e554c, #ffc24d, 3)};
+        }
+      }
+    }
   }
 
   // Four layers: two behind the <li>, one behind the <article>, then its paper.
@@ -56,8 +87,7 @@ article {
     content: "";
     position: absolute;
     inset: 0;
-    border-radius: 0.95rem 0.8rem 1.05rem 0.85rem / 0.8rem 1rem 0.85rem 1.05rem;
-    transition: transform var(--pico-transition), box-shadow var(--pico-transition);
+    transition: transform var(--fan-speed), filter var(--fan-speed);
   }
 
   // Tucked just inside the top paper, so nothing shows until the cards fan out
@@ -65,6 +95,7 @@ article {
   > li::after,
   article::before {
     inset: 3px;
+    mask: var(--cut) center / 100% 100% no-repeat;
   }
 
   > li::before {
@@ -85,11 +116,10 @@ article {
     align-items: flex-start;
     gap: var(--space-2);
     border: 0;
-    background: none;
-    box-shadow: none;
+    filter: none;
     font-size: var(--text-card);
     line-height: 1.5rem;
-    transition: transform var(--pico-transition);
+    transition: transform var(--fan-speed);
 
     &::before {
       z-index: -2;
@@ -98,15 +128,18 @@ article {
 
     &::after {
       z-index: -1;
-      border: 1px solid var(--border);
-      background: var(--card);
-      box-shadow: var(--shadow-rest);
-      transform: skewY(calc(var(--turn) * -0.25deg));
+      background: var(--card-sheet) center / 100% 100% no-repeat;
+      filter: var(--sheet-shadow-rest);
     }
   }
 
   article > * {
     margin: 0;
+  }
+
+  // Set the labels apart from the text above
+  article > header + p + * {
+    margin-top: var(--space-1);
   }
 
   // Keep labels lined up along the bottom of each row
@@ -173,7 +206,7 @@ article {
   }
 
   article:has(h3 a:focus-visible)::after {
-    border: 0.125rem solid var(--focus);
+    background-image: var(--sheet-focus);
   }
 }
 
@@ -187,15 +220,14 @@ article {
   }
 
   article {
-    transform: translateY(-0.2rem);
+    transform: translateY(-0.2rem) rotate(var(--tilt));
 
     &::before {
       transform: translate(calc(var(--turn) * -0.3rem), 0.45rem) rotate(calc(var(--turn) * -3deg));
     }
 
     &::after {
-      box-shadow: var(--shadow-lift);
-      transform: rotate(calc(var(--turn) * -0.8deg));
+      filter: var(--sheet-shadow-lift);
     }
   }
 }
