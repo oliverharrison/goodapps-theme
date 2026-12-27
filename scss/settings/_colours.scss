@@ -26,6 +26,22 @@
 
   --focus: var(--teal);
 
+  --not-collected: #dcebcb;
+  --not-collected-text: #2a5a2b;
+  --minimal: #fbe3ae;
+  --minimal-text: #6b4300;
+  --transparent: #cfe8f3;
+  --transparent-text: #14506b;
+
+  // The cards that fan out behind a listing
+  --fan-leaf: #9ebd9a;
+  --fan-mustard: #f1c782;
+  --fan-coral: #f89e92;
+  --fan-teal: #6aab99;
+
+  --shadow-rest: 0 1px 3px rgb(58 42 15 / 0.12);
+  --shadow-lift: 0 4px 9px rgb(13 23 18 / 0.46), 0 16px 30px rgb(13 23 18 / 0.34);
+
   // Used inside images/logo.svg
   --logo: #017660;
   --logo-tag: #017660;
@@ -59,6 +75,21 @@
   --coral: #ff7f70;
 
   --focus: var(--mustard);
+
+  --not-collected: #123f28;
+  --not-collected-text: #d5f5c8;
+  --minimal: #664508;
+  --minimal-text: #ffe3a3;
+  --transparent: #123f55;
+  --transparent-text: #cdebfa;
+
+  --fan-leaf: #73b579;
+  --fan-mustard: #c2a54d;
+  --fan-coral: #c27466;
+  --fan-teal: #65baa1;
+
+  --shadow-rest: 0 1px 3px rgb(0 0 0 / 0.35);
+  --shadow-lift: 0 4px 9px rgb(0 0 0 / 0.8), 0 16px 30px rgb(0 0 0 / 0.7);
 
   --logo: #7fe0c0;
   --logo-tag: #7fe0c0;
