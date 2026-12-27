@@ -47,6 +47,11 @@ function goodapps_default_menu( $args ) {
 	$here  = trailingslashit( strtok( $_SERVER['REQUEST_URI'] ?? '/', '?' ) );
 	$items = '';
 	foreach ( $links as $path => $label ) {
+		// Skip pages that haven't been published yet
+		$page = get_page_by_path( trim( $path, '/' ) );
+		if ( '/apps/' !== $path && ( ! $page || 'publish' !== $page->post_status ) ) {
+			continue;
+		}
 		$items .= sprintf(
 			'<li><a href="%s"%s>%s</a></li>',
 			esc_url( home_url( $path ) ),

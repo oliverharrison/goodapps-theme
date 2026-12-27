@@ -1,0 +1,167 @@
+/* ======================
+  HOMEPAGE, REVIEWS AND WRITTEN PAGES
+  ====================== */
+
+// A heading with a link beside it
+main > section > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  margin-bottom: var(--space-4);
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.grid p {
+  color: var(--muted);
+}
+
+.grid svg + h3,
+.paper svg + h2,
+main > header svg + h1 {
+  margin-top: var(--space-2);
+}
+
+h1 em {
+  position: relative;
+  color: var(--teal);
+  white-space: nowrap;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto -0.02em -0.12em;
+    height: 0.26em;
+    background: var(--coral);
+    mask: url("../images/underline.svg") center / 100% 100% no-repeat;
+  }
+}
+
+// Strips of tape hold up the paper on the homepage
+.taped {
+  > div::before,
+  > div::after {
+    content: "";
+    position: absolute;
+    width: 5.9rem;
+    height: 1.45rem;
+    background: var(--mustard);
+    opacity: 0.75;
+    mask: url("../images/tape.svg") center / 100% 100% no-repeat;
+  }
+
+  > div::before {
+    top: 0.6rem;
+    left: -1.4rem;
+    rotate: -38deg;
+  }
+
+  > div::after {
+    top: 0.6rem;
+    right: -1.4rem;
+    rotate: 36deg;
+  }
+
+  // The sun sits behind the bird
+  > svg:last-child {
+    position: absolute;
+    top: 1.8rem;
+    right: 3.2rem;
+    z-index: -1;
+  }
+
+  @media (min-width: 48em) {
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+    padding-block: var(--space-4);
+
+    > svg:not(:last-child) {
+      justify-self: start;
+    }
+  }
+
+  @media (max-width: 61.99em) {
+    > svg:last-child {
+      display: none;
+    }
+  }
+}
+
+// Reading width for long text
+.prose {
+  max-width: 36rem;
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  > * + :is(h2, h3) {
+    margin-top: var(--space-6);
+  }
+
+  blockquote {
+    border-color: var(--coral);
+    font: 700 1.3rem/1.8rem var(--font-heading);
+
+    > :last-child {
+      margin: 0;
+    }
+  }
+}
+
+// Lists where each item has an icon, a heading and a line of text
+.with-icons,
+.with-aside > aside > ol {
+  display: grid;
+  gap: var(--space-3) var(--space-6);
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  h3,
+  p {
+    margin: 0;
+  }
+
+  p {
+    color: var(--muted);
+    font-size: var(--text-card);
+    line-height: 1.5rem;
+  }
+}
+
+.with-aside > aside > h2 {
+  margin: 0;
+}
+
+[role="status"],
+[role="alert"] {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-uneven);
+  background: var(--hover);
+}
+
+[role="alert"] {
+  border-left: 0.25rem solid var(--coral);
+}
+
+form fieldset label {
+  display: inline-block;
+  margin-right: var(--space-3);
+}
+
+#filters fieldset label {
+  display: block;
+  margin-right: 0;
+}

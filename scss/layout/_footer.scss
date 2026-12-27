@@ -15,6 +15,7 @@ body > footer {
   }
 
   nav {
+    --pico-nav-element-spacing-horizontal: 0rem;
     display: block;
     flex: 1 1 15rem;
   }
@@ -28,6 +29,7 @@ body > footer {
     flex-wrap: wrap;
     gap: 0 var(--space-3);
     margin: 0;
+    padding: 0;
   }
 
   li {

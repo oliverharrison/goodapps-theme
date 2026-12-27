@@ -1,28 +1,50 @@
-<?php get_header(); ?>
-	<main id="content" class="container">
-		<?php
-		if ( have_posts() ) {
-			if ( is_home() && ! is_front_page() ) {
-				?>
-				<article>
-					<header>
-						<h1><?php single_post_title(); ?></h1>
-					</header>
-					<?php the_content(); ?>
-					<footer>
-						<?php the_tags(); ?>
-					</footer>
-				</article>
+<?php
+/**
+ * The reviews page, plus any other list of posts, such as search results.
+ */
+get_header();
+?>
+<main id="content" class="container">
+	<header>
+		<div>
+			<?php if ( is_home() ) { ?>
+				<?php echo goodapps_icon( 'review', 56 ); ?>
+				<h1>Reviews</h1>
+				<p>Longer looks at the apps in the guide.</p>
+			<?php } elseif ( is_search() ) { ?>
+				<h1>Search results</h1>
+				<p>For “<?php echo get_search_query(); ?>”</p>
+			<?php } else { ?>
+				<h1><?php echo wp_kses_post( preg_replace( '/^[^:]+: /', '', get_the_archive_title() ) ); ?></h1>
+			<?php } ?>
+		</div>
+		<?php echo goodapps_illustration( 'sun', 180 ); ?>
+	</header>
+
+	<section aria-label="Results">
+		<?php if ( have_posts() ) { ?>
+			<ul class="cards">
 				<?php
-			};
-			while ( have_posts() ) {
-				the_post();
-				get_template_part( 'content', get_post_type() );
-			};
+				while ( have_posts() ) {
+					the_post();
+					get_template_part( 'app' === get_post_type() ? 'parts/app-card' : 'parts/review-card' );
+				}
+				?>
+			</ul>
+			<?php
+			the_posts_pagination(
+				array(
+					'type'               => 'list',
+					'prev_text'          => 'Previous',
+					'next_text'          => 'Next',
+					'screen_reader_text' => 'Pages',
+				)
+			);
 		} else {
-			get_template_part( 'content', 'none' );
-		};
-		?>
-	</main>
+			?>
+			<p>Nothing here yet. <a href="<?php echo esc_url( get_post_type_archive_link( 'app' ) ); ?>">Have a look at the guide</a>.</p>
+		<?php } ?>
+	</section>
+</main>
 <?php
 get_footer();

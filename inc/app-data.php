@@ -180,3 +180,13 @@ function goodapps_cards( $posts, $part ) {
 	echo '</ul>';
 	wp_reset_postdata();
 }
+
+/* [privacy_labels] shows all four labels and what they mean, for the Method page. */
+add_shortcode( 'privacy_labels', 'goodapps_privacy_labels_shortcode' );
+function goodapps_privacy_labels_shortcode() {
+	$items = '';
+	foreach ( goodapps_privacy_labels() as $slug => list( $name, $meaning ) ) {
+		$items .= sprintf( '<li>%s<div><h3>%s</h3><p>%s</p></div></li>', goodapps_icon( $slug, 44 ), esc_html( $name ), esc_html( $meaning ) );
+	}
+	return "<ul class=\"with-icons\">$items</ul>";
+}
