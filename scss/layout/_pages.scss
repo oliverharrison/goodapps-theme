@@ -49,26 +49,29 @@ body {
 
 // The homepage paper, the only one with two drawings: the songbird and the sun
 main > header:has(> svg + svg) {
-  // The sun sits behind the bird
+  > svg {
+    grid-area: 2 / 1;
+  }
+
+  // The sun sits above the bird, at the top right
   > svg:last-child {
-    position: absolute;
-    top: 1.8rem;
-    right: 3.2rem;
     z-index: -1;
+    place-self: start end;
+    width: clamp(3rem, 9vw, 6rem);
+    margin-top: min(0px, 9vw - 3.5rem); // lifts it clear of the wing on phones
+    height: auto;
   }
 
   @media (min-width: 48em) {
     grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
     padding-block: var(--space-4);
 
+    > svg {
+      grid-area: 1 / 2;
+    }
+
     > svg:not(:last-child) {
       justify-self: start;
-    }
-  }
-
-  @media (max-width: 61.99em) {
-    > svg:last-child {
-      display: none;
     }
   }
 }
