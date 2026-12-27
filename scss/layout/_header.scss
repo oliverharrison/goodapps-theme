@@ -17,7 +17,7 @@ body > header {
     font-size: var(--text-card);
   }
 
-  ul {
+  nav > #menu {
     margin: 0 0 0 auto;
     gap: var(--space-1);
   }
@@ -97,7 +97,7 @@ body > header {
       order: 1;
     }
 
-    ul {
+    nav > #menu {
       display: none;
       order: 2;
       flex-direction: column;
@@ -112,7 +112,7 @@ body > header {
       font: 700 1.3rem/1.6rem var(--font-heading);
     }
 
-    #menu-toggle[aria-expanded="true"] ~ ul {
+    #menu-toggle[aria-expanded="true"] ~ #menu {
       display: flex;
     }
   }

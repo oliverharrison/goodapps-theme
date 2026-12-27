@@ -1,0 +1,174 @@
+/* ======================
+  THE GUIDE
+  ====================== */
+.with-sidebar {
+  display: grid;
+  gap: var(--space-4) var(--space-6);
+  align-items: start;
+
+  @media (min-width: 62em) {
+    grid-template-columns: 13rem 1fr;
+  }
+
+  > section > header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+
+    align-items: center;
+
+    h2,
+    select {
+      margin: 0;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    .tags {
+      flex-basis: 100%;
+    }
+  }
+}
+
+main > header:has([type="search"]) {
+  label {
+    max-width: 30rem;
+  }
+
+  input {
+    margin-bottom: 0;
+  }
+
+  // Keep the results close to the search on small screens
+  @media (max-width: 47.99em) {
+    > svg {
+      display: none;
+    }
+  }
+}
+
+#filters {
+  fieldset {
+    margin-bottom: var(--space-3);
+    font-size: var(--text-card);
+  }
+
+  legend {
+    margin-bottom: var(--space-1);
+    font-weight: 700;
+  }
+
+  label {
+    margin-bottom: 0.3rem;
+  }
+
+  details,
+  button {
+    margin-bottom: 0;
+  }
+
+  > details > summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin-bottom: var(--space-2);
+    color: var(--text);
+    font: 700 1.3rem/1.6rem var(--font-heading);
+  }
+
+  fieldset details {
+    margin-top: var(--space-1);
+  }
+
+  fieldset summary {
+    color: var(--teal);
+    font-weight: 600;
+  }
+
+  // On wide screens the filters are always open, beside the apps
+  @media (min-width: 62em) {
+    > details::details-content {
+      content-visibility: visible;
+      block-size: auto;
+    }
+
+    > details > summary {
+      pointer-events: none;
+
+      &::after {
+        display: none;
+      }
+    }
+  }
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-6);
+  text-align: center;
+
+  > * {
+    margin: 0;
+  }
+}
+
+/* PAGE NUMBERS */
+.pagination {
+  margin-top: var(--space-6);
+
+  h2 {
+    display: none;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    font-size: var(--text-card);
+  }
+
+  li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li > * {
+    display: grid;
+    place-items: center;
+    min-width: 2.4rem;
+    height: 2.4rem;
+    margin: 0;
+    padding-inline: 0.6rem;
+    border-radius: var(--radius-uneven);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  a:hover {
+    background: var(--hover);
+  }
+
+  .prev,
+  .next {
+    border: 1px solid var(--teal);
+  }
+
+  [aria-current] {
+    background: var(--teal);
+    color: var(--on-action);
+  }
+}

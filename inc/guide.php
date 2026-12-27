@@ -1,0 +1,136 @@
+<?php
+/**
+ * The guide: searching, filtering and sorting apps.
+ *
+ * Everything is a plain form that reloads /apps/ with the choices in the address,
+ * so it works without JavaScript and any view can be bookmarked or shared.
+ */
+
+/* The visitor's choices. Only values that exist are kept. */
+function goodapps_filters() {
+	static $filters;
+	if ( isset( $filters ) ) {
+		return $filters;
+	}
+
+	$filters = array( 'q' => sanitize_text_field( wp_unslash( is_string( $_GET['q'] ?? null ) ? $_GET['q'] : '' ) ) );
+
+	foreach ( array( 'platform', 'privacy', 'category' ) as $name ) {
+		$slugs            = array_map( 'sanitize_title', array_filter( (array) ( $_GET[ $name ] ?? array() ), 'is_string' ) );
+		$filters[ $name ] = array_values( array_filter( array_unique( $slugs ), fn( $slug ) => term_exists( $slug, "app_$name" ) ) );
+	}
+
+	$filters['sort'] = 'name' === ( $_GET['sort'] ?? '' ) ? 'name' : 'new';
+	return $filters;
+}
+
+/* Call it "The guide" in the browser tab too. */
+add_filter( 'post_type_archive_title', fn( $title, $type ) => 'app' === $type ? 'The guide' : $title, 10, 2 );
+
+add_action( 'pre_get_posts', 'goodapps_filter_apps' );
+function goodapps_filter_apps( $query ) {
+	if ( is_admin() || ! $query->is_main_query() || ! ( $query->is_post_type_archive( 'app' ) || $query->is_tax( array( 'app_category', 'app_platform', 'app_privacy' ) ) ) ) {
+		return;
+	}
+
+	$filters = goodapps_filters();
+	$query->set( 'posts_per_page', 24 );
+
+	if ( 'name' === $filters['sort'] ) {
+		$query->set( 'orderby', 'title' );
+		$query->set( 'order', 'ASC' );
+	}
+
+	$tax_query = array();
+	foreach ( array( 'platform', 'privacy', 'category' ) as $name ) {
+		if ( $filters[ $name ] ) {
+			$tax_query[] = array(
+				'taxonomy' => "app_$name",
+				'field'    => 'slug',
+				'terms'    => $filters[ $name ],
+			);
+		}
+	}
+	if ( $tax_query ) {
+		$query->set( 'tax_query', $tax_query );
+	}
+
+	// With both chosen, one of the app's listings has to match the platform and the label.
+	if ( $filters['platform'] && $filters['privacy'] ) {
+		$pairs = array();
+		foreach ( $filters['platform'] as $platform ) {
+			foreach ( $filters['privacy'] as $privacy ) {
+				$pairs[] = "$platform:$privacy";
+			}
+		}
+		$query->set(
+			'meta_query',
+			array(
+				array(
+					'key'     => '_listing',
+					'value'   => $pairs,
+					'compare' => 'IN',
+				),
+			)
+		);
+	}
+
+	if ( '' !== $filters['q'] ) {
+		$query->set( 'post__in', goodapps_search_apps( $filters['q'] ) ?: array( 0 ) );
+	}
+}
+
+/* Find apps whose name, tagline, developer, category or platform contains the words. */
+function goodapps_search_apps( $words ) {
+	global $wpdb;
+	$like = '%' . $wpdb->esc_like( $words ) . '%';
+
+	return $wpdb->get_col(
+		$wpdb->prepare(
+			"SELECT DISTINCT p.ID FROM $wpdb->posts p
+			LEFT JOIN $wpdb->postmeta m ON m.post_id = p.ID AND m.meta_key IN ( 'tagline', 'developer' )
+			LEFT JOIN $wpdb->term_relationships r ON r.object_id = p.ID
+			LEFT JOIN $wpdb->term_taxonomy x ON x.term_taxonomy_id = r.term_taxonomy_id
+			LEFT JOIN $wpdb->terms t ON t.term_id = x.term_id
+			WHERE p.post_type = 'app' AND p.post_status = 'publish'
+			AND ( p.post_title LIKE %s OR m.meta_value LIKE %s OR t.name LIKE %s )",
+			$like,
+			$like,
+			$like
+		)
+	);
+}
+
+/* The address of the guide with one choice removed. */
+function goodapps_url_without( $name, $value = null ) {
+	$filters = goodapps_filters();
+
+	$filters[ $name ] = null === $value ? '' : array_values( array_diff( $filters[ $name ], array( $value ) ) );
+	if ( 'new' === $filters['sort'] ) {
+		unset( $filters['sort'] );
+	}
+	return add_query_arg( urlencode_deep( array_filter( $filters ) ), get_post_type_archive_link( 'app' ) );
+}
+
+/* A group of checkboxes for one filter. Long groups tuck the rest away. */
+function goodapps_filter_group( $name, $legend, $options, $show = 6 ) {
+	$chosen = goodapps_filters()[ $name ];
+	$boxes  = array();
+
+	foreach ( $options as $slug => $label ) {
+		$boxes[] = sprintf(
+			'<label><input type="checkbox" name="%s[]" value="%s"%s> %s</label>',
+			esc_attr( $name ),
+			esc_attr( $slug ),
+			checked( in_array( $slug, $chosen, true ), true, false ),
+			esc_html( $label )
+		);
+	}
+
+	echo '<fieldset><legend>', esc_html( $legend ), '</legend>', implode( '', array_slice( $boxes, 0, $show ) );
+	if ( count( $boxes ) > $show ) {
+		$open = array_intersect( array_slice( array_keys( $options ), $show ), $chosen );
+		printf( '<details%s><summary>Show all %d</summary>%s</details>', $open ? ' open' : '', count( $boxes ), implode( '', array_slice( $boxes, $show ) ) );
+	}
+	echo '</fieldset>';
+}
