@@ -138,9 +138,20 @@ article {
     }
   }
 
+  article > :is(p, small) {
+    color: var(--muted);
+  }
+
+  article > header + p {
+    color: var(--text);
+  }
+
   h3 {
     --pico-font-size: 1.2rem;
     margin: 0;
+  }
+
+  header h3 {
     align-self: end;
   }
 
