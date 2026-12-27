@@ -1,0 +1,39 @@
+/* ======================
+  FORM FIELDS
+  ====================== */
+input:not([type="checkbox"], [type="radio"]),
+select,
+textarea {
+  border-radius: var(--radius-uneven);
+
+  // Focus thickens the field's own edge, so the two never come apart
+  &:not([type="submit"], [type="button"], [type="reset"]):focus {
+    --pico-box-shadow: none;
+    border-color: var(--focus);
+    outline: 0.0625rem solid var(--focus);
+    outline-offset: 0;
+    box-shadow: none;
+  }
+}
+
+label,
+legend {
+  font-size: var(--text-card);
+  font-weight: 600;
+}
+
+label:has(> [type="checkbox"], > [type="radio"]) {
+  font-weight: 400;
+}
+
+[type="search"] {
+  --pico-border-radius: var(--radius-uneven);
+  background-image: url("../images/search-light.svg");
+  background-size: 1.3rem;
+  background-position: 0.8rem center;
+  padding-inline-start: 2.6rem !important; // Pico marks its own padding as important
+}
+
+[data-theme="dark"] [type="search"] {
+  background-image: url("../images/search-dark.svg");
+}

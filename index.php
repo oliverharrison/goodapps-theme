@@ -1,5 +1,5 @@
 <?php get_header(); ?>
-	<main class="container">
+	<main id="content" class="container">
 		<?php
 		if ( have_posts() ) {
 			if ( is_home() && ! is_front_page() ) {

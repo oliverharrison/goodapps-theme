@@ -1,0 +1,119 @@
+/* ======================
+  SITE HEADER
+  ====================== */
+a[href="#content"]:not(:focus) {
+  position: absolute;
+  transform: translateY(-200%);
+}
+
+body > header {
+  padding-block: var(--space-3);
+
+  nav {
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--space-1) var(--space-3);
+    font-size: var(--text-card);
+  }
+
+  ul {
+    margin: 0 0 0 auto;
+    gap: var(--space-1);
+  }
+
+  li {
+    padding: 0;
+  }
+
+  li a {
+    display: block;
+    margin: 0;
+    padding: var(--space-1) 0.6rem;
+    color: var(--text);
+    font-weight: 600;
+
+    &:hover,
+    &[aria-current] {
+      color: var(--teal);
+    }
+
+    &[aria-current] {
+      text-decoration: underline;
+      text-decoration-thickness: 0.1rem;
+      text-underline-offset: 0.35rem;
+    }
+  }
+
+  a[rel="home"] {
+    display: flex;
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+
+    &:hover {
+      background: var(--hover);
+    }
+  }
+}
+
+// Show the icon for what the button does next
+[data-theme="light"] #theme-toggle svg:first-child,
+[data-theme="dark"] #theme-toggle svg:last-child,
+#menu-toggle[aria-expanded="false"] svg:last-child,
+#menu-toggle[aria-expanded="true"] svg:first-child {
+  display: none;
+}
+
+@media (min-width: 48em) {
+  #menu-toggle,
+  body > header a[rel="home"] svg:last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 47.99em) {
+  body > header {
+    padding-block: var(--space-2);
+
+    a[rel="home"] {
+      margin-right: auto;
+
+      svg:first-child {
+        display: none;
+      }
+    }
+
+    #menu-toggle {
+      order: 1;
+    }
+
+    ul {
+      display: none;
+      order: 2;
+      flex-direction: column;
+      width: 100%;
+      margin: 0;
+      padding: var(--space-2);
+      border-radius: var(--radius-uneven);
+      background: var(--paper);
+    }
+
+    li a {
+      font: 700 1.3rem/1.6rem var(--font-heading);
+    }
+
+    #menu-toggle[aria-expanded="true"] ~ ul {
+      display: flex;
+    }
+  }
+}

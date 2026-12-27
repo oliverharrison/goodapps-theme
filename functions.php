@@ -6,6 +6,16 @@ require get_theme_file_path( 'inc/apps.php' );
 /* Logo, icons and favicon */
 require get_theme_file_path( 'inc/images.php' );
 
+/* Menus */
+require get_theme_file_path( 'inc/menus.php' );
+
+/* Let WordPress write the page titles, and use modern HTML */
+add_action( 'after_setup_theme', function() {
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'script', 'style' ) );
+} );
+
 /* Enqueue compiled styles */
 add_action( 'wp_enqueue_scripts', 'theme_enqueue_styles' );
 function theme_enqueue_styles() {
@@ -91,15 +101,6 @@ add_filter( 'wp_nav_menu_args', 'pico_remove_menu_container' );
 function pico_remove_menu_container( $args ) {
 	$args['container'] = false;
 	return $args;
-}
-
-/* Remove menu id and class */
-add_filter( 'wp_nav_menu', 'pico_remove_menu_id_class' );
-function pico_remove_menu_id_class( $nav_menu ) {
-	return preg_replace( array(
-		'/id=\"(.*)\"/iU',
-		'/class=\"(.*)\"/iU',
-	), '', $nav_menu );
 }
 
 /**
@@ -225,27 +226,20 @@ function pico_revisions_to_keep( $num, $post ) {
 	return 5;
 }
 
-/* Add toggle for light and dark themes */
-add_action('wp_head', 'goodapps_theme_toggle_script', 1);
-function goodapps_theme_toggle_script() {
-    echo "<script>
-        (function() {
-            const saved = localStorage.getItem('theme');
-            if (saved) {
-                document.documentElement.setAttribute('data-theme', saved);
-            }
-        })();
-    </script>\n";
+/* Set light or dark before the page draws: the visitor's choice, or their device's setting. */
+add_action( 'wp_head', 'goodapps_set_theme', 1 );
+function goodapps_set_theme() {
+	echo "<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')</script>\n";
 }
 
-/* Enqueue the script to handle the theme toggle */
-add_action( 'wp_enqueue_scripts', 'goodapps_enqueue_theme_toggle' );
-function goodapps_enqueue_theme_toggle() {
+/* Theme and menu buttons */
+add_action( 'wp_enqueue_scripts', 'goodapps_enqueue_scripts' );
+function goodapps_enqueue_scripts() {
 	wp_enqueue_script(
-		'theme-toggle',
-		get_stylesheet_directory_uri() . '/js/theme-toggle.js',
-		[],
-		filemtime( get_stylesheet_directory() . '/js/theme-toggle.js' ),
-		true // load in footer
+		'site',
+		get_theme_file_uri( 'js/site.js' ),
+		array(),
+		filemtime( get_theme_file_path( 'js/site.js' ) ),
+		array( 'strategy' => 'defer' )
 	);
 }
