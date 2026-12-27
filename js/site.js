@@ -34,6 +34,13 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+// Tilt each card by up to a degree either way, differently every time
+document.querySelectorAll('.cards > li').forEach((card) => {
+  card.addEventListener('pointerenter', () => {
+    card.style.setProperty('--tilt', `${(Math.random() * 2 - 1).toFixed(2)}deg`);
+  });
+});
+
 // The guide: update as soon as a filter or the sort order changes
 const filters = document.getElementById('filters');
 
