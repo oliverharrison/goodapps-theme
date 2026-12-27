@@ -1,6 +1,6 @@
 <?php
 /**
- * Apps: the directory's content type and taxonomies.
+ * Apps: the guide's content type and taxonomies.
  *
  * The ACF fields live in acf-json/group_app_details.json. Each app is one entry
  * with a "versions" repeater, one row per listing (e.g. iOS + iPadOS, macOS, Linux).
@@ -75,7 +75,7 @@ function goodapps_register_apps() {
 
 /**
  * Copy each version's platforms and privacy label to the app's taxonomies,
- * so the directory can be filtered by them.
+ * so the guide can be filtered by them.
  */
 add_action( 'acf/save_post', 'goodapps_sync_app_terms', 20 );
 function goodapps_sync_app_terms( $post_id ) {
@@ -89,6 +89,17 @@ function goodapps_sync_app_terms( $post_id ) {
 
 	goodapps_set_terms_from_choices( $post_id, $platforms, 'app_platform', 'field_app_version_platforms' );
 	goodapps_set_terms_from_choices( $post_id, $privacy, 'app_privacy', 'field_app_version_privacy' );
+
+	// Also keep each platform and label together, such as "linux:minimal". Filtering by both
+	// then finds apps where that platform has that label, not just any app with one of each.
+	delete_post_meta( $post_id, '_listing' );
+	foreach ( $versions as $version ) {
+		foreach ( (array) $version['platforms'] as $platform ) {
+			if ( $version['privacy'] ) {
+				add_post_meta( $post_id, '_listing', "$platform:{$version['privacy']}" );
+			}
+		}
+	}
 }
 
 /**
