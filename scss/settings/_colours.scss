@@ -25,6 +25,16 @@
   --coral: #f66053;
 
   --focus: var(--teal);
+
+  // Used inside images/logo.svg
+  --logo: #017660;
+  --logo-tag: #017660;
+  --logo-guide: #015244;
+  --logo-heart: #f66053;
+
+  // images/icons.svg holds two drawings of each icon. These pick which one shows.
+  --light-art: inline;
+  --dark-art: none;
 }
 
 [data-theme="dark"] {
@@ -49,6 +59,14 @@
   --coral: #ff7f70;
 
   --focus: var(--mustard);
+
+  --logo: #7fe0c0;
+  --logo-tag: #7fe0c0;
+  --logo-guide: #4dbb98;
+  --logo-heart: #ff7f70;
+
+  --light-art: none;
+  --dark-art: inline;
 }
 
 :root[data-theme] {
