@@ -9,6 +9,8 @@
   --background: #fbf4e8;
   --card: #fffdf7;
   --paper: #f8e8c8;
+  --field: #fffdf7;
+  --field-hint: #53665f;
   --hover: #e3efe0;
   --border: #e4d6bc;
   --control-border: #7a8a7e;
@@ -59,6 +61,8 @@
   --background: #0b2a26;
   --card: #1e554c;
   --paper: #17493f;
+  --field: #2b6b60;
+  --field-hint: #cde3d9;
   --hover: #276459;
   --border: #3a7569;
   --control-border: #9cc4b6;
@@ -128,13 +132,13 @@
   --pico-card-border-color: var(--border);
   --pico-card-sectioning-background-color: var(--card);
 
-  --pico-form-element-background-color: var(--card);
-  --pico-form-element-active-background-color: var(--card);
+  --pico-form-element-background-color: var(--field);
+  --pico-form-element-active-background-color: var(--field);
   --pico-form-element-border-color: var(--control-border);
   --pico-form-element-active-border-color: var(--focus);
   --pico-form-element-focus-color: var(--focus);
   --pico-form-element-color: var(--text);
-  --pico-form-element-placeholder-color: var(--muted);
+  --pico-form-element-placeholder-color: var(--field-hint);
   --pico-form-element-invalid-border-color: var(--error);
 
   --pico-dropdown-background-color: var(--card);
