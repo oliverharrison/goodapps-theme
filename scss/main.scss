@@ -1,5 +1,6 @@
 @use "../node_modules/@picocss/pico/scss/pico" with (
-  $theme-color: "jade"
+  $theme-color: "jade",
+  $enable-responsive-typography: false
 );
 @use "./settings/" as *;
 @use "./components" as *;

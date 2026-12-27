@@ -1,0 +1,53 @@
+/* ======================
+  TYPE
+  1rem is 20px, the size for long-form text. Cards and menus use 18px.
+  Badges, category names and other labels can go down to 14px.
+  Line heights are multiples of 8px, so text and gaps share one rhythm.
+  ====================== */
+:root {
+  --pico-font-size: 125%;
+  --pico-line-height: 1.6; // 32px
+  --pico-font-family: "Inter", system-ui, sans-serif;
+  --font-heading: "Fraunces", Georgia, serif;
+
+  --text-card: 0.9rem; // 18px
+  --text-label: 0.7rem; // 14px
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  --pico-font-family: var(--font-heading);
+  --pico-font-weight: 700;
+  text-wrap: balance;
+}
+
+h1 {
+  --pico-font-size: clamp(2.2rem, 1.4rem + 3.5vw, 3.2rem); // 44px to 64px
+  --pico-line-height: 1.125;
+}
+
+h2 {
+  --pico-font-size: clamp(1.6rem, 1.4rem + 1vw, 1.9rem); // 32px to 38px
+  --pico-line-height: 1.25;
+}
+
+h3 {
+  --pico-font-size: 1.3rem; // 26px
+  --pico-line-height: 1.2308; // 32px
+}
+
+h4,
+h5,
+h6 {
+  --pico-font-size: 1.1rem; // 22px
+  --pico-line-height: 1.4545; // 32px
+}
+
+small {
+  font-size: 0.8rem; // 16px
+  line-height: 1.2rem; // 24px
+}
