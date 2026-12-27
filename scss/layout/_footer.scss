@@ -1,0 +1,43 @@
+/* ======================
+  SITE FOOTER
+  ====================== */
+body > footer {
+  margin-top: var(--section-gap);
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--border);
+  font-size: var(--text-card);
+
+  > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-6);
+  }
+
+  nav {
+    display: block;
+    flex: 1 1 15rem;
+  }
+
+  p {
+    margin-bottom: var(--space-1);
+    color: var(--muted);
+  }
+
+  ul {
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+    margin: 0;
+  }
+
+  li {
+    padding: 0;
+  }
+
+  li a {
+    display: block;
+    margin: 0;
+    padding: 0.2rem 0;
+    font-weight: 600;
+  }
+}

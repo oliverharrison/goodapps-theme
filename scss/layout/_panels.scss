@@ -1,0 +1,47 @@
+/* ======================
+  PAPER PANELS
+  Every page starts with one: a <header> inside <main>.
+  Add class="paper" to use the same torn paper elsewhere.
+  ====================== */
+main > header,
+.paper {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  padding: clamp(var(--space-4), 5vw, var(--space-8)) clamp(var(--space-3), 5vw, var(--space-8));
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--paper);
+    background-image: url("../images/paper-grain.webp");
+    background-size: 512px;
+    mask: url("../images/paper.svg") center / 100% 100% no-repeat;
+  }
+
+  p {
+    max-width: 32rem;
+    color: var(--muted);
+  }
+
+  > div > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 48em) {
+  main > header:has(> svg),
+  .paper:has(> svg) {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+main > header > svg,
+.paper > svg {
+  max-width: 100%;
+  justify-self: center;
+}

@@ -1,23 +1,44 @@
 /* ======================
-  BUTTONS
+  BUTTONS AND LINKS
   ====================== */
-
-button {
-  &.ghost {
-    --pico-background-color: transparent;
-    --pico-border-color: transparent;
-    --pico-box-shadow: none;
-    color: var(--pico-contrast);
-
-    &:hover {
-      --pico-background-color: transparent;
-      --pico-border-color: transparent;
-      color: var(--pico-primary);
-    }
-  }
+[type="submit"],
+[type="reset"],
+[type="button"],
+button,
+[role="button"] {
+  --pico-font-weight: 600;
+  --pico-line-height: 1.4;
+  border-radius: var(--radius-uneven);
+  font-size: var(--text-card);
 }
 
-[data-theme="light"] .icon-moon,
-[data-theme="dark"] .icon-sun {
-  display: none;
+// Focus outlines follow the shape of whatever they're on
+:is(a, button, [role="button"], summary, [type="checkbox"], [type="radio"]):focus-visible {
+  --pico-box-shadow: none;
+  outline: 0.125rem solid var(--focus);
+  outline-offset: 0.15rem;
+  box-shadow: none;
+}
+
+a:focus-visible {
+  border-radius: 0.2rem;
+}
+
+// A link that sits beside a heading gets a brushed underline
+:is(hgroup, header) + a,
+a.brushed {
+  position: relative;
+  padding-bottom: 0.3rem;
+  font-size: var(--text-card);
+  font-weight: 600;
+  text-decoration: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 0.25rem;
+    background: currentColor;
+    mask: url("../images/underline.svg") center / 100% 100% no-repeat;
+  }
 }

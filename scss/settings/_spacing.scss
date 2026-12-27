@@ -22,6 +22,9 @@
   --pico-form-element-spacing-vertical: 0.55rem;
   --pico-form-element-spacing-horizontal: var(--space-2);
   --pico-border-radius: var(--space-1);
+
+  // Slightly different corners, so shapes look cut by hand
+  --radius-uneven: 0.7rem 0.95rem 0.6rem 0.85rem / 0.6rem 0.5rem 0.75rem 0.5rem;
 }
 
 .container {

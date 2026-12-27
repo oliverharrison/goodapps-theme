@@ -1,5 +1,5 @@
 <?php get_header(); ?>
-	<main class="container">
+	<main id="content" class="container">
 		<?php if ( have_posts() ) { ?>
 			<header>
 				<h1>
