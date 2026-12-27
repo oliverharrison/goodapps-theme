@@ -14,7 +14,7 @@ $review      = get_field( 'review' );
 $rating      = get_field( 'rating' );
 $credit      = get_field( 'submission_credit' );
 $similar     = goodapps_similar_apps();
-$suggest     = add_query_arg( 'app', get_the_ID(), home_url( '/suggest-an-app/' ) );
+$suggest     = add_query_arg( 'about', get_the_ID(), home_url( '/suggest-an-app/' ) );
 
 // Policies: always link to the originals. Only show the summaries once they have a date.
 $checked  = get_field( 'policies_checked', false, false );

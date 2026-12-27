@@ -46,6 +46,7 @@ article {
     position: relative;
     display: grid;
     isolation: isolate;
+    padding: 0;
     list-style: none;
 
     &:nth-child(even) {

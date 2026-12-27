@@ -74,14 +74,14 @@ body > header {
   display: none;
 }
 
-@media (min-width: 48em) {
+@media (min-width: 56em) {
   #menu-toggle,
   body > header a[rel="home"] svg:last-child {
     display: none;
   }
 }
 
-@media (max-width: 47.99em) {
+@media (max-width: 55.99em) {
   body > header {
     padding-block: var(--space-2);
 

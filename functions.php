@@ -7,6 +7,9 @@ require get_theme_file_path( 'inc/apps.php' );
 require get_theme_file_path( 'inc/app-data.php' );
 require get_theme_file_path( 'inc/guide.php' );
 
+/* The "Suggest an app" form */
+require get_theme_file_path( 'inc/suggestions.php' );
+
 /* Logo, icons and favicon */
 require get_theme_file_path( 'inc/images.php' );
 
@@ -17,6 +20,7 @@ require get_theme_file_path( 'inc/menus.php' );
 add_action( 'after_setup_theme', function() {
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
+	add_post_type_support( 'page', 'excerpt' ); // The line under a page's title
 	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'script', 'style' ) );
 } );
 
