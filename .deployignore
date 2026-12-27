@@ -1,0 +1,11 @@
+# Files the live site doesn't need
+.*
+*.map
+/README.MD
+/composer.json
+/composer.lock
+/node_modules/
+/package.json
+/package-lock.json
+/scss/
+/vendor/
