@@ -41,8 +41,8 @@
   --fan-coral: #f89e92;
   --fan-teal: #6aab99;
 
-  --shadow-rest: 0 1px 3px rgb(58 42 15 / 0.12);
-  --shadow-lift: 0 4px 9px rgb(13 23 18 / 0.46), 0 16px 30px rgb(13 23 18 / 0.34);
+  --sheet-shadow-rest: drop-shadow(0 1px 1.5px rgb(58 42 15 / 0.12)) drop-shadow(0 0 0 transparent);
+  --sheet-shadow-lift: drop-shadow(0 4px 4.5px rgb(13 23 18 / 0.46)) drop-shadow(0 12px 13px rgb(13 23 18 / 0.3));
 
   // Used inside images/logo.svg
   --logo: #017660;
@@ -92,8 +92,8 @@
   --fan-coral: #c27466;
   --fan-teal: #65baa1;
 
-  --shadow-rest: 0 1px 3px rgb(0 0 0 / 0.35);
-  --shadow-lift: 0 4px 9px rgb(0 0 0 / 0.8), 0 16px 30px rgb(0 0 0 / 0.7);
+  --sheet-shadow-rest: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35)) drop-shadow(0 0 0 transparent);
+  --sheet-shadow-lift: drop-shadow(0 4px 4.5px rgb(0 0 0 / 0.75)) drop-shadow(0 12px 13px rgb(0 0 0 / 0.6));
 
   --logo: #7fe0c0;
   --logo-tag: #7fe0c0;
