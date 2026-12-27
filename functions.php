@@ -225,7 +225,6 @@ function pico_add_security_headers() {
  header("X-XSS-Protection: 1;mode=block");
  header("Referrer-Policy: no-referrer-when-downgrade");
  header("Content-Security-Policy: upgrade-insecure-requests;");
- header('Strict-Transport-Security: "max-age=31536000" env=HTTPS');
 }
 
 /* Set number of revisions */
