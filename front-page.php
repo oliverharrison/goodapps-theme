@@ -11,7 +11,7 @@ $labels  = array_diff_key( goodapps_privacy_labels(), array( 'varies' => '' ) );
 get_header();
 ?>
 <main id="content" class="container">
-	<header class="taped">
+	<header>
 		<div>
 			<h1>Find apps that <em>respect</em> your privacy.</h1>
 			<p><?php bloginfo( 'description' ); ?></p>

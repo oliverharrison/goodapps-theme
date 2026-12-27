@@ -41,37 +41,14 @@ h1 em {
   }
 }
 
-// The tape can reach past a phone's screen, which shouldn't make the page scroll sideways
+// Keeps fanned cards from making a phone scroll sideways
 html,
 body {
   overflow-x: clip;
 }
 
-// Strips of tape hold up the paper on the homepage
-.taped {
-  > div::before,
-  > div::after {
-    content: "";
-    position: absolute;
-    width: 5.9rem;
-    height: 1.45rem;
-    background: var(--mustard);
-    opacity: 0.75;
-    mask: url("../images/tape.svg") center / 100% 100% no-repeat;
-  }
-
-  > div::before {
-    top: 0.6rem;
-    left: -1.4rem;
-    rotate: -38deg;
-  }
-
-  > div::after {
-    top: 0.6rem;
-    right: -1.4rem;
-    rotate: 36deg;
-  }
-
+// The homepage paper, the only one with two drawings: the songbird and the sun
+main > header:has(> svg + svg) {
   // The sun sits behind the bird
   > svg:last-child {
     position: absolute;
