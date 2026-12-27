@@ -41,6 +41,12 @@ h1 em {
   }
 }
 
+// The tape can reach past a phone's screen, which shouldn't make the page scroll sideways
+html,
+body {
+  overflow-x: clip;
+}
+
 // Strips of tape hold up the paper on the homepage
 .taped {
   > div::before,
