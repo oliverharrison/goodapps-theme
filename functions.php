@@ -59,19 +59,22 @@ remove_action( 'wp_head', 'feed_links_extra', 3 );
 /* Meta robot */
 remove_filter('wp_robots', 'wp_robots_max_image_preview_large');
 
-/* Styles */
+/* Styles. Blocks used on a page still load their own small stylesheet. */
+add_filter( 'should_load_separate_core_block_assets', '__return_true' );
 add_action( 'wp_enqueue_scripts', function() {
 	wp_dequeue_style( 'wp-block-library' );
-	wp_dequeue_style( 'global-styles' );
 	wp_dequeue_style( 'classic-theme-styles' );
-}, 100 );
-add_action('wp_footer', function () {
-	wp_dequeue_style('core-block-supports');
-});
 
-/* Heartbeat */
+	// Keep the settings from theme.json, but not WordPress's own element styles, which fight with Pico.
+	wp_dequeue_style( 'global-styles' );
+	wp_add_inline_style( 'main', wp_get_global_stylesheet( array( 'variables', 'presets', 'base-layout-styles' ) ) );
+}, 100 );
+
+/* Heartbeat: only the admin needs it, for autosave and post locking */
 add_action( 'init', function() {
-	wp_deregister_script( 'heartbeat' );
+	if ( ! is_admin() ) {
+		wp_deregister_script( 'heartbeat' );
+	}
 }, 1 );
 
 /* Remove menu item classes */
@@ -153,8 +156,13 @@ function pico_remove_admin_bar_wp_menu() {
 	$wp_admin_bar->remove_menu( 'wp-logo' );
 }
 
-/* Disable Gutenberg */
-add_filter( 'use_block_editor_for_post', '__return_false' );
+/* Block editor: used for reviews and pages, and styled to match the site. Apps keep their form. */
+add_action( 'after_setup_theme', 'goodapps_editor_styles' );
+function goodapps_editor_styles() {
+	add_theme_support( 'editor-styles' );
+	add_editor_style( 'css/editor.css' );
+	remove_theme_support( 'core-block-patterns' );
+}
 
 /* Remove Category and Tag Taxonomies */
 add_action('init', function(){
