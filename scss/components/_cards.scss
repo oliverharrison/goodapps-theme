@@ -137,6 +137,11 @@ article {
     margin: 0;
   }
 
+  // Set the labels apart from the text above
+  article > header + p + * {
+    margin-top: var(--space-1);
+  }
+
   // Keep labels lined up along the bottom of each row
   article > header + p {
     flex-grow: 1;
