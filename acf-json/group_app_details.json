@@ -113,7 +113,7 @@
                     "name": "privacy",
                     "type": "select",
                     "required": 1,
-                    "default_value": "unknown",
+                    "default_value": false,
                     "return_format": "value",
                     "wrapper": {
                         "width": "50",
@@ -121,12 +121,13 @@
                         "id": ""
                     },
                     "choices": {
-                        "not-collected": "Data Not Collected",
-                        "not-linked": "Data Not Linked to You",
-                        "linked": "Data Linked to You",
-                        "unknown": "Unknown"
+                        "not-collected": "Data not collected",
+                        "minimal": "Minimal collection",
+                        "transparent": "Transparent data use"
                     },
-                    "parent_repeater": "field_app_versions"
+                    "parent_repeater": "field_app_versions",
+                    "allow_null": 1,
+                    "instructions": "Not collected: nothing. Minimal: a little, never tied to you. Transparent: tied to you, but clear about what and why. Leave empty until you have checked."
                 },
                 {
                     "key": "field_app_version_privacy_source",
@@ -226,6 +227,190 @@
             ]
         },
         {
+            "key": "field_app_rating",
+            "label": "Our rating",
+            "name": "rating",
+            "aria-label": "",
+            "type": "button_group",
+            "instructions": "Leave empty until you have tried it.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "1": "1",
+                "2": "2",
+                "3": "3",
+                "4": "4",
+                "5": "5"
+            },
+            "allow_null": 1,
+            "default_value": "",
+            "layout": "horizontal",
+            "return_format": "value"
+        },
+        {
+            "key": "field_app_screenshots",
+            "label": "Screenshots",
+            "name": "screenshots",
+            "aria-label": "",
+            "type": "gallery",
+            "instructions": "Up to eight. Add alt text to each one in the media library.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "library": "all",
+            "max": 8,
+            "insert": "append",
+            "preview_size": "medium",
+            "mime_types": "jpg,jpeg,png,webp,avif"
+        },
+        {
+            "key": "field_app_links",
+            "label": "More links",
+            "name": "links",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Optional. Links from the listings above, the source code and the website are added for you, so only add others, such as a Mastodon page or a second store.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "button_label": "Add link",
+            "collapsed": "",
+            "min": 0,
+            "max": 0,
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_app_link_label",
+                    "label": "Name",
+                    "name": "label",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_app_links"
+                },
+                {
+                    "key": "field_app_link_url",
+                    "label": "Link",
+                    "name": "url",
+                    "aria-label": "",
+                    "type": "url",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_app_links"
+                }
+            ]
+        },
+        {
+            "key": "field_app_privacy_policy_url",
+            "label": "Privacy policy link",
+            "name": "privacy_policy_url",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_app_terms_url",
+            "label": "Terms of service link",
+            "name": "terms_url",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_app_privacy_policy_points",
+            "label": "Privacy policy in plain words",
+            "name": "privacy_policy_points",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "One point per line. Leave empty to show only the link.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "rows": 5,
+            "new_lines": ""
+        },
+        {
+            "key": "field_app_terms_points",
+            "label": "Terms in plain words",
+            "name": "terms_points",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "One point per line.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "rows": 5,
+            "new_lines": ""
+        },
+        {
+            "key": "field_app_policies_checked",
+            "label": "Policies last checked",
+            "name": "policies_checked",
+            "aria-label": "",
+            "type": "date_picker",
+            "instructions": "Shown with the summaries, which stay hidden until this is filled in.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "display_format": "j F Y",
+            "return_format": "Ymd",
+            "first_day": 1
+        },
+        {
             "key": "field_app_review",
             "label": "Review",
             "name": "review",
@@ -271,5 +456,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1798312451
+    "modified": 1798400871
 }
