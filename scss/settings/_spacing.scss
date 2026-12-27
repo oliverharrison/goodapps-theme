@@ -1,0 +1,44 @@
+/* ======================
+  SPACING
+  Steps of 8px. Use these for every gap, so spacing stays consistent.
+  ====================== */
+:root {
+  --space-1: 0.4rem; // 8px
+  --space-2: 0.8rem; // 16px
+  --space-3: 1.2rem; // 24px
+  --space-4: 1.6rem; // 32px
+  --space-6: 2.4rem; // 48px
+  --space-8: 3.2rem; // 64px
+  --space-10: 4rem; // 80px
+
+  --page-width: 60rem; // 1200px
+  --page-gutter: clamp(var(--space-2), 5vw, var(--space-6));
+  --section-gap: clamp(var(--space-6), 8vw, var(--space-10));
+
+  --pico-spacing: var(--space-3);
+  --pico-typography-spacing-vertical: var(--space-3);
+  --pico-grid-column-gap: var(--space-3);
+  --pico-grid-row-gap: var(--space-3);
+  --pico-form-element-spacing-vertical: 0.55rem;
+  --pico-form-element-spacing-horizontal: var(--space-2);
+  --pico-border-radius: var(--space-1);
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--page-width) + 2 * var(--page-gutter));
+  padding-inline: var(--page-gutter);
+}
+
+// The gap between one part of a page and the next is the same everywhere.
+main > * {
+  margin-block: 0;
+}
+
+main > * + * {
+  margin-top: var(--section-gap);
+}
+
+section > :last-child {
+  margin-bottom: 0;
+}
