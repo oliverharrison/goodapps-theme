@@ -39,6 +39,7 @@ function goodapps_default_menu( $args ) {
 		$links += array(
 			'/method/'         => __( 'Method', 'goodapps-guide' ),
 			'/about/'          => __( 'About', 'goodapps-guide' ),
+			'/contact/'        => __( 'Contact', 'goodapps-guide' ),
 			'/privacy-policy/' => __( 'Privacy', 'goodapps-guide' ),
 			'/terms/'          => __( 'Terms', 'goodapps-guide' ),
 		);
