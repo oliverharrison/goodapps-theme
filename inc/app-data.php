@@ -3,14 +3,28 @@
  * Small helpers that templates use to read an app's details.
  */
 
-/* The privacy labels, in order, with what each one means. */
+/**
+ * The privacy labels, in order, with what each one means. The meanings can be changed
+ * under Apps > Privacy labels, in each label's description.
+ */
 function goodapps_privacy_labels() {
-	return array(
-		'not-collected' => array( __( 'Data not collected', 'goodapps-guide' ), goodapps_text( 'label_not_collected' ) ),
-		'minimal'       => array( __( 'Minimal collection', 'goodapps-guide' ), goodapps_text( 'label_minimal' ) ),
-		'transparent'   => array( __( 'Transparent data use', 'goodapps-guide' ), goodapps_text( 'label_transparent' ) ),
-		'varies'        => array( __( 'Varies by platform', 'goodapps-guide' ), goodapps_text( 'label_varies' ) ),
+	static $labels;
+	if ( isset( $labels ) ) {
+		return $labels;
+	}
+
+	$labels = array(
+		'not-collected' => array( __( 'Data not collected', 'goodapps-guide' ), __( 'The developer says the app collects no data.', 'goodapps-guide' ) ),
+		'minimal'       => array( __( 'Minimal collection', 'goodapps-guide' ), __( 'It collects a little, such as crash reports, and nothing tied to who you are.', 'goodapps-guide' ) ),
+		'transparent'   => array( __( 'Transparent data use', 'goodapps-guide' ), __( 'It collects data tied to you, and is clear about what and why.', 'goodapps-guide' ) ),
+		'varies'        => array( __( 'Varies by platform', 'goodapps-guide' ), __( 'The answer is different on some platforms. The app’s page shows each one.', 'goodapps-guide' ) ),
 	);
+	foreach ( get_terms( array( 'taxonomy' => 'app_privacy', 'hide_empty' => false ) ) as $term ) {
+		if ( $term->description && isset( $labels[ $term->slug ] ) ) {
+			$labels[ $term->slug ][1] = $term->description;
+		}
+	}
+	return $labels;
 }
 
 /**
@@ -59,7 +73,7 @@ function goodapps_platforms() {
 }
 
 function goodapps_app_icon( $size = 'thumbnail' ) {
-	$icon = get_field( 'icon' );
+	$icon = get_field( 'icon', get_the_ID() ); // The ID matters inside a block, which has fields of its own
 	$id   = is_array( $icon ) ? $icon['ID'] : $icon;
 	return $id ? wp_get_attachment_image( $id, $size, false, array( 'alt' => '' ) ) : '';
 }
@@ -76,7 +90,7 @@ function goodapps_purchase_models() {
 
 /* An app's price in a few words, for its card. Empty until every version has one. */
 function goodapps_app_price() {
-	$models = array_unique( array_column( array_filter( (array) get_field( 'versions' ) ), 'purchase_model' ) );
+	$models = array_unique( array_column( array_filter( (array) get_field( 'versions', get_the_ID() ) ), 'purchase_model' ) );
 	if ( ! $models || in_array( '', $models, true ) ) {
 		return '';
 	}
@@ -190,14 +204,4 @@ function goodapps_cards( $posts, $part ) {
 	}
 	echo '</ul>';
 	wp_reset_postdata();
-}
-
-/* [privacy_labels] shows all four labels and what they mean, for the Method page. */
-add_shortcode( 'privacy_labels', 'goodapps_privacy_labels_shortcode' );
-function goodapps_privacy_labels_shortcode() {
-	$items = '';
-	foreach ( goodapps_privacy_labels() as $slug => list( $name, $meaning ) ) {
-		$items .= sprintf( '<li>%s<div><h3>%s</h3><p>%s</p></div></li>', goodapps_icon( $slug, 44 ), esc_html( $name ), esc_html( $meaning ) );
-	}
-	return "<ul class=\"with-icons\">$items</ul>";
 }

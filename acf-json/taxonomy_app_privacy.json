@@ -18,7 +18,7 @@
         "search_items": "Search Privacy labels",
         "all_items": "All Privacy labels"
     },
-    "description": "Filled in from each app's versions, so there's no box for it on the app itself.",
+    "description": "Filled in from each app's versions, so there's no box for it on the app itself. Each label's description is what visitors read about it.",
     "capabilities": {
         "manage_terms": "manage_categories",
         "edit_terms": "manage_categories",
@@ -29,7 +29,7 @@
     "publicly_queryable": true,
     "hierarchical": false,
     "show_ui": true,
-    "show_in_menu": false,
+    "show_in_menu": true,
     "show_in_nav_menus": true,
     "show_in_rest": true,
     "rest_base": "",
@@ -58,5 +58,5 @@
     "meta_box_sanitize_cb": "",
     "enable_acf_abilities": true,
     "ai_description": "",
-    "modified": 1798553705
+    "modified": 1798558000
 }

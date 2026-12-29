@@ -36,7 +36,7 @@ $summarised = array_filter( array_column( $policies, 3 ) );
 <main id="content" class="container">
 	<nav aria-label="<?php esc_attr_e( 'Breadcrumb', 'goodapps-guide' ); ?>">
 		<ul>
-			<li><a href="<?php echo esc_url( get_post_type_archive_link( 'app' ) ); ?>"><?php echo goodapps_text( 'guide_title' ); ?></a></li>
+			<li><a href="<?php echo esc_url( get_post_type_archive_link( 'app' ) ); ?>"><?php echo esc_html( goodapps_list_page( 'apps' )[0] ); ?></a></li>
 			<?php if ( $category ) { ?>
 				<li><a href="<?php echo esc_url( get_term_link( $category ) ); ?>"><?php echo $category->name; ?></a></li>
 			<?php } ?>
@@ -50,7 +50,7 @@ $summarised = array_filter( array_column( $policies, 3 ) );
 			<p><?php echo esc_html( get_field( 'tagline' ) ); ?></p>
 			<?php echo goodapps_privacy_badge( goodapps_app_privacy() ); ?>
 			<?php if ( $links ) { ?>
-				<p><a href="#get" role="button"><?php echo goodapps_text( 'app_get' ); ?></a></p>
+				<p><a href="#get" role="button"><?php esc_html_e( 'Get the app', 'goodapps-guide' ); ?></a></p>
 			<?php } ?>
 		</div>
 		<?php echo goodapps_illustration( 'sprig', 250 ); ?>
@@ -60,7 +60,7 @@ $summarised = array_filter( array_column( $policies, 3 ) );
 		<div>
 			<?php if ( $screenshots ) { ?>
 				<section>
-					<h2><?php echo goodapps_text( 'app_screenshots' ); ?></h2>
+					<h2><?php esc_html_e( 'A look inside', 'goodapps-guide' ); ?></h2>
 					<ul class="screenshots" tabindex="0" aria-label="<?php esc_attr_e( 'Screenshots', 'goodapps-guide' ); ?>">
 						<?php foreach ( $screenshots as $image ) { ?>
 							<li><a href="<?php echo esc_url( $image['url'] ); ?>"><?php echo wp_get_attachment_image( $image['ID'], 'medium_large' ); ?></a></li>
@@ -71,7 +71,7 @@ $summarised = array_filter( array_column( $policies, 3 ) );
 
 			<?php if ( $versions ) { ?>
 				<section>
-					<h2><?php echo goodapps_text( 'app_privacy' ); ?></h2>
+					<h2><?php esc_html_e( 'Privacy by platform', 'goodapps-guide' ); ?></h2>
 					<div class="grid">
 						<?php foreach ( $versions as $version ) { ?>
 							<article>
@@ -97,7 +97,7 @@ $summarised = array_filter( array_column( $policies, 3 ) );
 
 			<?php if ( $policies ) { ?>
 				<section>
-					<h2><?php echo goodapps_text( $summarised ? 'app_summaries' : 'app_policies' ); ?></h2>
+					<h2><?php echo $summarised ? esc_html__( 'The small print, in plain words', 'goodapps-guide' ) : esc_html__( 'The small print', 'goodapps-guide' ); ?></h2>
 					<article>
 						<div class="grid">
 							<?php foreach ( $policies as list( $title, $link_text, $url, $points ) ) { ?>
@@ -112,7 +112,7 @@ $summarised = array_filter( array_column( $policies, 3 ) );
 							<footer>
 								<p>
 									<strong><?php /* translators: %s: a date */ echo esc_html( sprintf( __( 'Summarised with AI and checked by a person on %s', 'goodapps-guide' ), $checked->format( 'j F Y' ) ) ); ?></strong><br>
-									<?php echo goodapps_text( 'app_disclaimer' ); ?>
+									<?php /* translators: %s: the site's name */ echo esc_html( sprintf( __( 'Policies can change after this date, and a summary can miss things. %s isn’t responsible for changes or mistakes, so read the original before you rely on it.', 'goodapps-guide' ), get_bloginfo( 'name' ) ) ); ?>
 								</p>
 							</footer>
 						<?php } ?>
@@ -122,7 +122,7 @@ $summarised = array_filter( array_column( $policies, 3 ) );
 
 			<?php if ( $review && 'publish' === get_post_status( $review ) ) { ?>
 				<section>
-					<h2><?php echo goodapps_text( 'app_review' ); ?></h2>
+					<h2><?php esc_html_e( 'Our review', 'goodapps-guide' ); ?></h2>
 					<?php goodapps_cards( array( get_post( $review ) ), 'review-card' ); ?>
 				</section>
 			<?php } ?>
@@ -130,7 +130,7 @@ $summarised = array_filter( array_column( $policies, 3 ) );
 			<section>
 				<?php
 				if ( $notes || $credit ) {
-					echo '<h2>', goodapps_text( 'app_notes' ), '</h2>';
+					echo '<h2>', esc_html__( 'Good to know', 'goodapps-guide' ), '</h2>';
 				}
 				foreach ( $notes as $note ) {
 					echo wpautop( esc_html( $note ) );
@@ -140,13 +140,13 @@ $summarised = array_filter( array_column( $policies, 3 ) );
 					echo '<p>', goodapps_icon( 'heart', 24 ), ' ', esc_html( sprintf( __( 'Suggested by %s', 'goodapps-guide' ), $credit ) ), '</p>';
 				}
 				?>
-				<a class="brushed" href="<?php echo esc_url( $suggest ); ?>"><?php echo goodapps_text( 'app_outdated' ); ?></a>
+				<a class="brushed" href="<?php echo esc_url( $suggest ); ?>"><?php esc_html_e( 'Something out of date? Tell us', 'goodapps-guide' ); ?></a>
 			</section>
 		</div>
 
 		<aside>
 			<article>
-				<h2><?php echo goodapps_text( 'app_glance' ); ?></h2>
+				<h2><?php esc_html_e( 'At a glance', 'goodapps-guide' ); ?></h2>
 				<dl>
 					<dt><?php esc_html_e( 'Platforms', 'goodapps-guide' ); ?></dt>
 					<dd><?php echo goodapps_platform_tags( $platforms ); ?></dd>
@@ -177,7 +177,7 @@ $summarised = array_filter( array_column( $policies, 3 ) );
 
 			<?php if ( $links ) { ?>
 				<article id="get">
-					<h2><?php echo goodapps_text( 'app_get' ); ?></h2>
+					<h2><?php esc_html_e( 'Get the app', 'goodapps-guide' ); ?></h2>
 					<ul>
 						<?php foreach ( $links as $link ) { ?>
 							<li>
@@ -195,7 +195,7 @@ $summarised = array_filter( array_column( $policies, 3 ) );
 
 	<?php if ( $similar ) { ?>
 		<section>
-			<h2><?php echo goodapps_text( 'app_similar' ); ?></h2>
+			<h2><?php esc_html_e( 'Similar apps', 'goodapps-guide' ); ?></h2>
 			<?php goodapps_cards( $similar, 'app-card' ); ?>
 		</section>
 	<?php } ?>

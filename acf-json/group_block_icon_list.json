@@ -1,0 +1,129 @@
+{
+	"key": "group_block_icon_list",
+	"title": "Block: Icon list",
+	"fields": [
+		{
+			"key": "field_block_icon_list_items",
+			"label": "Items",
+			"name": "items",
+			"aria-label": "",
+			"type": "repeater",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"layout": "block",
+			"pagination": 0,
+			"min": 0,
+			"max": 0,
+			"collapsed": "field_block_icon_list_heading",
+			"button_label": "Add item",
+			"rows_per_page": 20,
+			"sub_fields": [
+				{
+					"key": "field_block_icon_list_icon",
+					"label": "Icon",
+					"name": "icon",
+					"aria-label": "",
+					"type": "select",
+					"instructions": "",
+					"required": 0,
+					"conditional_logic": 0,
+					"wrapper": {
+						"width": "",
+						"class": "",
+						"id": ""
+					},
+					"choices": {
+						"arrow": "Arrow",
+						"check": "Tick",
+						"heart": "Heart",
+						"info": "Information",
+						"open-source": "Open source",
+						"review": "Review",
+						"search": "Search",
+						"suggest": "Suggest",
+						"sun": "Sun",
+						"not-collected": "Data not collected",
+						"minimal": "Minimal collection",
+						"transparent": "Transparent data use",
+						"varies": "Varies by platform"
+					},
+					"default_value": "heart",
+					"return_format": "value",
+					"multiple": 0,
+					"allow_null": 0,
+					"ui": 0,
+					"ajax": 0,
+					"placeholder": "",
+					"parent_repeater": "field_block_icon_list_items"
+				},
+				{
+					"key": "field_block_icon_list_heading",
+					"label": "Heading",
+					"name": "heading",
+					"aria-label": "",
+					"type": "text",
+					"instructions": "",
+					"required": 0,
+					"conditional_logic": 0,
+					"wrapper": {
+						"width": "",
+						"class": "",
+						"id": ""
+					},
+					"default_value": "",
+					"maxlength": "",
+					"placeholder": "",
+					"prepend": "",
+					"append": "",
+					"parent_repeater": "field_block_icon_list_items"
+				},
+				{
+					"key": "field_block_icon_list_text",
+					"label": "Text",
+					"name": "text",
+					"aria-label": "",
+					"type": "text",
+					"instructions": "",
+					"required": 0,
+					"conditional_logic": 0,
+					"wrapper": {
+						"width": "",
+						"class": "",
+						"id": ""
+					},
+					"default_value": "",
+					"maxlength": "",
+					"placeholder": "",
+					"prepend": "",
+					"append": "",
+					"parent_repeater": "field_block_icon_list_items"
+				}
+			]
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "block",
+				"operator": "==",
+				"value": "goodapps/icon-list"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "normal",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "",
+	"show_in_rest": 0,
+	"modified": 1798558000
+}

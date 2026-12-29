@@ -31,8 +31,8 @@ function goodapps_menu( $location, $id = '' ) {
 
 function goodapps_default_menu( $args ) {
 	$links = array(
-		'/apps/'           => goodapps_text( 'guide_title' ),
-		'/reviews/'        => goodapps_text( 'reviews_title' ),
+		'/apps/'           => goodapps_list_page( 'apps' )[0],
+		'/reviews/'        => goodapps_list_page( 'reviews' )[0],
 		'/suggest-an-app/' => __( 'Suggest an app', 'goodapps-guide' ),
 	);
 	if ( 'footer' === $args['theme_location'] ) {

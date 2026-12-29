@@ -25,8 +25,8 @@ get_header();
 <main id="content" class="container">
 	<header>
 		<div>
-			<h1><?php echo is_tax() ? esc_html( wp_specialchars_decode( single_term_title( '', false ) ) ) : goodapps_text( 'guide_title' ); ?></h1>
-			<p><?php echo goodapps_text( 'guide_intro' ); ?></p>
+			<h1><?php echo is_tax() ? esc_html( wp_specialchars_decode( single_term_title( '', false ) ) ) : esc_html( goodapps_list_page( 'apps' )[0] ); ?></h1>
+			<p><?php echo esc_html( goodapps_list_page( 'apps' )[1] ); ?></p>
 			<label>
 				<?php esc_html_e( 'Search apps', 'goodapps-guide' ); ?>
 
@@ -102,9 +102,9 @@ get_header();
 				?>
 				<div class="empty">
 					<?php echo goodapps_illustration( 'bird', 270 ); ?>
-					<h3><?php echo goodapps_text( 'guide_empty_title' ); ?></h3>
-					<p><?php echo goodapps_text( 'guide_empty_text' ); ?></p>
-					<a href="<?php echo esc_url( get_post_type_archive_link( 'app' ) ); ?>" role="button"><?php echo goodapps_text( 'guide_empty_button' ); ?></a>
+					<h3><?php esc_html_e( 'Nothing on this branch', 'goodapps-guide' ); ?></h3>
+					<p><?php esc_html_e( 'No apps match those choices. Try removing one.', 'goodapps-guide' ); ?></p>
+					<a href="<?php echo esc_url( get_post_type_archive_link( 'app' ) ); ?>" role="button"><?php esc_html_e( 'See every app', 'goodapps-guide' ); ?></a>
 				</div>
 			<?php } ?>
 		</section>

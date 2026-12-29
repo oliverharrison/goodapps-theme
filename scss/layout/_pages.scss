@@ -16,7 +16,8 @@ main > section > header {
   }
 }
 
-.grid p {
+// Short text under an icon or in a card
+.grid :is(svg ~ p, article p) {
   color: var(--muted);
 }
 
@@ -99,8 +100,7 @@ main > header:has(> svg + svg) {
 }
 
 // Lists where each item has an icon, a heading and a line of text
-.with-icons,
-.with-aside > aside > ol {
+.with-icons {
   display: grid;
   gap: var(--space-3) var(--space-6);
   margin: 0;

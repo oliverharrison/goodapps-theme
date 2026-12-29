@@ -21,7 +21,7 @@ $others = get_posts(
 <main id="content" class="container">
 	<nav aria-label="<?php esc_attr_e( 'Breadcrumb', 'goodapps-guide' ); ?>">
 		<ul>
-			<li><a href="<?php echo esc_url( get_post_type_archive_link( 'post' ) ); ?>"><?php echo goodapps_text( 'reviews_title' ); ?></a></li>
+			<li><a href="<?php echo esc_url( get_post_type_archive_link( 'post' ) ); ?>"><?php echo esc_html( goodapps_list_page( 'reviews' )[0] ); ?></a></li>
 		</ul>
 	</nav>
 
@@ -40,7 +40,7 @@ $others = get_posts(
 		<div class="prose"><?php the_content(); ?></div>
 		<?php if ( $apps ) { ?>
 			<aside>
-				<h2><?php echo goodapps_text( 'reviews_app' ); ?></h2>
+				<h2><?php esc_html_e( 'The app', 'goodapps-guide' ); ?></h2>
 				<?php goodapps_cards( $apps, 'app-card' ); ?>
 			</aside>
 		<?php } ?>
@@ -48,7 +48,7 @@ $others = get_posts(
 
 	<?php if ( $others ) { ?>
 		<section>
-			<h2><?php echo goodapps_text( 'reviews_more' ); ?></h2>
+			<h2><?php esc_html_e( 'More reviews', 'goodapps-guide' ); ?></h2>
 			<?php goodapps_cards( $others, 'review-card' ); ?>
 		</section>
 	<?php } ?>
