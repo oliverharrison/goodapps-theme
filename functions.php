@@ -1,5 +1,8 @@
 <?php
 
+/* Wording that can be edited in the admin */
+require get_theme_file_path( 'inc/site-text.php' );
+
 /* Apps content type */
 require get_theme_file_path( 'inc/apps.php' );
 

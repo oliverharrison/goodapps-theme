@@ -25,11 +25,12 @@ get_header();
 <main id="content" class="container">
 	<header>
 		<div>
-			<h1><?php echo is_tax() ? esc_html( wp_specialchars_decode( single_term_title( '', false ) ) ) : 'The guide'; ?></h1>
-			<p>Every app here has been reviewed by a person.</p>
+			<h1><?php echo is_tax() ? esc_html( wp_specialchars_decode( single_term_title( '', false ) ) ) : goodapps_text( 'guide_title' ); ?></h1>
+			<p><?php echo goodapps_text( 'guide_intro' ); ?></p>
 			<label>
-				Search apps
-				<input type="search" name="q" form="filters" value="<?php echo esc_attr( $filters['q'] ); ?>" placeholder="Name, category or platform">
+				<?php esc_html_e( 'Search apps', 'goodapps-guide' ); ?>
+
+				<input type="search" name="q" form="filters" value="<?php echo esc_attr( $filters['q'] ); ?>" placeholder="<?php esc_attr_e( 'Name, category or platform', 'goodapps-guide' ); ?>">
 			</label>
 		</div>
 		<?php echo goodapps_illustration( 'bird', 270 ); ?>
@@ -38,30 +39,32 @@ get_header();
 	<div class="with-sidebar">
 		<form id="filters" action="<?php echo esc_url( get_post_type_archive_link( 'app' ) ); ?>">
 			<details>
-				<summary><?php echo goodapps_icon( 'filter', 28 ); ?> Filters</summary>
+				<summary><?php echo goodapps_icon( 'filter', 28 ); ?> <?php esc_html_e( 'Filters', 'goodapps-guide' ); ?></summary>
 				<?php
-				goodapps_filter_group( 'platform', 'Platform', $options['platform'] );
-				goodapps_filter_group( 'privacy', 'Data collection', $options['privacy'] );
-				goodapps_filter_group( 'category', 'Category', $options['category'] );
+				goodapps_filter_group( 'platform', __( 'Platform', 'goodapps-guide' ), $options['platform'] );
+				goodapps_filter_group( 'privacy', __( 'Data collection', 'goodapps-guide' ), $options['privacy'] );
+				goodapps_filter_group( 'category', __( 'Category', 'goodapps-guide' ), $options['category'] );
 				?>
-				<button>Show apps</button>
+				<button><?php esc_html_e( 'Show apps', 'goodapps-guide' ); ?></button>
 			</details>
 		</form>
 
-		<section aria-label="Apps">
+		<section aria-label="<?php esc_attr_e( 'Apps', 'goodapps-guide' ); ?>">
 			<header>
-				<h2><?php printf( '%d %s', $count, 1 === $count ? 'app' : 'apps' ); ?></h2>
+				<h2><?php /* translators: %d: number of apps */ echo esc_html( sprintf( _n( '%d app', '%d apps', $count, 'goodapps-guide' ), $count ) ); ?></h2>
 				<label>
-					Sort by
+					<?php esc_html_e( 'Sort by', 'goodapps-guide' ); ?>
+
 					<select name="sort" form="filters">
-						<option value="new">Recently added</option>
-						<option value="name"<?php selected( $filters['sort'], 'name' ); ?>>Name, A to Z</option>
+						<option value="new"><?php esc_html_e( 'Recently added', 'goodapps-guide' ); ?></option>
+						<option value="name"<?php selected( $filters['sort'], 'name' ); ?>><?php esc_html_e( 'Name, A to Z', 'goodapps-guide' ); ?></option>
 					</select>
 				</label>
 				<?php if ( $filters['q'] || $filters['platform'] || $filters['privacy'] || $filters['category'] ) { ?>
 					<ul class="tags">
 						<?php
-						$remove = '<li><a href="%s" aria-label="Remove %s">%s %s</a></li>';
+						/* translators: %s: a chosen filter */
+						$remove = '<li><a href="%s" aria-label="' . esc_attr__( 'Remove %s', 'goodapps-guide' ) . '">%s %s</a></li>';
 						if ( $filters['q'] ) {
 							$words = '“' . $filters['q'] . '”';
 							printf( $remove, esc_url( goodapps_url_without( 'q' ) ), esc_attr( $words ), esc_html( $words ), goodapps_icon( 'close', 14 ) );
@@ -72,7 +75,7 @@ get_header();
 							}
 						}
 						?>
-						<li><a href="<?php echo esc_url( get_post_type_archive_link( 'app' ) ); ?>">Clear all</a></li>
+						<li><a href="<?php echo esc_url( get_post_type_archive_link( 'app' ) ); ?>"><?php esc_html_e( 'Clear all', 'goodapps-guide' ); ?></a></li>
 					</ul>
 				<?php } ?>
 			</header>
@@ -90,18 +93,18 @@ get_header();
 				the_posts_pagination(
 					array(
 						'type'               => 'list',
-						'prev_text'          => 'Previous',
-						'next_text'          => 'Next',
-						'screen_reader_text' => 'Pages',
+						'prev_text'          => __( 'Previous', 'goodapps-guide' ),
+						'next_text'          => __( 'Next', 'goodapps-guide' ),
+						'screen_reader_text' => __( 'Pages', 'goodapps-guide' ),
 					)
 				);
 			} else {
 				?>
 				<div class="empty">
 					<?php echo goodapps_illustration( 'bird', 270 ); ?>
-					<h3>Nothing on this branch</h3>
-					<p>No apps match those choices. Try removing one.</p>
-					<a href="<?php echo esc_url( get_post_type_archive_link( 'app' ) ); ?>" role="button">See every app</a>
+					<h3><?php echo goodapps_text( 'guide_empty_title' ); ?></h3>
+					<p><?php echo goodapps_text( 'guide_empty_text' ); ?></p>
+					<a href="<?php echo esc_url( get_post_type_archive_link( 'app' ) ); ?>" role="button"><?php echo goodapps_text( 'guide_empty_button' ); ?></a>
 				</div>
 			<?php } ?>
 		</section>

@@ -9,11 +9,11 @@ get_header();
 		<div>
 			<?php if ( is_home() ) { ?>
 				<?php echo goodapps_icon( 'review', 56 ); ?>
-				<h1>Reviews</h1>
-				<p>Longer looks at the apps in the guide.</p>
+				<h1><?php echo goodapps_text( 'reviews_title' ); ?></h1>
+				<p><?php echo goodapps_text( 'reviews_intro' ); ?></p>
 			<?php } elseif ( is_search() ) { ?>
-				<h1>Search results</h1>
-				<p>For “<?php echo get_search_query(); ?>”</p>
+				<h1><?php esc_html_e( 'Search results', 'goodapps-guide' ); ?></h1>
+				<p><?php /* translators: %s: the words searched for */ printf( esc_html__( 'For “%s”', 'goodapps-guide' ), get_search_query() ); ?></p>
 			<?php } else { ?>
 				<h1><?php echo wp_kses_post( preg_replace( '/^[^:]+: /', '', get_the_archive_title() ) ); ?></h1>
 			<?php } ?>
@@ -21,7 +21,7 @@ get_header();
 		<?php echo goodapps_illustration( 'sun', 180 ); ?>
 	</header>
 
-	<section aria-label="Results">
+	<section aria-label="<?php esc_attr_e( 'Results', 'goodapps-guide' ); ?>">
 		<?php if ( have_posts() ) { ?>
 			<ul class="cards">
 				<?php
@@ -35,14 +35,14 @@ get_header();
 			the_posts_pagination(
 				array(
 					'type'               => 'list',
-					'prev_text'          => 'Previous',
-					'next_text'          => 'Next',
-					'screen_reader_text' => 'Pages',
+					'prev_text'          => __( 'Previous', 'goodapps-guide' ),
+					'next_text'          => __( 'Next', 'goodapps-guide' ),
+					'screen_reader_text' => __( 'Pages', 'goodapps-guide' ),
 				)
 			);
 		} else {
 			?>
-			<p>Nothing here yet. <a href="<?php echo esc_url( get_post_type_archive_link( 'app' ) ); ?>">Have a look at the guide</a>.</p>
+			<p><?php esc_html_e( 'Nothing here yet.', 'goodapps-guide' ); ?> <a href="<?php echo esc_url( get_post_type_archive_link( 'app' ) ); ?>"><?php esc_html_e( 'Have a look at the guide', 'goodapps-guide' ); ?></a>.</p>
 		<?php } ?>
 	</section>
 </main>

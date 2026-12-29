@@ -68,13 +68,13 @@ function goodapps_receive_suggestion() {
 
 	$errors = array();
 	if ( '' === $values['app_name'] ) {
-		$errors['app_name'] = 'Add the app’s name.';
+		$errors['app_name'] = __( 'Add the app’s name.', 'goodapps-guide' );
 	}
 	if ( ! preg_match( '#^https?://[^\s/]+\.[^\s]+$#i', $values['app_link'] ) ) {
-		$errors['app_link'] = 'Add a full link, starting with https://';
+		$errors['app_link'] = __( 'Add a full link, starting with https://', 'goodapps-guide' );
 	}
 	if ( ! $errors && goodapps_is_spam( $post ) ) {
-		$errors['form'] = 'That didn’t go through. Please wait a few seconds and send it again.';
+		$errors['form'] = __( 'That didn’t go through. Please wait a few seconds and send it again.', 'goodapps-guide' );
 	}
 
 	if ( ! $errors ) {
@@ -96,7 +96,7 @@ function goodapps_receive_suggestion() {
 			wp_safe_redirect( add_query_arg( 'sent', 1, get_permalink() ) );
 			exit;
 		}
-		$errors['form'] = 'Something went wrong on our side. Please try again.';
+		$errors['form'] = __( 'Something went wrong on our side. Please try again.', 'goodapps-guide' );
 	}
 
 	goodapps_suggestion_result( compact( 'values', 'errors' ) );

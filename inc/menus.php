@@ -31,16 +31,16 @@ function goodapps_menu( $location, $id = '' ) {
 
 function goodapps_default_menu( $args ) {
 	$links = array(
-		'/apps/'           => 'The guide',
-		'/reviews/'        => 'Reviews',
-		'/suggest-an-app/' => 'Suggest an app',
+		'/apps/'           => goodapps_text( 'guide_title' ),
+		'/reviews/'        => goodapps_text( 'reviews_title' ),
+		'/suggest-an-app/' => __( 'Suggest an app', 'goodapps-guide' ),
 	);
 	if ( 'footer' === $args['theme_location'] ) {
 		$links += array(
-			'/method/'         => 'Method',
-			'/about/'          => 'About',
-			'/privacy-policy/' => 'Privacy',
-			'/terms/'          => 'Terms',
+			'/method/'         => __( 'Method', 'goodapps-guide' ),
+			'/about/'          => __( 'About', 'goodapps-guide' ),
+			'/privacy-policy/' => __( 'Privacy', 'goodapps-guide' ),
+			'/terms/'          => __( 'Terms', 'goodapps-guide' ),
 		);
 	}
 
