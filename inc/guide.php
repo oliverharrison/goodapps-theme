@@ -130,7 +130,8 @@ function goodapps_filter_group( $name, $legend, $options, $show = 6 ) {
 	echo '<fieldset><legend>', esc_html( $legend ), '</legend>', implode( '', array_slice( $boxes, 0, $show ) );
 	if ( count( $boxes ) > $show ) {
 		$open = array_intersect( array_slice( array_keys( $options ), $show ), $chosen );
-		printf( '<details%s><summary>Show all %d</summary>%s</details>', $open ? ' open' : '', count( $boxes ), implode( '', array_slice( $boxes, $show ) ) );
+		/* translators: %d: number of choices */
+		printf( '<details%s><summary>%s</summary>%s</details>', $open ? ' open' : '', esc_html( sprintf( __( 'Show all %d', 'goodapps-guide' ), count( $boxes ) ) ), implode( '', array_slice( $boxes, $show ) ) );
 	}
 	echo '</fieldset>';
 }

@@ -22,8 +22,8 @@ $checked  = $checked ? DateTime::createFromFormat( 'Ymd', $checked ) : false;
 $policies = array();
 foreach (
 	array(
-		'privacy_policy' => array( 'Privacy policy', 'Read the privacy policy' ),
-		'terms'          => array( 'Terms of service', 'Read the terms' ),
+		'privacy_policy' => array( esc_html__( 'Privacy policy', 'goodapps-guide' ), esc_html__( 'Read the privacy policy', 'goodapps-guide' ) ),
+		'terms'          => array( esc_html__( 'Terms of service', 'goodapps-guide' ), esc_html__( 'Read the terms', 'goodapps-guide' ) ),
 	) as $name => list( $title, $link_text )
 ) {
 	$url = get_field( "{$name}_url" );
@@ -34,7 +34,7 @@ foreach (
 $summarised = array_filter( array_column( $policies, 3 ) );
 ?>
 <main id="content" class="container">
-	<nav aria-label="Breadcrumb">
+	<nav aria-label="<?php esc_attr_e( 'Breadcrumb', 'goodapps-guide' ); ?>">
 		<ul>
 			<li><a href="<?php echo esc_url( get_post_type_archive_link( 'app' ) ); ?>"><?php echo goodapps_text( 'guide_title' ); ?></a></li>
 			<?php if ( $category ) { ?>
@@ -61,7 +61,7 @@ $summarised = array_filter( array_column( $policies, 3 ) );
 			<?php if ( $screenshots ) { ?>
 				<section>
 					<h2><?php echo goodapps_text( 'app_screenshots' ); ?></h2>
-					<ul class="screenshots" tabindex="0" aria-label="Screenshots">
+					<ul class="screenshots" tabindex="0" aria-label="<?php esc_attr_e( 'Screenshots', 'goodapps-guide' ); ?>">
 						<?php foreach ( $screenshots as $image ) { ?>
 							<li><a href="<?php echo esc_url( $image['url'] ); ?>"><?php echo wp_get_attachment_image( $image['ID'], 'medium_large' ); ?></a></li>
 						<?php } ?>
@@ -78,8 +78,9 @@ $summarised = array_filter( array_column( $policies, 3 ) );
 								<?php
 								echo goodapps_platform_tags( (array) $version['platforms'] ), goodapps_privacy_badge( $version['privacy'] );
 
-								$source   = $version['privacy'] ? ( 'app-store' === $version['privacy_source'] ? 'From the App Store label.' : 'Our own check.' ) : 'We haven’t checked this one yet.';
-								$verified = $version['verified'] ? ' Last verified ' . $version['verified'] : '';
+								$source   = $version['privacy'] ? ( 'app-store' === $version['privacy_source'] ? __( 'From the App Store label.', 'goodapps-guide' ) : __( 'Our own check.', 'goodapps-guide' ) ) : __( 'We haven’t checked this one yet.', 'goodapps-guide' );
+								/* translators: %s: a date */
+								$verified = $version['verified'] ? ' ' . sprintf( __( 'Last verified %s', 'goodapps-guide' ), $version['verified'] ) : '';
 								?>
 								<p><?php echo esc_html( $source . $verified ); ?></p>
 								<?php if ( isset( $models[ $version['purchase_model'] ] ) ) { ?>
@@ -110,7 +111,7 @@ $summarised = array_filter( array_column( $policies, 3 ) );
 						<?php if ( $summarised ) { ?>
 							<footer>
 								<p>
-									<strong>Summarised with AI and checked by a person on <?php echo esc_html( $checked->format( 'j F Y' ) ); ?></strong><br>
+									<strong><?php /* translators: %s: a date */ echo esc_html( sprintf( __( 'Summarised with AI and checked by a person on %s', 'goodapps-guide' ), $checked->format( 'j F Y' ) ) ); ?></strong><br>
 									<?php echo goodapps_text( 'app_disclaimer' ); ?>
 								</p>
 							</footer>
@@ -135,7 +136,8 @@ $summarised = array_filter( array_column( $policies, 3 ) );
 					echo wpautop( esc_html( $note ) );
 				}
 				if ( $credit ) {
-					echo '<p>', goodapps_icon( 'heart', 24 ), ' Suggested by ', esc_html( $credit ), '</p>';
+					/* translators: %s: a person's name */
+					echo '<p>', goodapps_icon( 'heart', 24 ), ' ', esc_html( sprintf( __( 'Suggested by %s', 'goodapps-guide' ), $credit ) ), '</p>';
 				}
 				?>
 				<a class="brushed" href="<?php echo esc_url( $suggest ); ?>"><?php echo goodapps_text( 'app_outdated' ); ?></a>
@@ -146,29 +148,29 @@ $summarised = array_filter( array_column( $policies, 3 ) );
 			<article>
 				<h2><?php echo goodapps_text( 'app_glance' ); ?></h2>
 				<dl>
-					<dt>Platforms</dt>
+					<dt><?php esc_html_e( 'Platforms', 'goodapps-guide' ); ?></dt>
 					<dd><?php echo goodapps_platform_tags( $platforms ); ?></dd>
 					<?php if ( $category ) { ?>
-						<dt>Category</dt>
+						<dt><?php esc_html_e( 'Category', 'goodapps-guide' ); ?></dt>
 						<dd><?php echo get_the_term_list( get_the_ID(), 'app_category', '', ', ' ); ?></dd>
 					<?php } ?>
 					<?php if ( $prices ) { ?>
-						<dt>Price</dt>
+						<dt><?php esc_html_e( 'Price', 'goodapps-guide' ); ?></dt>
 						<?php foreach ( $prices as list( $price, $meaning ) ) { ?>
 							<dd><strong><?php echo esc_html( $price ); ?></strong><?php echo $meaning ? '<br>' . esc_html( $meaning ) : ''; ?></dd>
 						<?php } ?>
 					<?php } ?>
 					<?php if ( $rating ) { ?>
-						<dt>Our rating</dt>
+						<dt><?php esc_html_e( 'Our rating', 'goodapps-guide' ); ?></dt>
 						<dd><?php echo goodapps_hearts( $rating ); ?></dd>
 					<?php } ?>
 					<?php if ( get_field( 'developer' ) ) { ?>
-						<dt>Made by</dt>
+						<dt><?php esc_html_e( 'Made by', 'goodapps-guide' ); ?></dt>
 						<dd><?php echo esc_html( get_field( 'developer' ) ); ?></dd>
 					<?php } ?>
 					<?php if ( get_field( 'open_source' ) ) { ?>
-						<dt>Source code</dt>
-						<dd><span><?php echo goodapps_icon( 'open-source', 24 ); ?> <strong>Open source</strong></span></dd>
+						<dt><?php esc_html_e( 'Source code', 'goodapps-guide' ); ?></dt>
+						<dd><span><?php echo goodapps_icon( 'open-source', 24 ); ?> <strong><?php esc_html_e( 'Open source', 'goodapps-guide' ); ?></strong></span></dd>
 					<?php } ?>
 				</dl>
 			</article>

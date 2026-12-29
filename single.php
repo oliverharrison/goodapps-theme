@@ -19,7 +19,7 @@ $others = get_posts(
 );
 ?>
 <main id="content" class="container">
-	<nav aria-label="Breadcrumb">
+	<nav aria-label="<?php esc_attr_e( 'Breadcrumb', 'goodapps-guide' ); ?>">
 		<ul>
 			<li><a href="<?php echo esc_url( get_post_type_archive_link( 'post' ) ); ?>"><?php echo goodapps_text( 'reviews_title' ); ?></a></li>
 		</ul>

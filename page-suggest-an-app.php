@@ -28,30 +28,32 @@ the_post();
 				<p role="status"><?php echo goodapps_text( 'suggest_thanks' ); ?></p>
 				<p>
 					<a href="<?php the_permalink(); ?>" role="button"><?php echo goodapps_text( 'panel_button' ); ?></a>
-					<a class="brushed" href="<?php echo esc_url( get_post_type_archive_link( 'app' ) ); ?>">Back to the guide</a>
+					<a class="brushed" href="<?php echo esc_url( get_post_type_archive_link( 'app' ) ); ?>"><?php esc_html_e( 'Back to the guide', 'goodapps-guide' ); ?></a>
 				</p>
 			</div>
 		<?php } else { ?>
 			<form method="post">
 				<?php if ( $errors ) { ?>
-					<p role="alert"><?php echo esc_html( $errors['form'] ?? 'Please check the fields marked below.' ); ?></p>
+					<p role="alert"><?php echo esc_html( $errors['form'] ?? __( 'Please check the fields marked below.', 'goodapps-guide' ) ); ?></p>
 				<?php } ?>
 
 				<label>
-					App name
-					<input name="app_name" required maxlength="100" placeholder="For example, Organic Maps" value="<?php echo esc_attr( $values['app_name'] ?? ( $about ? wp_specialchars_decode( get_the_title( $about ), ENT_QUOTES ) : '' ) ); ?>"<?php echo $check( 'app_name' ); ?>>
+					<?php esc_html_e( 'App name', 'goodapps-guide' ); ?>
+
+					<input name="app_name" required maxlength="100" placeholder="<?php esc_attr_e( 'For example, Organic Maps', 'goodapps-guide' ); ?>" value="<?php echo esc_attr( $values['app_name'] ?? ( $about ? wp_specialchars_decode( get_the_title( $about ), ENT_QUOTES ) : '' ) ); ?>"<?php echo $check( 'app_name' ); ?>>
 					<?php echo $error( 'app_name' ); ?>
 				</label>
 
 				<label>
-					Link to the app
+					<?php esc_html_e( 'Link to the app', 'goodapps-guide' ); ?>
+
 					<input type="url" name="app_link" required maxlength="500" placeholder="https://" value="<?php echo esc_attr( $values['app_link'] ?? ( $about ? get_permalink( $about ) : '' ) ); ?>"<?php echo $check( 'app_link' ); ?>>
 					<?php echo $error( 'app_link' ); ?>
 				</label>
 
 				<?php if ( ! $about ) { ?>
 					<fieldset>
-						<legend>Where does it run?</legend>
+						<legend><?php esc_html_e( 'Where does it run?', 'goodapps-guide' ); ?></legend>
 						<?php foreach ( goodapps_platforms() as $slug => $name ) { ?>
 							<label><input type="checkbox" name="platforms[]" value="<?php echo $slug; ?>"<?php checked( in_array( $slug, $values['platforms'] ?? array(), true ) ); ?>> <?php echo $name; ?></label>
 						<?php } ?>
@@ -59,21 +61,23 @@ the_post();
 				<?php } ?>
 
 				<label>
-					<?php echo $about ? 'What’s changed?' : 'Why do you like it?'; ?>
-					<textarea name="reason" rows="4" maxlength="2000" placeholder="A sentence or two is plenty."><?php echo esc_textarea( $values['reason'] ?? '' ); ?></textarea>
+					<?php echo $about ? esc_html__( 'What’s changed?', 'goodapps-guide' ) : esc_html__( 'Why do you like it?', 'goodapps-guide' ); ?>
+					<textarea name="reason" rows="4" maxlength="2000" placeholder="<?php esc_attr_e( 'A sentence or two is plenty.', 'goodapps-guide' ); ?>"><?php echo esc_textarea( $values['reason'] ?? '' ); ?></textarea>
 				</label>
 
 				<label>
-					Your name (optional)
-					<input name="credit" maxlength="100" autocomplete="name" placeholder="So we can credit you on the app’s page" value="<?php echo esc_attr( $values['credit'] ?? '' ); ?>">
+					<?php esc_html_e( 'Your name (optional)', 'goodapps-guide' ); ?>
+
+					<input name="credit" maxlength="100" autocomplete="name" placeholder="<?php esc_attr_e( 'So we can credit you on the app’s page', 'goodapps-guide' ); ?>" value="<?php echo esc_attr( $values['credit'] ?? '' ); ?>">
 				</label>
 
 				<label hidden>
-					Leave this empty
+					<?php esc_html_e( 'Leave this empty', 'goodapps-guide' ); ?>
+
 					<input name="website" tabindex="-1" autocomplete="off">
 				</label>
 				<input type="hidden" name="started" value="<?php echo esc_attr( goodapps_form_stamp() ); ?>">
-				<button name="goodapps_suggest" value="1">Send suggestion</button>
+				<button name="goodapps_suggest" value="1"><?php esc_html_e( 'Send suggestion', 'goodapps-guide' ); ?></button>
 			</form>
 		<?php } ?>
 

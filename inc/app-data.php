@@ -6,10 +6,10 @@
 /* The privacy labels, in order, with what each one means. */
 function goodapps_privacy_labels() {
 	return array(
-		'not-collected' => array( 'Data not collected', goodapps_text( 'label_not_collected' ) ),
-		'minimal'       => array( 'Minimal collection', goodapps_text( 'label_minimal' ) ),
-		'transparent'   => array( 'Transparent data use', goodapps_text( 'label_transparent' ) ),
-		'varies'        => array( 'Varies by platform', goodapps_text( 'label_varies' ) ),
+		'not-collected' => array( __( 'Data not collected', 'goodapps-guide' ), goodapps_text( 'label_not_collected' ) ),
+		'minimal'       => array( __( 'Minimal collection', 'goodapps-guide' ), goodapps_text( 'label_minimal' ) ),
+		'transparent'   => array( __( 'Transparent data use', 'goodapps-guide' ), goodapps_text( 'label_transparent' ) ),
+		'varies'        => array( __( 'Varies by platform', 'goodapps-guide' ), goodapps_text( 'label_varies' ) ),
 	);
 }
 
@@ -66,11 +66,11 @@ function goodapps_app_icon( $size = 'thumbnail' ) {
 
 function goodapps_purchase_models() {
 	return array(
-		'free'         => array( 'Free', '' ),
-		'freemium'     => array( 'Freemium', 'Free to start, with paid extras' ),
-		'one-time'     => array( 'One-time purchase', 'Pay once and keep it' ),
-		'subscription' => array( 'Subscription', 'Pay monthly or yearly' ),
-		'free-unlock'  => array( 'Free, with a one-time unlock', 'Pay once for the full version' ),
+		'free'         => array( __( 'Free', 'goodapps-guide' ), '' ),
+		'freemium'     => array( __( 'Freemium', 'goodapps-guide' ), __( 'Free to start, with paid extras', 'goodapps-guide' ) ),
+		'one-time'     => array( __( 'One-time purchase', 'goodapps-guide' ), __( 'Pay once and keep it', 'goodapps-guide' ) ),
+		'subscription' => array( __( 'Subscription', 'goodapps-guide' ), __( 'Pay monthly or yearly', 'goodapps-guide' ) ),
+		'free-unlock'  => array( __( 'Free, with a one-time unlock', 'goodapps-guide' ), __( 'Pay once for the full version', 'goodapps-guide' ) ),
 	);
 }
 
@@ -81,7 +81,9 @@ function goodapps_hearts( $rating ) {
 	for ( $i = 1; $i <= 5; $i++ ) {
 		$hearts .= $i <= round( $rating ) ? goodapps_icon( 'heart', 22 ) : str_replace( '<svg ', '<svg opacity="0.25" ', goodapps_icon( 'heart', 22 ) );
 	}
-	return "<span>$hearts <strong>$rating out of 5</strong></span>";
+	/* translators: %s: a rating, such as 4.5 */
+	$label = esc_html( sprintf( __( '%s out of 5', 'goodapps-guide' ), $rating ) );
+	return "<span>$hearts <strong>$label</strong></span>";
 }
 
 /* The name and icon for a link, based on where it goes. */
@@ -131,9 +133,9 @@ function goodapps_app_links() {
 		$icon      = array_key_first( $platforms ) ?? '';
 		$add( $version['link'] ?? '', implode( ', ', $platforms ), '', $icon );
 	}
-	$add( get_field( 'source_url' ), 'Source code' );
+	$add( get_field( 'source_url' ), __( 'Source code', 'goodapps-guide' ) );
 	$website = get_field( 'website' );
-	$add( $website, preg_replace( '/^www\./', '', (string) wp_parse_url( (string) $website, PHP_URL_HOST ) ), 'Website', 'external' );
+	$add( $website, preg_replace( '/^www\./', '', (string) wp_parse_url( (string) $website, PHP_URL_HOST ) ), __( 'Website', 'goodapps-guide' ), 'external' );
 	foreach ( (array) get_field( 'links' ) as $link ) {
 		if ( $link ) {
 			$add( $link['url'], goodapps_link_details( $link['url'] )[0], $link['label'] );
