@@ -1,7 +1,7 @@
 <?php
 
-/* Wording that can be edited in the admin */
-require get_theme_file_path( 'inc/site-text.php' );
+/* The block editor */
+require get_theme_file_path( 'inc/blocks.php' );
 
 /* Apps content type */
 require get_theme_file_path( 'inc/apps.php' );
@@ -80,16 +80,13 @@ remove_action( 'wp_head', 'feed_links_extra', 3 );
 /* Meta robot */
 remove_filter('wp_robots', 'wp_robots_max_image_preview_large');
 
-/* Styles. Blocks used on a page still load their own small stylesheet. */
-add_filter( 'should_load_separate_core_block_assets', '__return_true' );
+/* Styles. The theme styles plain HTML, so none of WordPress's block or theme.json CSS is needed. */
 add_action( 'wp_enqueue_scripts', function() {
 	wp_dequeue_style( 'wp-block-library' );
 	wp_dequeue_style( 'classic-theme-styles' );
-
-	// Keep the settings from theme.json, but not WordPress's own element styles, which fight with Pico.
-	wp_dequeue_style( 'global-styles' );
-	wp_add_inline_style( 'main', wp_get_global_stylesheet( array( 'variables', 'presets', 'base-layout-styles' ) ) );
 }, 100 );
+remove_action( 'wp_enqueue_scripts', 'wp_enqueue_global_styles' );
+remove_action( 'wp_footer', 'wp_enqueue_global_styles', 1 );
 
 /* Heartbeat: only the admin needs it, for autosave and post locking */
 add_action( 'init', function() {

@@ -24,8 +24,29 @@ function goodapps_filters() {
 	return $filters;
 }
 
+/**
+ * The title and intro of a page that lists things: "apps" or "reviews". They come from the
+ * title and excerpt of the page with that address, under Pages.
+ */
+function goodapps_list_page( $slug ) {
+	static $pages = array();
+	if ( isset( $pages[ $slug ] ) ) {
+		return $pages[ $slug ];
+	}
+
+	$text = array(
+		'apps'    => array( __( 'The guide', 'goodapps-guide' ), __( 'Every app here has been reviewed by a person.', 'goodapps-guide' ) ),
+		'reviews' => array( __( 'Reviews', 'goodapps-guide' ), __( 'Longer looks at the apps in the guide.', 'goodapps-guide' ) ),
+	)[ $slug ];
+	$page = get_page_by_path( $slug );
+	if ( $page && 'publish' === $page->post_status ) {
+		$text = array( $page->post_title, $page->post_excerpt ?: $text[1] );
+	}
+	return $pages[ $slug ] = $text;
+}
+
 /* Call it "The guide" in the browser tab too. */
-add_filter( 'post_type_archive_title', fn( $title, $type ) => 'app' === $type ? goodapps_text( 'guide_title' ) : $title, 10, 2 );
+add_filter( 'post_type_archive_title', fn( $title, $type ) => 'app' === $type ? goodapps_list_page( 'apps' )[0] : $title, 10, 2 );
 
 add_action( 'pre_get_posts', 'goodapps_filter_apps' );
 function goodapps_filter_apps( $query ) {

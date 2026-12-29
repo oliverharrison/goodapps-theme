@@ -2,9 +2,9 @@
 <main id="content" class="container">
 	<header>
 		<div>
-			<h1><?php echo goodapps_text( 'missing_title' ); ?></h1>
-			<p><?php echo goodapps_text( 'missing_text' ); ?></p>
-			<a href="<?php echo esc_url( get_post_type_archive_link( 'app' ) ); ?>" role="button"><?php echo goodapps_text( 'missing_button' ); ?></a>
+			<h1><?php esc_html_e( 'Nothing on this branch', 'goodapps-guide' ); ?></h1>
+			<p><?php esc_html_e( 'This page has moved or never existed.', 'goodapps-guide' ); ?></p>
+			<a href="<?php echo esc_url( get_post_type_archive_link( 'app' ) ); ?>" role="button"><?php esc_html_e( 'Browse the guide', 'goodapps-guide' ); ?></a>
 		</div>
 		<?php echo goodapps_illustration( 'bird', 270 ); ?>
 	</header>
