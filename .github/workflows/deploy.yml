@@ -1,5 +1,6 @@
 # Copies the theme to the live site whenever main changes.
-# Only the theme folder is touched: never the database, uploads or plugins.
+# Only the theme folder is copied, never uploads or plugins. The one database change is
+# loading the ACF setup (post types, taxonomies and fields) from acf-json.
 # The server details are kept in the repository's Actions secrets.
 name: Deploy theme
 
@@ -47,3 +48,13 @@ jobs:
             --exclude-from=.deployignore \
             -e "ssh -i ~/.ssh/deploy_key -p $PORT -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
             ./ "$REMOTE_USER@$HOST:$REMOTE_PATH/"
+
+      - name: Load the ACF setup
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          PORT: ${{ secrets.DEPLOY_PORT }}
+          REMOTE_USER: ${{ secrets.DEPLOY_USER }}
+          REMOTE_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -p "$PORT" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            "$REMOTE_USER@$HOST" "cd '$REMOTE_PATH' && wp acf json sync && wp rewrite flush"
