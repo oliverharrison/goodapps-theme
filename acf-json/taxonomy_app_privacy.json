@@ -1,0 +1,62 @@
+{
+    "key": "taxonomy_app_privacy",
+    "title": "Privacy labels",
+    "menu_order": 0,
+    "active": true,
+    "taxonomy": "app_privacy",
+    "object_type": [
+        "app"
+    ],
+    "advanced_configuration": 1,
+    "import_source": "",
+    "import_date": "",
+    "labels": {
+        "name": "Privacy labels",
+        "singular_name": "Privacy label",
+        "add_new_item": "Add Privacy label",
+        "edit_item": "Edit Privacy label",
+        "search_items": "Search Privacy labels",
+        "all_items": "All Privacy labels"
+    },
+    "description": "Filled in from each app's versions, so there's no box for it on the app itself.",
+    "capabilities": {
+        "manage_terms": "manage_categories",
+        "edit_terms": "manage_categories",
+        "delete_terms": "manage_categories",
+        "assign_terms": "edit_posts"
+    },
+    "public": true,
+    "publicly_queryable": true,
+    "hierarchical": false,
+    "show_ui": true,
+    "show_in_menu": false,
+    "show_in_nav_menus": true,
+    "show_in_rest": true,
+    "rest_base": "",
+    "rest_namespace": "wp\/v2",
+    "rest_controller_class": "WP_REST_Terms_Controller",
+    "show_tagcloud": false,
+    "show_in_quick_edit": false,
+    "show_admin_column": true,
+    "rewrite": {
+        "permalink_rewrite": "custom_permalink",
+        "slug": "apps\/privacy",
+        "with_front": false,
+        "rewrite_hierarchical": false
+    },
+    "query_var": "taxonomy_key",
+    "query_var_name": "",
+    "default_term": {
+        "default_term_enabled": false,
+        "default_term_name": "",
+        "default_term_slug": "",
+        "default_term_description": ""
+    },
+    "sort": null,
+    "meta_box": "disabled",
+    "meta_box_cb": "",
+    "meta_box_sanitize_cb": "",
+    "enable_acf_abilities": true,
+    "ai_description": "",
+    "modified": 1798553705
+}
