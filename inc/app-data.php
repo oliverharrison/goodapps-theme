@@ -74,6 +74,15 @@ function goodapps_purchase_models() {
 	);
 }
 
+/* An app's price in a few words, for its card. Empty until every version has one. */
+function goodapps_app_price() {
+	$models = array_unique( array_column( array_filter( (array) get_field( 'versions' ) ), 'purchase_model' ) );
+	if ( ! $models || in_array( '', $models, true ) ) {
+		return '';
+	}
+	return count( $models ) > 1 ? __( 'Price varies', 'goodapps-guide' ) : goodapps_purchase_models()[ reset( $models ) ][0] ?? '';
+}
+
 /* Hearts for a rating out of five. */
 function goodapps_hearts( $rating ) {
 	$rating = (float) $rating;
