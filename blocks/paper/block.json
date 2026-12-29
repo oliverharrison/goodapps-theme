@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "goodapps/paper",
+	"title": "Paper panel",
+	"description": "Torn paper with a heading, text and a button, plus an icon or drawing. Put one first on a page, with a Heading 1, to replace the usual title.",
+	"category": "theme",
+	"icon": "cover-image",
+	"textdomain": "goodapps-guide",
+	"acf": {
+		"blockVersion": 3,
+		"mode": "preview",
+		"renderTemplate": "render.php"
+	},
+	"supports": {
+		"align": false,
+		"html": false,
+		"customClassName": false,
+		"jsx": true
+	}
+}
