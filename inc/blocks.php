@@ -6,7 +6,7 @@
  * them off, so a heading is just <h2> and the theme's CSS styles it. Classes typed under
  * Advanced > Additional CSS class are kept.
  *
- *   Columns   <div class="grid">
+ *   Columns   <div class="grid">, or the "Main and sidebar" style with an <aside>
  *   Buttons   <p><a role="button">
  *   Accordion <details>, with no script
  */
@@ -22,6 +22,13 @@ function goodapps_register_blocks() {
 		array(
 			'name'  => 'brushed',
 			'label' => __( 'Brushed link', 'goodapps-guide' ),
+		)
+	);
+	register_block_style(
+		'core/columns',
+		array(
+			'name'  => 'sidebar',
+			'label' => __( 'Main and sidebar', 'goodapps-guide' ),
 		)
 	);
 	register_block_pattern_category( 'goodapps', array( 'label' => __( 'GoodApps Guide', 'goodapps-guide' ) ) );
@@ -65,11 +72,26 @@ function goodapps_unwrap( $html ) {
 	return preg_replace( '#^\s*<div[^>]*>|</div>\s*$#', '', $html );
 }
 
-add_filter( 'render_block_core/columns', fn( $html, $block ) => goodapps_div( 'grid', $html, $block ), 10, 2 );
-add_filter( 'render_block_core/column', fn( $html, $block ) => goodapps_div( '', $html, $block ), 10, 2 );
-function goodapps_div( $class, $html, $block ) {
-	$class = trim( $class . ' ' . ( $block['attrs']['className'] ?? '' ) );
-	return ( $class ? '<div class="' . esc_attr( $class ) . '">' : '<div>' ) . goodapps_unwrap( $html ) . '</div>';
+add_filter( 'render_block_core/column', 'goodapps_plain_column', 10, 2 );
+function goodapps_plain_column( $html, $block ) {
+	$class = $block['attrs']['className'] ?? '';
+	return '<div data-column' . ( $class ? ' class="' . esc_attr( $class ) . '"' : '' ) . '>' . goodapps_unwrap( $html ) . '</div>';
+}
+
+add_filter( 'render_block_core/columns', 'goodapps_plain_columns', 10, 2 );
+function goodapps_plain_columns( $html, $block ) {
+	$html    = rtrim( goodapps_unwrap( $html ) );
+	$sidebar = goodapps_has_sidebar( $block );
+	$last    = strrpos( $html, '<div data-column' );
+	if ( $sidebar && $last ) {
+		$html = substr( $html, 0, $last ) . '<aside' . substr( $html, $last + strlen( '<div data-column' ), -strlen( '</div>' ) ) . '</aside>';
+	}
+	$class = trim( ( $sidebar ? 'with-aside ' : 'grid ' ) . ( $block['attrs']['className'] ?? '' ) );
+	return '<div class="' . esc_attr( $class ) . '">' . str_replace( '<div data-column', '<div', $html ) . '</div>';
+}
+
+function goodapps_has_sidebar( $block ) {
+	return 'core/columns' === $block['blockName'] && str_contains( $block['attrs']['className'] ?? '', 'is-style-sidebar' );
 }
 
 add_filter( 'render_block_core/buttons', fn( $html ) => '<p>' . trim( goodapps_unwrap( $html ) ) . '</p>' );
@@ -118,28 +140,24 @@ function goodapps_remove_block_classes( $html ) {
 }
 
 /**
- * Print a page's blocks. Writing is kept to a comfortable width; paper panels, cards and
- * groups get the whole page. A page that's still empty shows the pattern instead.
+ * Print a page's blocks. Writing is kept to a comfortable width; paper panels, cards,
+ * groups and columns with a sidebar get the whole page. A page that's still empty shows
+ * the pattern instead.
  *
  * @param string $pattern A file in the patterns folder, such as "homepage".
- * @param bool   $layout  Set to false to print the blocks as they are.
  */
-function goodapps_page_content( $pattern = '', $layout = true ) {
+function goodapps_page_content( $pattern = '' ) {
 	$content = get_the_content();
 	if ( '' === trim( $content ) && $pattern ) {
 		ob_start();
 		include get_theme_file_path( "patterns/$pattern.php" );
 		$content = ob_get_clean();
 	}
-	if ( ! $layout ) {
-		echo apply_filters( 'the_content', $content );
-		return;
-	}
 
 	$html    = '';
 	$writing = '';
 	foreach ( parse_blocks( $content ) as $block ) {
-		if ( in_array( $block['blockName'], array( 'goodapps/paper', 'goodapps/cards', 'core/group' ), true ) ) {
+		if ( in_array( $block['blockName'], array( 'goodapps/paper', 'goodapps/cards', 'core/group' ), true ) || goodapps_has_sidebar( $block ) ) {
 			$html   .= goodapps_prose( $writing ) . serialize_block( $block );
 			$writing = '';
 		} else {
