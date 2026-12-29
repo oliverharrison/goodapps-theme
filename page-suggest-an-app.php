@@ -16,8 +16,8 @@ the_post();
 	<header>
 		<div>
 			<?php echo goodapps_icon( 'suggest', 56 ); ?>
-			<h1><?php echo $about ? 'Suggest a change' : esc_html( get_the_title() ); ?></h1>
-			<p><?php echo $about ? 'Tell us what’s out of date, and a person will check it.' : 'Tell us about an app that treats people well.'; ?></p>
+			<h1><?php echo $about ? goodapps_text( 'suggest_edit_title' ) : esc_html( get_the_title() ); ?></h1>
+			<p><?php echo goodapps_text( $about ? 'suggest_edit_intro' : 'suggest_intro' ); ?></p>
 		</div>
 		<?php echo goodapps_illustration( 'bird', 270 ); ?>
 	</header>
@@ -25,9 +25,9 @@ the_post();
 	<div class="with-aside">
 		<?php if ( isset( $_GET['sent'] ) ) { ?>
 			<div>
-				<p role="status">Thanks! That’s in, and a person will check it before anything changes in the guide.</p>
+				<p role="status"><?php echo goodapps_text( 'suggest_thanks' ); ?></p>
 				<p>
-					<a href="<?php the_permalink(); ?>" role="button">Suggest an app</a>
+					<a href="<?php the_permalink(); ?>" role="button"><?php echo goodapps_text( 'panel_button' ); ?></a>
 					<a class="brushed" href="<?php echo esc_url( get_post_type_archive_link( 'app' ) ); ?>">Back to the guide</a>
 				</p>
 			</div>
@@ -78,11 +78,11 @@ the_post();
 		<?php } ?>
 
 		<aside>
-			<h2>What happens next</h2>
+			<h2><?php echo goodapps_text( 'suggest_next' ); ?></h2>
 			<ol>
-				<li><?php echo goodapps_icon( 'search', 44 ); ?><div><h3>We look it up</h3><p>A person finds the app and reads its privacy label.</p></div></li>
-				<li><?php echo goodapps_icon( 'review', 44 ); ?><div><h3>We try it</h3><p>If it looks like a good fit, it gets a proper review.</p></div></li>
-				<li><?php echo goodapps_icon( 'heart', 44 ); ?><div><h3>It joins the guide</h3><p>Good apps are listed, with your name if you gave one.</p></div></li>
+				<li><?php echo goodapps_icon( 'search', 44 ); ?><div><h3><?php echo goodapps_text( 'suggest_step1_title' ); ?></h3><p><?php echo goodapps_text( 'suggest_step1_text' ); ?></p></div></li>
+				<li><?php echo goodapps_icon( 'review', 44 ); ?><div><h3><?php echo goodapps_text( 'suggest_step2_title' ); ?></h3><p><?php echo goodapps_text( 'suggest_step2_text' ); ?></p></div></li>
+				<li><?php echo goodapps_icon( 'heart', 44 ); ?><div><h3><?php echo goodapps_text( 'suggest_step3_title' ); ?></h3><p><?php echo goodapps_text( 'suggest_step3_text' ); ?></p></div></li>
 			</ol>
 		</aside>
 	</div>

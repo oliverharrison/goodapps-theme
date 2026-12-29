@@ -25,7 +25,7 @@ function goodapps_filters() {
 }
 
 /* Call it "The guide" in the browser tab too. */
-add_filter( 'post_type_archive_title', fn( $title, $type ) => 'app' === $type ? 'The guide' : $title, 10, 2 );
+add_filter( 'post_type_archive_title', fn( $title, $type ) => 'app' === $type ? goodapps_text( 'guide_title' ) : $title, 10, 2 );
 
 add_action( 'pre_get_posts', 'goodapps_filter_apps' );
 function goodapps_filter_apps( $query ) {

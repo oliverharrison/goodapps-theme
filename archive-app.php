@@ -25,8 +25,8 @@ get_header();
 <main id="content" class="container">
 	<header>
 		<div>
-			<h1><?php echo is_tax() ? esc_html( wp_specialchars_decode( single_term_title( '', false ) ) ) : 'The guide'; ?></h1>
-			<p>Every app here has been reviewed by a person.</p>
+			<h1><?php echo is_tax() ? esc_html( wp_specialchars_decode( single_term_title( '', false ) ) ) : goodapps_text( 'guide_title' ); ?></h1>
+			<p><?php echo goodapps_text( 'guide_intro' ); ?></p>
 			<label>
 				Search apps
 				<input type="search" name="q" form="filters" value="<?php echo esc_attr( $filters['q'] ); ?>" placeholder="Name, category or platform">
@@ -99,9 +99,9 @@ get_header();
 				?>
 				<div class="empty">
 					<?php echo goodapps_illustration( 'bird', 270 ); ?>
-					<h3>Nothing on this branch</h3>
-					<p>No apps match those choices. Try removing one.</p>
-					<a href="<?php echo esc_url( get_post_type_archive_link( 'app' ) ); ?>" role="button">See every app</a>
+					<h3><?php echo goodapps_text( 'guide_empty_title' ); ?></h3>
+					<p><?php echo goodapps_text( 'guide_empty_text' ); ?></p>
+					<a href="<?php echo esc_url( get_post_type_archive_link( 'app' ) ); ?>" role="button"><?php echo goodapps_text( 'guide_empty_button' ); ?></a>
 				</div>
 			<?php } ?>
 		</section>

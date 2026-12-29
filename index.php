@@ -9,8 +9,8 @@ get_header();
 		<div>
 			<?php if ( is_home() ) { ?>
 				<?php echo goodapps_icon( 'review', 56 ); ?>
-				<h1>Reviews</h1>
-				<p>Longer looks at the apps in the guide.</p>
+				<h1><?php echo goodapps_text( 'reviews_title' ); ?></h1>
+				<p><?php echo goodapps_text( 'reviews_intro' ); ?></p>
 			<?php } elseif ( is_search() ) { ?>
 				<h1>Search results</h1>
 				<p>For “<?php echo get_search_query(); ?>”</p>

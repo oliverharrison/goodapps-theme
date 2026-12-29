@@ -6,10 +6,10 @@
 /* The privacy labels, in order, with what each one means. */
 function goodapps_privacy_labels() {
 	return array(
-		'not-collected' => array( 'Data not collected', 'The developer says the app collects no data.' ),
-		'minimal'       => array( 'Minimal collection', 'It collects a little, such as crash reports, and nothing tied to who you are.' ),
-		'transparent'   => array( 'Transparent data use', 'It collects data tied to you, and is clear about what and why.' ),
-		'varies'        => array( 'Varies by platform', 'The answer is different on some platforms. The app’s page shows each one.' ),
+		'not-collected' => array( 'Data not collected', goodapps_text( 'label_not_collected' ) ),
+		'minimal'       => array( 'Minimal collection', goodapps_text( 'label_minimal' ) ),
+		'transparent'   => array( 'Transparent data use', goodapps_text( 'label_transparent' ) ),
+		'varies'        => array( 'Varies by platform', goodapps_text( 'label_varies' ) ),
 	);
 }
 
