@@ -10,8 +10,8 @@ require get_theme_file_path( 'inc/apps.php' );
 require get_theme_file_path( 'inc/app-data.php' );
 require get_theme_file_path( 'inc/guide.php' );
 
-/* The "Suggest an app" form */
-require get_theme_file_path( 'inc/suggestions.php' );
+/* Forms */
+require get_theme_file_path( 'inc/forms.php' );
 
 /* Logo, icons and favicon */
 require get_theme_file_path( 'inc/images.php' );
