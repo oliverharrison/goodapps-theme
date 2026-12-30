@@ -16,6 +16,7 @@ $privacy    = array_diff_key( array_map( fn( $label ) => $label[0], goodapps_pri
 $options    = array(
 	'platform' => goodapps_platforms(),
 	'privacy'  => $privacy,
+	'source'   => array( 'open' => __( 'Open source', 'goodapps-guide' ) ),
 	'category' => $categories,
 );
 $count      = $wp_query->found_posts;
@@ -43,6 +44,7 @@ get_header();
 				<?php
 				goodapps_filter_group( 'platform', __( 'Platform', 'goodapps-guide' ), $options['platform'] );
 				goodapps_filter_group( 'privacy', __( 'Data collection', 'goodapps-guide' ), $options['privacy'] );
+				goodapps_filter_group( 'source', __( 'Source code', 'goodapps-guide' ), $options['source'] );
 				goodapps_filter_group( 'category', __( 'Category', 'goodapps-guide' ), $options['category'] );
 				?>
 				<button><?php esc_html_e( 'Show apps', 'goodapps-guide' ); ?></button>
@@ -60,7 +62,7 @@ get_header();
 						<option value="name"<?php selected( $filters['sort'], 'name' ); ?>><?php esc_html_e( 'Name, A to Z', 'goodapps-guide' ); ?></option>
 					</select>
 				</label>
-				<?php if ( $filters['q'] || $filters['platform'] || $filters['privacy'] || $filters['category'] ) { ?>
+				<?php if ( $filters['q'] || $filters['platform'] || $filters['privacy'] || $filters['source'] || $filters['category'] ) { ?>
 					<ul class="tags">
 						<?php
 						/* translators: %s: a chosen filter */

@@ -20,6 +20,8 @@ function goodapps_filters() {
 		$filters[ $name ] = array_values( array_filter( array_unique( $slugs ), fn( $slug ) => term_exists( $slug, "app_$name" ) ) );
 	}
 
+	$filters['source'] = in_array( 'open', (array) ( $_GET['source'] ?? array() ), true ) ? array( 'open' ) : array();
+
 	$filters['sort'] = 'name' === ( $_GET['sort'] ?? '' ) ? 'name' : 'new';
 	return $filters;
 }
@@ -76,6 +78,14 @@ function goodapps_filter_apps( $query ) {
 		$query->set( 'tax_query', $tax_query );
 	}
 
+	$meta_query = array();
+	if ( $filters['source'] ) {
+		$meta_query[] = array(
+			'key'   => 'open_source',
+			'value' => '1',
+		);
+	}
+
 	// With both chosen, one of the app's listings has to match the platform and the label.
 	if ( $filters['platform'] && $filters['privacy'] ) {
 		$pairs = array();
@@ -84,16 +94,14 @@ function goodapps_filter_apps( $query ) {
 				$pairs[] = "$platform:$privacy";
 			}
 		}
-		$query->set(
-			'meta_query',
-			array(
-				array(
-					'key'     => '_listing',
-					'value'   => $pairs,
-					'compare' => 'IN',
-				),
-			)
+		$meta_query[] = array(
+			'key'     => '_listing',
+			'value'   => $pairs,
+			'compare' => 'IN',
 		);
+	}
+	if ( $meta_query ) {
+		$query->set( 'meta_query', $meta_query );
 	}
 
 	if ( '' !== $filters['q'] ) {
