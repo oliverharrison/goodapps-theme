@@ -1,0 +1,65 @@
+/* ======================
+  THE LOGO'S HEART
+  It beats when pointed at. When clicked it grows and fills in, and js/site.js
+  waits for that before going to the homepage.
+  ====================== */
+@property --beat {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1; // the heart's size
+}
+
+@property --filled {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@media (hover: hover) {
+  a[rel="home"]:hover {
+    animation: heartbeat 1.2s ease-in-out infinite;
+  }
+}
+
+a[rel="home"][data-going] {
+  animation: fill-heart 0.45s ease-out forwards;
+}
+
+@keyframes heartbeat {
+  0%,
+  60%,
+  100% {
+    --beat: 1;
+  }
+
+  15% {
+    --beat: 1.22;
+  }
+
+  30% {
+    --beat: 1.02;
+  }
+
+  43% {
+    --beat: 1.14;
+  }
+}
+
+@keyframes fill-heart {
+  45% {
+    --beat: 1.35;
+    --filled: 0;
+  }
+
+  80%,
+  100% {
+    --beat: 1.25;
+    --filled: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a[rel="home"] {
+    animation: none !important;
+  }
+}

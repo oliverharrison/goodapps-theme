@@ -288,3 +288,15 @@ if (!stillness.matches && !location.search) {
   addEventListener('beforeprint', () => deals.forEach((deal) => deal.finish()));
   document.addEventListener('focusin', (event) => deals.get(event.target.closest('.cards > li'))?.finish());
 }
+
+// The logo. Let its heart fill in before going to the homepage,
+// unless the link is being opened in another tab or window.
+document.querySelectorAll('a[rel="home"]').forEach((logo) => {
+  logo.addEventListener('click', (event) => {
+    if (stillness.matches || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    logo.dataset.going = '';
+    setTimeout(() => location.assign(logo.href), 420);
+  });
+  addEventListener('pageshow', () => delete logo.dataset.going); // coming back with the Back button
+});
