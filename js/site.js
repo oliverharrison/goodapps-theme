@@ -166,9 +166,10 @@ const songbird = document.getElementById('songbird');
 
 if (songbird) {
   const neck = [215, 195];
-  const jaw = [166, 157];
-  const closing = { upper: -34, lower: 6 }; // how far each half of the beak turns before the closed one takes over
-  const shapes = [...songbird.querySelectorAll('[data-bends]')].map((path) => ({ path, points: readPoints(path) }));
+  const shapes = [...songbird.querySelectorAll('[data-bends]')].map((path) => {
+    const open = path.dataset.open?.split(' ').map(Number); // where the closing beak's points start from
+    return { path, open, points: readPoints(path) };
+  });
   const isNight = () => root.dataset.theme === 'dark';
   let sleepiness = 0; // 0 is awake, 1 is asleep
   let moving = 0;
@@ -200,13 +201,12 @@ if (songbird) {
   // Draw it with its head tilted back this far. Asleep, its head drops and its beak shuts.
   function draw(tilt) {
     const degrees = tilt - 13 * sleepiness;
-    songbird.toggleAttribute('data-shut', sleepiness > 0.6);
-    shapes.forEach(({ path, points }) => {
-      const shut = (closing[path.dataset.beak] ?? 0) * sleepiness;
-      path.setAttribute('d', points.map((piece) => `M${piece.map((point) => {
-        const [x, y] = point;
+    songbird.toggleAttribute('data-sleepy', sleepiness > 0);
+    shapes.forEach(({ path, open, points }) => {
+      path.setAttribute('d', points.map((piece) => `M${piece.map((point, i) => {
+        const [x, y] = open ? [0, 1].map((k) => open[i * 2 + k] + (point[k] - open[i * 2 + k]) * sleepiness) : point;
         const along = Math.min(1, Math.max(0, (235 - y - 0.4 * (x - 160)) / 75));
-        return turn(turn(point, jaw, shut), neck, degrees * along * along * (3 - 2 * along))
+        return turn([x, y], neck, degrees * along * along * (3 - 2 * along))
           .map((number) => number.toFixed(1));
       }).join('L')}z`).join(''));
     });
@@ -246,7 +246,7 @@ if (songbird) {
     delete songbird.dataset.awake;
     songbird.dataset.singing = '';
     play(3400, (done) => {
-      const part = Math.min(1, done / 0.35);
+      const part = Math.min(1, done / 0.45);
       sleepiness = from + (1 - from) * part * part * (3 - 2 * part);
       draw(0);
     });

@@ -23,9 +23,9 @@
     overflow: visible;
   }
 
-  // Its beak is open in the drawing, with a closed one for sleeping
-  &:not([data-shut]) [data-beak="shut"],
-  &[data-shut] [data-beak]:not([data-beak="shut"]) {
+  // Its beak is drawn open. While it falls asleep, a second one closes smoothly.
+  &:not([data-sleepy]) [data-beak="closing"],
+  &[data-sleepy] [data-beak="open"] {
     display: none;
   }
 
