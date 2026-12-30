@@ -1,7 +1,7 @@
 /* ======================
   THE LOGO'S HEART
   It beats when pointed at. When clicked it grows and fills in, and js/site.js
-  waits for that before going to the homepage.
+  waits for that before going to the homepage, where it empties again.
   ====================== */
 @property --beat {
   syntax: "<number>";
@@ -23,6 +23,23 @@
 
 a[rel="home"][data-going] {
   animation: fill-heart 0.45s ease-out forwards;
+}
+
+[data-arriving] body > header a[rel="home"]:not([data-going]) {
+  animation: empty-heart 0.9s 0.2s ease-in-out backwards;
+
+  @media (hover: hover) {
+    &:hover {
+      animation: empty-heart 0.9s 0.2s ease-in-out backwards, heartbeat 1.2s 1.3s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes empty-heart {
+  from {
+    --beat: 1.25;
+    --filled: 1;
+  }
 }
 
 @keyframes heartbeat {

@@ -303,7 +303,16 @@ document.querySelectorAll('a[rel="home"]').forEach((logo) => {
     if (stillness.matches || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     logo.dataset.going = '';
+    sessionStorage.setItem('heart', 'full'); // read and removed as the next page loads
     setTimeout(() => location.assign(logo.href), 420);
   });
   addEventListener('pageshow', () => delete logo.dataset.going); // coming back with the Back button
+
+  // Once its heart has emptied, let it beat again as soon as it's pointed at
+  logo.addEventListener('animationend', ({ animationName }) => {
+    if (animationName !== 'empty-heart') return;
+    const done = () => delete root.dataset.arriving;
+    if (logo.matches(':hover')) logo.addEventListener('pointerleave', done, { once: true });
+    else done();
+  });
 });
