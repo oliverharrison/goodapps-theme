@@ -1,0 +1,74 @@
+/* ======================
+  SONGBIRD
+  Click it and it sings: js/site.js tilts its head back, its eyes close, and
+  its notes float away from its beak while new ones take their place.
+  ====================== */
+#songbird {
+  justify-self: center;
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-uneven);
+  background: none;
+  box-shadow: none;
+
+  svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  &:not([data-eyes="closed"]) [data-eye="closed"],
+  &[data-eyes="closed"] [data-eye="open"] {
+    display: none;
+  }
+
+  [data-note] {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  // How far each note is from the beak
+  [data-note]:nth-last-of-type(3) {
+    --from-beak: 30px, 45px;
+  }
+
+  [data-note]:nth-last-of-type(2) {
+    --from-beak: 85px, 85px;
+    --wait: 0.35s;
+  }
+
+  [data-note]:nth-last-of-type(1) {
+    --from-beak: 30px, 115px;
+    --wait: 0.7s;
+  }
+
+  &[data-singing] [data-note] {
+    animation: sing 2.4s var(--wait, 0s) ease-in-out;
+  }
+}
+
+@keyframes sing {
+  30% {
+    opacity: 0;
+    transform: translate(-0.5rem, -2.5rem) rotate(-8deg);
+  }
+
+  31% {
+    opacity: 0;
+    transform: translate(var(--from-beak)) scale(0.3) rotate(14deg);
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #songbird [data-note] {
+    animation: none !important;
+  }
+}

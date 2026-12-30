@@ -31,15 +31,14 @@ function goodapps_logo( $version = 'wide' ) {
 }
 
 /**
- * Get an illustration at a given width: "bird", "songbird", "sprig", "sun" or "sparkle".
+ * Get an illustration at a given width: "bird", "sprig", "sun" or "sparkle".
  */
 function goodapps_illustration( $name, $width ) {
 	$shapes = array(
-		'bird'     => 390 / 440,
-		'songbird' => 452 / 500,
-		'sprig'    => 215 / 340,
-		'sun'      => 1,
-		'sparkle'  => 1,
+		'bird'    => 390 / 440,
+		'sprig'   => 215 / 340,
+		'sun'     => 1,
+		'sparkle' => 1,
 	);
 
 	return goodapps_svg( 'illustrations', $name, $width, round( $width * $shapes[ $name ] ) );
@@ -58,6 +57,23 @@ function goodapps_svg( $file, $id, $width, $height, $label = '' ) {
 		$height,
 		$width / 20,
 		esc_url( $url )
+	);
+}
+
+/**
+ * The songbird sings when it's clicked. It's drawn right in the page, not linked
+ * like the others, so js/site.js can bend its neck and CSS can move its notes.
+ */
+function goodapps_songbird( $width ) {
+	$drawings = file_get_contents( get_theme_file_path( 'images/illustrations.svg' ) );
+	if ( ! preg_match( '#<symbol id="songbird"[^>]*>(.*?)</symbol>#s', $drawings, $songbird ) ) {
+		return '';
+	}
+	return sprintf(
+		'<button type="button" id="songbird" aria-label="%s"><svg aria-hidden="true" viewBox="0 0 500 452" style="width:%srem">%s</svg></button>',
+		esc_attr__( 'Make the bird sing', 'goodapps-guide' ),
+		$width / 20,
+		$songbird[1]
 	);
 }
 

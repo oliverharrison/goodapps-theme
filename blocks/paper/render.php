@@ -17,7 +17,7 @@ echo $opening ? '<header>' : '<section class="paper">';
 	</div>
 	<?php
 	if ( 'songbird' === $illustration ) {
-		echo goodapps_illustration( 'songbird', 450 ), goodapps_illustration( 'sun', 120 );
+		echo goodapps_songbird( 450 ), goodapps_illustration( 'sun', 120 );
 	} elseif ( $illustration ) {
 		echo goodapps_illustration( $illustration, 270 );
 	}

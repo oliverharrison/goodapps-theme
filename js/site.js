@@ -149,3 +149,76 @@ document.addEventListener('keydown', (event) => {
   document.activeElement.closest('[data-open-source]')?.querySelector('button')?.focus();
   openMark(null);
 });
+
+const stillness = matchMedia('(prefers-reduced-motion: reduce)');
+
+// The songbird. Its head and body are one shape, so its neck bends: every point
+// turns around the neck, fully at the head and not at all by the wing.
+const songbird = document.getElementById('songbird');
+
+if (songbird) {
+  const neck = [215, 195];
+  const shapes = [...songbird.querySelectorAll('[data-bends]')].map((path) => ({ path, points: readPoints(path) }));
+  let tilting = 0;
+
+  // The drawing is made of short straight lines: M, then l, with m starting each new piece
+  function readPoints(path) {
+    let x = 0;
+    let y = 0;
+    return path.getAttribute('d').match(/[Mm][^Mm]+/g).map((piece) => {
+      const numbers = piece.match(/-?\d*\.?\d+/g).map(Number);
+      if (piece[0] === 'M') x = y = 0;
+      const points = [];
+      for (let i = 0; i < numbers.length; i += 2) {
+        x += numbers[i];
+        y += numbers[i + 1];
+        points.push([x, y]);
+      }
+      [x, y] = points[0]; // z returns to where the piece began
+      return points;
+    });
+  }
+
+  function bend(degrees) {
+    const turn = (degrees * Math.PI) / 180;
+    shapes.forEach(({ path, points }) => {
+      path.setAttribute('d', points.map((piece) => `M${piece.map(([x, y]) => {
+        const along = Math.min(1, Math.max(0, (235 - y - 0.4 * (x - 160)) / 75));
+        const angle = turn * along * along * (3 - 2 * along);
+        const [dx, dy] = [x - neck[0], y - neck[1]];
+        return [
+          (neck[0] + dx * Math.cos(angle) - dy * Math.sin(angle)).toFixed(1),
+          (neck[1] + dx * Math.sin(angle) + dy * Math.cos(angle)).toFixed(1),
+        ];
+      }).join('L')}z`).join(''));
+    });
+  }
+
+  // Tilt back, hold, and return, with a slight sway while it sings
+  function tilt(degrees, duration, sway = 0) {
+    cancelAnimationFrame(tilting);
+    songbird.dataset.eyes = 'closed';
+    const ends = performance.now() + duration;
+
+    const step = (now) => {
+      const done = Math.min(1, Math.max(0, 1 - (ends - now) / duration));
+      const ease = Math.min(1, Math.sin(done * Math.PI) * 1.6);
+      if (!stillness.matches) bend(ease * (degrees + sway * Math.sin(done * Math.PI * 6)));
+      if (done < 1) return void (tilting = requestAnimationFrame(step));
+      delete songbird.dataset.eyes;
+      delete songbird.dataset.singing;
+    };
+    tilting = requestAnimationFrame(step);
+  }
+
+  songbird.addEventListener('click', () => {
+    if ('singing' in songbird.dataset) return;
+    songbird.dataset.singing = '';
+    tilt(16, 3100, 2);
+  });
+
+  // Now and then, a small tilt of the head
+  setInterval(() => {
+    if (!document.hidden && !stillness.matches && !('eyes' in songbird.dataset)) tilt(4, 900);
+  }, 9000);
+}
