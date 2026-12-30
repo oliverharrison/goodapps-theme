@@ -58,3 +58,58 @@ if (filters) {
     }
   });
 }
+
+// Hearts. The ones a visitor has clicked are remembered in their own browser, not in a cookie.
+const loveButtons = document.querySelectorAll('[data-love]');
+let loved = JSON.parse(localStorage.getItem('loved') || '[]');
+
+function showLove(id, count) {
+  loveButtons.forEach((button) => {
+    if (button.dataset.love !== id) return;
+    button.setAttribute('aria-pressed', loved.includes(id));
+    if (count !== undefined) {
+      button.querySelector('strong').textContent = count ? count.toLocaleString(root.lang) : '';
+    }
+  });
+}
+
+function setLove(id, love) {
+  // Read it again first, in case another tab has changed it
+  loved = JSON.parse(localStorage.getItem('loved') || '[]').filter((other) => other !== id);
+  if (love) loved.push(id);
+  localStorage.setItem('loved', JSON.stringify(loved));
+}
+
+loveButtons.forEach((button) => {
+  const id = button.dataset.love;
+  let sending = false;
+  showLove(id);
+
+  button.addEventListener('click', async () => {
+    if (sending) return;
+    sending = true;
+    const love = !loved.includes(id);
+    setLove(id, love);
+    showLove(id);
+
+    if (love && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      button.querySelector('svg:last-of-type').animate({ scale: [0.7, 1.25, 1] }, { duration: 350, easing: 'ease-out' });
+    }
+
+    try {
+      const response = await fetch(`/wp-json/goodapps/v1/apps/${id}/love`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ loved: love }),
+        credentials: 'omit',
+      });
+      if (!response.ok) throw new Error(response.status);
+      showLove(id, (await response.json()).loves);
+    } catch {
+      // It wasn't counted, so put the heart back as it was
+      setLove(id, !love);
+      showLove(id);
+    }
+    sending = false;
+  });
+});
