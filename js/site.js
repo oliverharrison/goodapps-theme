@@ -125,12 +125,17 @@ loveButtons.forEach((button) => {
   });
 });
 
-// Open source marks. A click fills one in and keeps its bubble open; clicking anywhere else, or Escape, puts it back.
+// Open source marks. A tap fills one in and keeps its bubble open; tapping anywhere else, or Escape, puts it back.
 const marks = document.querySelectorAll('[data-open-source] > button');
 
 function openMark(chosen) {
   marks.forEach((mark) => mark.setAttribute('aria-expanded', mark === chosen));
 }
+
+// A mouse only needs to point, so moving away closes it even after a click
+marks.forEach((mark) => mark.parentElement.addEventListener('pointerleave', (event) => {
+  if (event.pointerType === 'mouse') openMark(null);
+}));
 
 document.addEventListener('click', (event) => {
   if (event.target.closest('[data-open-source] > p')) return;
