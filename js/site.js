@@ -34,10 +34,18 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-// Tilt each card by up to a degree either way, differently every time
+// Push each card away from the side the mouse comes in from. The further from the
+// middle it's pushed, the more it turns, up to a degree, like a card on a table.
 document.querySelectorAll('.cards > li').forEach((card) => {
-  card.addEventListener('pointerenter', () => {
-    card.style.setProperty('--tilt', `${(Math.random() * 2 - 1).toFixed(2)}deg`);
+  card.addEventListener('pointerenter', (event) => {
+    const box = card.getBoundingClientRect();
+    const x = ((event.clientX - box.left) / box.width) * 2 - 1; // -1 at the left, 1 at the right
+    const y = ((event.clientY - box.top) / box.height) * 2 - 1;
+    const fromSide = Math.abs(x) > Math.abs(y);
+    const right = fromSide ? -Math.sign(x) : 0;
+    const down = fromSide ? 0 : -Math.sign(y);
+    card.style.setProperty('--push', `${right * 5}px, ${down * 5}px`);
+    card.style.setProperty('--tilt', `${(x * down - y * right).toFixed(2)}deg`);
   });
 });
 
