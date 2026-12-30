@@ -93,10 +93,12 @@ function goodapps_platform_tags( $slugs ) {
 
 function goodapps_platforms() {
 	return array(
-		'ios'    => 'iOS',
-		'ipados' => 'iPadOS',
-		'macos'  => 'macOS',
-		'linux'  => 'Linux',
+		'ios'     => 'iOS',
+		'ipados'  => 'iPadOS',
+		'macos'   => 'macOS',
+		'linux'   => 'Linux',
+		'windows' => 'Windows',
+		'android' => 'Android',
 	);
 }
 
@@ -141,12 +143,15 @@ function goodapps_hearts( $rating ) {
 function goodapps_link_details( $url ) {
 	$host  = preg_replace( '/^www\./', '', (string) wp_parse_url( $url, PHP_URL_HOST ) );
 	$known = array(
-		'apps.apple.com' => array( 'App Store', 'ios' ),
-		'flathub.org'    => array( 'Flathub', 'linux' ),
-		'snapcraft.io'   => array( 'Snapcraft', 'linux' ),
-		'github.com'     => array( 'GitHub', 'open-source' ),
-		'gitlab.com'     => array( 'GitLab', 'open-source' ),
-		'codeberg.org'   => array( 'Codeberg', 'open-source' ),
+		'apps.apple.com'      => array( 'App Store', 'ios' ),
+		'flathub.org'         => array( 'Flathub', 'linux' ),
+		'snapcraft.io'        => array( 'Snapcraft', 'linux' ),
+		'play.google.com'     => array( 'Google Play', 'android' ),
+		'f-droid.org'         => array( 'F-Droid', 'android' ),
+		'apps.microsoft.com'  => array( 'Microsoft Store', 'windows' ),
+		'github.com'          => array( 'GitHub', 'open-source' ),
+		'gitlab.com'          => array( 'GitLab', 'open-source' ),
+		'codeberg.org'        => array( 'Codeberg', 'open-source' ),
 	);
 	return $known[ $host ] ?? array( $host, 'external' );
 }

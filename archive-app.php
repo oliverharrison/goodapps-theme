@@ -13,8 +13,9 @@ $categories = get_terms(
 );
 $categories = array_map( 'wp_specialchars_decode', array_column( $categories, 'name', 'slug' ) );
 $privacy    = array_diff_key( array_map( fn( $label ) => $label[0], goodapps_privacy_labels() ), array( 'varies' => '' ) );
+$platforms  = get_terms( array( 'taxonomy' => 'app_platform', 'fields' => 'slugs' ) ); // Only the ones with apps
 $options    = array(
-	'platform' => goodapps_platforms(),
+	'platform' => array_intersect_key( goodapps_platforms(), array_flip( $platforms ) ),
 	'privacy'  => $privacy,
 	'source'   => array( 'open' => __( 'Open source', 'goodapps-guide' ) ),
 	'category' => $categories,
