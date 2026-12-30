@@ -52,6 +52,24 @@ function goodapps_privacy_badge( $label ) {
 	);
 }
 
+/**
+ * The mark on open source apps, beside the heart. An outline until it's pointed at or clicked.
+ *
+ * @param string $url Where the code is, to link to it.
+ */
+function goodapps_open_source_mark( $url = '' ) {
+	if ( ! get_field( 'open_source', get_the_ID() ) ) {
+		return '';
+	}
+	return sprintf(
+		$url ? '<a href="%1$s" data-open-source>%2$s%3$s <span>%4$s</span></a>' : '<button type="button" data-open-source aria-expanded="false">%2$s%3$s <span>%4$s</span></button>',
+		esc_url( $url ),
+		goodapps_icon( 'open-source-empty', 24 ),
+		goodapps_icon( 'open-source', 24 ),
+		esc_html__( 'Open source', 'goodapps-guide' )
+	);
+}
+
 /* A list of platforms with their icons, always in the same order. */
 function goodapps_platform_tags( $slugs ) {
 	$items = '';

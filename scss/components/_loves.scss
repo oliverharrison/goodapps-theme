@@ -1,8 +1,10 @@
 /* ======================
-  HEARTS
-  An outline until a visitor clicks it, then filled in.
+  HEARTS AND OPEN SOURCE MARKS
+  A heart is an outline until a visitor clicks it. The mark beside it, on open
+  source apps, is an outline until it's pointed at or clicked.
   ====================== */
-[data-love] {
+[data-love],
+[data-open-source] {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -16,7 +18,9 @@
     background: var(--hover);
     color: var(--text);
   }
+}
 
+[data-love] {
   &[aria-pressed="false"] svg + svg,
   &[aria-pressed="true"] svg:first-child,
   strong:empty {
@@ -29,11 +33,43 @@
   }
 }
 
-// The heart sits beside "Get the app"
+// The filled drawing sits on top of the outline and fades in
+[data-open-source] {
+  position: relative;
+
+  svg + svg {
+    position: absolute;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  &:is(:active, :focus-visible, [aria-expanded="true"]) svg + svg {
+    opacity: 1;
+  }
+
+  @media (hover: hover) {
+    &:hover svg + svg {
+      opacity: 1;
+    }
+  }
+}
+
+// They sit beside "Get the app"
 main > header p:has([data-love]) {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+}
+
+// On an app's page the mark looks like the heart's button, even when it's a link
+main > header a[data-open-source] {
+  padding: var(--pico-form-element-spacing-vertical) var(--pico-form-element-spacing-horizontal);
+  border: var(--pico-border-width) solid var(--control-border);
+  border-radius: var(--radius-uneven);
+  font-size: var(--text-card);
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
 }
 
 .cards article > footer {
@@ -52,18 +88,26 @@ main > header p:has([data-love]) {
   margin-top: -2.1rem;
 }
 
-.cards [data-love] {
+.cards article:not(:has(mark)) > .tags {
+  padding-right: 2.8rem; // Room for the heart
+}
+
+.cards article:has([data-open-source]):not(:has(mark)) > .tags {
+  padding-right: 5rem; // And for the mark beside it
+}
+
+.cards :is([data-love], [data-open-source]) {
   position: relative;
   z-index: 2; // Above the link that covers the card
   min-height: 2.2rem; // Big enough to tap
   min-width: 2.2rem;
   justify-content: center;
-  margin: -0.4rem -0.5rem -0.4rem auto;
+  margin: -0.4rem -0.5rem -0.4rem 0;
   padding: 0 0.5rem;
   border: 0;
   font-size: var(--text-label);
 
-  // The words float above the heart, for a mouse or keyboard. On a touch screen, the heart filling in says enough.
+  // The words float above, for a mouse or keyboard. On a touch screen, the heart filling in says enough.
   span {
     position: absolute;
     right: 0;
@@ -78,7 +122,7 @@ main > header p:has([data-love]) {
     transition: opacity 0.2s;
   }
 
-  &:focus-visible span {
+  &:is(:focus-visible, [aria-expanded="true"]) span {
     opacity: 1;
   }
 
@@ -87,4 +131,8 @@ main > header p:has([data-love]) {
       opacity: 1;
     }
   }
+}
+
+.cards [data-love] {
+  margin-left: auto;
 }
