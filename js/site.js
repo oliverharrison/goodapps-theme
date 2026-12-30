@@ -215,6 +215,7 @@ if (songbird) {
   // Run a movement from 0 to 1. With reduced motion, go straight to the end.
   function play(duration, frame, next) {
     cancelAnimationFrame(moving);
+    delete songbird.dataset.chirping;
     const start = performance.now();
 
     const step = (now) => {
@@ -262,6 +263,13 @@ if (songbird) {
     }, next);
   }
 
+  // Awake for the day, so its notes drift back out of its beak
+  function chirp() {
+    delete songbird.dataset.awake;
+    play(1300, () => draw(0), () => delete songbird.dataset.chirping);
+    songbird.dataset.chirping = '';
+  }
+
   // By day it sings. At night it wakes with a start, then nods off again.
   songbird.addEventListener('click', () => {
     if (isNight()) {
@@ -276,7 +284,7 @@ if (songbird) {
   // Fall asleep when the moon comes out, and wake with the sun
   themeToggle.addEventListener('click', () => {
     if (isNight()) fallAsleep();
-    else wake(500, () => delete songbird.dataset.awake);
+    else wake(500, chirp);
   });
 
   if (isNight()) {

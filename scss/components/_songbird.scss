@@ -44,7 +44,8 @@
     display: inline;
   }
 
-  [data-theme="dark"] & [data-note] {
+  [data-theme="dark"] & [data-note],
+  &[data-awake] [data-note] {
     display: none;
   }
 
@@ -83,12 +84,24 @@
     --wait: 1.6s;
   }
 
+  // The notes return once it has woken up
+  &[data-chirping] [data-note] {
+    animation: arrive 0.8s var(--wait, 0s) ease-out backwards;
+  }
+
   &[data-singing] [data-note] {
     animation: sing 1.3s var(--wait, 0s) ease-in-out;
   }
 
   &[data-singing] [data-zed] {
     animation: doze 1.8s var(--wait) ease-out backwards;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translate(var(--from-beak)) scale(0.3) rotate(14deg);
   }
 }
 
