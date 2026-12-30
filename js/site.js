@@ -222,3 +222,38 @@ if (songbird) {
     if (!document.hidden && !stillness.matches && !('eyes' in songbird.dataset)) tilt(4, 900);
   }, 9000);
 }
+
+// Nudge a privacy label in a random direction, a different one every time
+document.querySelectorAll('[data-nudge] > *').forEach((label) => {
+  label.addEventListener('pointerenter', () => {
+    const way = Math.random() * Math.PI * 2;
+    label.style.setProperty('--nudge', `${(Math.cos(way) * 4).toFixed(1)}px, ${(Math.sin(way) * 4).toFixed(1)}px`);
+    label.style.setProperty('--tilt', `${(Math.random() * 2 - 1).toFixed(2)}deg`);
+  });
+});
+
+// Push an app's logo away from the side the mouse comes in from. A card's link
+// covers its logo, so this watches the card and works out when the mouse is over it.
+document.querySelectorAll('.cards article, main > header:has(> img)').forEach((holder) => {
+  const logo = holder.querySelector('header img, :scope > img');
+  if (!logo) return;
+
+  const letGo = () => delete logo.dataset.pushed;
+
+  holder.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    const box = logo.getBoundingClientRect();
+    const x = event.clientX - (box.left + box.width / 2);
+    const y = event.clientY - (box.top + box.height / 2);
+    const pushed = 'pushed' in logo.dataset;
+    const reach = box.width / 2 + (pushed ? 6 : 0); // a little give, so it can't flicker at the edge
+    const over = Math.abs(x) < reach && Math.abs(y) < reach;
+
+    if (!over) return letGo();
+    if (pushed) return;
+    const far = box.width * 0.06 / Math.hypot(x, y);
+    logo.style.setProperty('--push', `${(-x * far).toFixed(1)}px, ${(-y * far).toFixed(1)}px`);
+    logo.dataset.pushed = '';
+  });
+  holder.addEventListener('pointerleave', letGo);
+});
