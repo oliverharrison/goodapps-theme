@@ -369,7 +369,7 @@ if (!stillness.matches && !location.search) {
 }
 
 // Slide a sheet of paper up under its text the first time it scrolls into view.
-// CSS does this for the panel at the top of a page, so it's right from the first moment.
+// The panel at the top of a page stays still.
 if (!stillness.matches) {
   const slides = new Map();
 

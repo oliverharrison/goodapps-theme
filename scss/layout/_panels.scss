@@ -33,20 +33,6 @@ main > header,
   }
 }
 
-// The paper slides up under the text as the page opens, but not after filtering
-// the guide. For .paper further down a page, js/site.js waits until it's in view.
-@media (prefers-reduced-motion: no-preference) {
-  :root:not([data-filtered]) main > header::before {
-    animation: slide-under 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-  }
-}
-
-@keyframes slide-under {
-  from {
-    transform: translateY(0.9rem);
-  }
-}
-
 @media (min-width: 48em) {
   main > header:has(> svg),
   .paper:has(> svg) {
