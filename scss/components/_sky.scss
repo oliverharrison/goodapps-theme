@@ -9,18 +9,18 @@
   initial-value: 1; // how far the sun's rays have grown
 }
 
-main use:is([href$="#sun"], [href$="#moon"]),
+use[href*="illustrations"]:is([href$="#sun"], [href$="#moon"]),
 #theme-toggle svg {
   transform-origin: center;
   transition: opacity 0.35s, transform 0.6s cubic-bezier(0.3, 0.7, 0.3, 1), --shine 0.6s 0.15s;
 }
 
-main use[href$="#sun"] {
+use[href*="illustrations"][href$="#sun"] {
   animation: shine 0.9s 0.3s cubic-bezier(0.3, 0.7, 0.3, 1) backwards;
 }
 
-[data-theme="dark"] main use[href$="#sun"],
-[data-theme="light"] main use[href$="#moon"],
+[data-theme="dark"] use[href*="illustrations"][href$="#sun"],
+:root:not([data-theme="dark"]) use[href*="illustrations"][href$="#moon"],
 [data-theme="light"] #theme-toggle svg:first-child,
 [data-theme="dark"] #theme-toggle svg:last-child {
   --shine: 0.55;
@@ -39,9 +39,9 @@ main use[href$="#sun"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  main use,
+  use[href*="illustrations"],
   #theme-toggle svg {
-    animation: none;
-    transition: none;
+    animation: none !important;
+    transition: none !important;
   }
 }
