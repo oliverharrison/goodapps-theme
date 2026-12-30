@@ -375,8 +375,8 @@ if (!stillness.matches) {
 
   document.querySelectorAll('.paper').forEach((panel) => {
     const slide = panel.animate([
-      { opacity: 0, transform: 'translateY(2.5rem) rotate(0.6deg)' },
-      { opacity: 1, transform: 'none' },
+      { transform: 'translateY(0.9rem)' },
+      { transform: 'none' },
     ], { duration: 800, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)', fill: 'backwards', pseudoElement: '::before' });
     slide.pause();
     slides.set(panel, slide);
