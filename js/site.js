@@ -214,7 +214,7 @@ if (songbird) {
   songbird.addEventListener('click', () => {
     if ('singing' in songbird.dataset) return;
     songbird.dataset.singing = '';
-    tilt(16, 3100, 2);
+    tilt(16, 1900, 2);
   });
 
   // Now and then, a small tilt of the head

@@ -38,16 +38,16 @@
 
   [data-note]:nth-last-of-type(2) {
     --from-beak: 85px, 85px;
-    --wait: 0.35s;
+    --wait: 0.2s;
   }
 
   [data-note]:nth-last-of-type(1) {
     --from-beak: 30px, 115px;
-    --wait: 0.7s;
+    --wait: 0.4s;
   }
 
   &[data-singing] [data-note] {
-    animation: sing 2.4s var(--wait, 0s) ease-in-out;
+    animation: sing 1.3s var(--wait, 0s) ease-in-out;
   }
 }
 
