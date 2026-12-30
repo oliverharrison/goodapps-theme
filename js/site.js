@@ -114,21 +114,18 @@ loveButtons.forEach((button) => {
   });
 });
 
-// Open source bookmarks. A tap opens one; tapping anywhere else, or Escape, closes it.
-const bookmarks = document.querySelectorAll('[data-open-source] > button');
+// Open source marks. A click fills one in and shows its words; clicking anywhere else, or Escape, puts it back.
+const marks = document.querySelectorAll('button[data-open-source]');
 
-function openBookmark(chosen) {
-  bookmarks.forEach((bookmark) => bookmark.setAttribute('aria-expanded', bookmark === chosen));
+function openMark(chosen) {
+  marks.forEach((mark) => mark.setAttribute('aria-expanded', mark === chosen));
 }
 
 document.addEventListener('click', (event) => {
-  const bookmark = event.target.closest('[data-open-source] > button');
-  openBookmark(bookmark?.getAttribute('aria-expanded') === 'false' ? bookmark : null);
+  const mark = event.target.closest('button[data-open-source]');
+  openMark(mark?.getAttribute('aria-expanded') === 'false' ? mark : null);
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape') return;
-  // Don't leave the keyboard on a link that's about to be hidden
-  document.activeElement.closest('[data-open-source]')?.querySelector('button').focus();
-  openBookmark(null);
+  if (event.key === 'Escape') openMark(null);
 });

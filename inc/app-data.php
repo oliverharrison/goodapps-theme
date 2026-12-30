@@ -53,20 +53,20 @@ function goodapps_privacy_badge( $label ) {
 }
 
 /**
- * The bookmark on open source apps. Its bubble opens with a tap, a mouse or the keyboard.
+ * The mark on open source apps, beside the heart. An outline until it's pointed at or clicked.
  *
- * @param string $url Where the code is, to link to it from the bubble.
+ * @param string $url Where the code is, to link to it.
  */
-function goodapps_open_source_bookmark( $url = '' ) {
+function goodapps_open_source_mark( $url = '' ) {
 	if ( ! get_field( 'open_source', get_the_ID() ) ) {
 		return '';
 	}
-	$label = __( 'Open source', 'goodapps-guide' );
 	return sprintf(
-		'<div data-open-source><button type="button" aria-expanded="false">%s</button><p>%s%s</p></div>',
-		goodapps_icon( 'open-source', 25, $label ),
-		esc_html( $label ),
-		$url ? sprintf( ' <a href="%s">%s</a>', esc_url( $url ), esc_html__( 'See the code', 'goodapps-guide' ) ) : ''
+		$url ? '<a href="%1$s" data-open-source>%2$s%3$s <span>%4$s</span></a>' : '<button type="button" data-open-source aria-expanded="false">%2$s%3$s <span>%4$s</span></button>',
+		esc_url( $url ),
+		goodapps_icon( 'open-source-empty', 24 ),
+		goodapps_icon( 'open-source', 24 ),
+		esc_html__( 'Open source', 'goodapps-guide' )
 	);
 }
 

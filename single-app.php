@@ -53,10 +53,10 @@ $summarised = array_filter( array_column( $policies, 3 ) );
 				<?php if ( $links ) { ?>
 					<a href="#get" role="button"><?php esc_html_e( 'Get the app', 'goodapps-guide' ); ?></a>
 				<?php } ?>
-				<?php echo goodapps_love_button(); ?>
+				<?php echo goodapps_love_button(), goodapps_open_source_mark( get_field( 'source_url' ) ); ?>
 			</p>
 		</div>
-		<?php echo goodapps_illustration( 'sprig', 250 ), goodapps_open_source_bookmark( get_field( 'source_url' ) ); ?>
+		<?php echo goodapps_illustration( 'sprig', 250 ); ?>
 	</header>
 
 	<div class="with-aside">
