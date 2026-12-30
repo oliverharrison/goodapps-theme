@@ -18,7 +18,7 @@
 			</button>
 			<?php goodapps_menu( 'header', 'menu' ); ?>
 			<button id="motion-toggle">
-				<?php echo goodapps_icon( 'pause', 28 ), goodapps_icon( 'play', 28 ); ?>
+				<?php echo goodapps_icon( 'keyframe', 28 ), goodapps_icon( 'keyframes', 28 ); ?>
 				<span><?php esc_html_e( 'Turn animations off', 'goodapps-guide' ); ?></span>
 				<span><?php esc_html_e( 'Turn animations on', 'goodapps-guide' ); ?></span>
 			</button>
