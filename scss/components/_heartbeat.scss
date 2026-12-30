@@ -1,6 +1,7 @@
 /* ======================
-  THE LOGO'S HEART
-  It beats when pointed at. When clicked it grows and fills in, and js/site.js
+  THE LOGO
+  The paper under "guide" levels out when pointed at, and the heart beats.
+  When clicked, the heart grows and fills in, and js/site.js
   waits for that before going to the homepage, where it empties again.
   ====================== */
 @property --beat {
@@ -15,8 +16,19 @@
   initial-value: 0;
 }
 
+@property --level {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg; // how far the paper has turned from its usual lean
+}
+
+a[rel="home"] {
+  transition: --level 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
 @media (hover: hover) {
   a[rel="home"]:hover {
+    --level: 3deg;
     animation: heartbeat 1.2s ease-in-out infinite;
   }
 }

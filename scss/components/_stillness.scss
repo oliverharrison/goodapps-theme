@@ -22,6 +22,10 @@
   main > header > img {
     transform: none !important;
   }
+
+  a[rel="home"] {
+    --level: 0deg !important;
+  }
 }
 
 [data-motion="reduce"] {
