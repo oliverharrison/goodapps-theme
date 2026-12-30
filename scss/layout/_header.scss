@@ -128,8 +128,7 @@ body > header {
 }
 
 @media (min-width: 56em) {
-  #menu-toggle,
-  body > header a[rel="home"] svg:last-child {
+  #menu-toggle {
     display: none;
   }
 }
@@ -138,16 +137,28 @@ body > header {
   body > header {
     padding-block: var(--space-2);
 
-    a[rel="home"] {
-      margin-right: auto;
+    nav {
+      column-gap: 0; // The buttons have room of their own around their icons
+    }
 
-      svg:first-child {
-        display: none;
+    // The logo takes whatever room the three buttons leave, up to its full size
+    a[rel="home"] {
+      width: min(14.7rem, 100% - 6.7rem);
+      margin-right: auto;
+      padding-right: var(--space-1);
+
+      svg {
+        width: 100% !important; // instead of the size on the image
       }
+    }
+
+    #motion-toggle {
+      margin-right: 0;
     }
 
     #menu-toggle {
       order: 1;
+      margin-right: -0.5rem; // Lines its icon up with the edge of the page
     }
 
     nav > #menu {

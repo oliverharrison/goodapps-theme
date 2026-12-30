@@ -11,7 +11,7 @@
 	<header class="container">
 		<nav aria-label="<?php esc_attr_e( 'Main', 'goodapps-guide' ); ?>">
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-				<?php echo goodapps_logo( 'wide' ), goodapps_logo( 'small' ); ?>
+				<?php echo goodapps_logo( 'wide' ); ?>
 			</a>
 			<button id="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="<?php esc_attr_e( 'Menu', 'goodapps-guide' ); ?>">
 				<?php echo goodapps_icon( 'menu', 28 ), goodapps_icon( 'close', 28 ); ?>

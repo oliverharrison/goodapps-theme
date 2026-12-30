@@ -18,13 +18,12 @@ function goodapps_icon( $name, $size = 24, $label = '' ) {
 }
 
 /**
- * Get the logo: "wide", "stacked" or "small".
+ * Get the logo: "wide" or "stacked".
  */
 function goodapps_logo( $version = 'wide' ) {
 	$sizes = array(
 		'wide'    => array( 286, 49 ),
 		'stacked' => array( 107, 96 ),
-		'small'   => array( 57, 48 ),
 	);
 
 	return goodapps_svg( 'logo', $version, ...$sizes[ $version ], label: get_bloginfo( 'name' ) );
