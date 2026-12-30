@@ -253,6 +253,13 @@
             "return_format": "value"
         },
         {
+            "key": "field_app_loves",
+            "label": "Loves",
+            "name": "loves",
+            "type": "number",
+            "instructions": "How many visitors have clicked the heart. The site counts this for you."
+        },
+        {
             "key": "field_app_screenshots",
             "label": "Screenshots",
             "name": "screenshots",
@@ -456,5 +463,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1798401163
+    "modified": 1798600849
 }
