@@ -12,6 +12,25 @@ button,
   font-size: var(--text-card);
 }
 
+// Buttons grow and lift slightly when pointed at. The bird and the small icons
+// on cards have movements of their own.
+:is([type="submit"], [type="reset"], button, [role="button"], a[data-open-source]):not(#songbird, .cards *) {
+  transition:
+    background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s, --line 0.2s, --rays 0.25s ease-out,
+    transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translate(0.05rem, -0.1rem) rotate(-0.8deg) scale(1.04);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transform: none !important;
+    transition: none;
+  }
+}
+
 // Focus outlines follow the shape of whatever they're on
 :is(a, button, [role="button"], summary, [type="checkbox"], [type="radio"]):focus-visible {
   --pico-box-shadow: none;
