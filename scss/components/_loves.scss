@@ -1,10 +1,27 @@
 /* ======================
   HEARTS AND OPEN SOURCE MARKS
-  A heart is an outline until a visitor clicks it. The mark beside it, on open
-  source apps, is an outline until it's pointed at or clicked.
+  Both are outlines until they're clicked. Pointing at a heart turns it coral
+  and its rays grow; pointing at an open source mark turns it green.
   ====================== */
+
+// Registered so they can be animated. The drawings in images/icons.svg use them.
+@property --line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1c3a34;
+}
+
+@property --rays {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1; // 1 is hidden, 0 is fully drawn
+}
+
 [data-love],
-[data-open-source] {
+[data-open-source],
+[data-open-source] > button {
+  --line: #1c3a34;
+
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -12,19 +29,51 @@
   border-color: var(--control-border);
   background: none;
   color: var(--text);
+  transition: --line 0.2s, --rays 0.25s ease-out, background-color 0.2s;
+}
 
-  &:is(:hover, :active, :focus) {
-    border-color: var(--control-border);
-    background: var(--hover);
-    color: var(--text);
+[data-theme="dark"] :is([data-love], [data-open-source], [data-open-source] > button) {
+  --line: #b7d3c7;
+}
+
+:is([data-love], a[data-open-source], [data-open-source] > button):is(:hover, :active, :focus) {
+  border-color: var(--control-border);
+  background: var(--hover);
+  box-shadow: none; // No ring after a click. The keyboard has its own outline.
+  color: var(--text);
+}
+
+@mixin pointed-at {
+  &:is(:focus-visible, :active) {
+    @content;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
   }
 }
 
 [data-love] {
   &[aria-pressed="false"] svg + svg,
-  &[aria-pressed="true"] svg:first-child,
+  &[aria-pressed="true"]:not([data-filling]) svg:first-child,
+  &[data-filling] svg + svg,
   strong:empty {
     display: none;
+  }
+
+  &[data-love][aria-pressed="false"] {
+    @include pointed-at {
+      --line: var(--coral);
+      --rays: 0;
+    }
+  }
+
+  // Just tapped: the rays grow, then it fills in
+  &[data-love][data-filling] {
+    --line: var(--coral);
+    --rays: 0;
   }
 
   // Clicks are counted with JavaScript, so there's nothing to click without it
@@ -33,24 +82,25 @@
   }
 }
 
-// The filled drawing sits on top of the outline and fades in
 [data-open-source] {
   position: relative;
 
+  // The filled drawing sits on top of the outline and fades in
   svg + svg {
     position: absolute;
     opacity: 0;
     transition: opacity 0.2s;
   }
 
-  &:is(:active, :focus-visible, [aria-expanded="true"]) svg + svg {
+  &:active svg + svg,
+  > [aria-expanded="true"] svg + svg {
     opacity: 1;
   }
+}
 
-  @media (hover: hover) {
-    &:hover svg + svg {
-      opacity: 1;
-    }
+[data-theme] :is(a[data-open-source], [data-open-source] > button) {
+  @include pointed-at {
+    --line: var(--leaf);
   }
 }
 
@@ -58,17 +108,21 @@
 main > header p:has([data-love]) {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-2);
 }
 
-// On an app's page the mark looks like the heart's button, even when it's a link
+// On an app's page the mark looks like the heart's button when it links to the code
+main > header [data-open-source] {
+  font-size: var(--text-card);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 main > header a[data-open-source] {
   padding: var(--pico-form-element-spacing-vertical) var(--pico-form-element-spacing-horizontal);
   border: var(--pico-border-width) solid var(--control-border);
   border-radius: var(--radius-uneven);
-  font-size: var(--text-card);
-  font-weight: 600;
-  line-height: 1.4;
   text-decoration: none;
 }
 
@@ -99,40 +153,90 @@ main > header a[data-open-source] {
 .cards :is([data-love], [data-open-source]) {
   position: relative;
   z-index: 2; // Above the link that covers the card
-  min-height: 2.2rem; // Big enough to tap
-  min-width: 2.2rem;
-  justify-content: center;
   margin: -0.4rem -0.5rem -0.4rem 0;
-  padding: 0 0.5rem;
-  border: 0;
-  font-size: var(--text-label);
-
-  // The words float above, for a mouse or keyboard. On a touch screen, the heart filling in says enough.
-  span {
-    position: absolute;
-    right: 0;
-    bottom: calc(100% + 0.2rem);
-    padding: 0.2rem 0.6rem;
-    border-radius: var(--radius-uneven);
-    background: var(--text);
-    color: var(--background);
-    white-space: nowrap;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-
-  &:is(:focus-visible, [aria-expanded="true"]) span {
-    opacity: 1;
-  }
-
-  @media (hover: hover) {
-    &:hover span {
-      opacity: 1;
-    }
-  }
 }
 
 .cards [data-love] {
   margin-left: auto;
+}
+
+.cards :is([data-love], [data-open-source] > button) {
+  min-height: 2.2rem; // Big enough to tap
+  min-width: 2.2rem;
+  justify-content: center;
+  padding: 0 0.5rem;
+  border: 0;
+  font-size: var(--text-label);
+}
+
+// The icon changing colour is enough, without a tint behind it
+.cards :is([data-love], [data-open-source] > button):is(:hover, :active, :focus) {
+  background: none;
+}
+
+// The words slide up above them. On a touch screen, the heart filling in says enough.
+.cards :is([data-love] > span, [data-open-source] > p) {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.2rem);
+  width: max-content;
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-uneven);
+  background: var(--text);
+  color: var(--background);
+  font-size: var(--text-label);
+  font-weight: 600;
+  line-height: 1.2rem;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 0.5rem;
+  transition: opacity 0.2s, translate 0.25s ease-out, visibility 0.2s;
+}
+
+.cards [data-love] > span {
+  pointer-events: none;
+}
+
+.cards [data-open-source] > p {
+  a {
+    display: block;
+    color: inherit;
+  }
+
+  // Keeps it open while the mouse moves up to the link
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 0.3rem;
+  }
+}
+
+@mixin bubble {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+}
+
+.cards :is([data-love]:focus-visible > span, [aria-expanded="true"] + p) {
+  @include bubble;
+}
+
+@media (hover: hover) {
+  .cards :is([data-love]:hover > span, [data-open-source]:hover > p) {
+    @include bubble;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-love],
+  [data-open-source] > button,
+  .cards :is([data-love] > span, [data-open-source] > p) {
+    transition: none;
+  }
+
+  .cards :is([data-love] > span, [data-open-source] > p) {
+    translate: 0 0;
+  }
 }

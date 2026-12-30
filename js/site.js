@@ -85,6 +85,13 @@ loveButtons.forEach((button) => {
   let sending = false;
   showLove(id);
 
+  function fillIn() {
+    button.removeAttribute('data-filling');
+    if (loved.includes(id) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      button.querySelector('svg:last-of-type').animate({ scale: [0.7, 1.25, 1] }, { duration: 350, easing: 'ease-out' });
+    }
+  }
+
   button.addEventListener('click', async () => {
     if (sending) return;
     sending = true;
@@ -92,8 +99,12 @@ loveButtons.forEach((button) => {
     setLove(id, love);
     showLove(id);
 
-    if (love && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      button.querySelector('svg:last-of-type').animate({ scale: [0.7, 1.25, 1] }, { duration: 350, easing: 'ease-out' });
+    // A mouse has already shown the coral outline and its rays. A tap shows them first, then fills in.
+    if (love && matchMedia('(hover: none)').matches) {
+      button.setAttribute('data-filling', '');
+      setTimeout(fillIn, 550);
+    } else {
+      fillIn();
     }
 
     try {
@@ -114,18 +125,22 @@ loveButtons.forEach((button) => {
   });
 });
 
-// Open source marks. A click fills one in and shows its words; clicking anywhere else, or Escape, puts it back.
-const marks = document.querySelectorAll('button[data-open-source]');
+// Open source marks. A click fills one in and keeps its bubble open; clicking anywhere else, or Escape, puts it back.
+const marks = document.querySelectorAll('[data-open-source] > button');
 
 function openMark(chosen) {
   marks.forEach((mark) => mark.setAttribute('aria-expanded', mark === chosen));
 }
 
 document.addEventListener('click', (event) => {
-  const mark = event.target.closest('button[data-open-source]');
+  if (event.target.closest('[data-open-source] > p')) return;
+  const mark = event.target.closest('[data-open-source] > button');
   openMark(mark?.getAttribute('aria-expanded') === 'false' ? mark : null);
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') openMark(null);
+  if (event.key !== 'Escape') return;
+  // Don't leave the keyboard on a link that's about to be hidden
+  document.activeElement.closest('[data-open-source]')?.querySelector('button')?.focus();
+  openMark(null);
 });
