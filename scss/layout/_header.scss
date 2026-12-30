@@ -67,8 +67,6 @@ body > header {
 }
 
 // Show the icon for what the button does next
-[data-theme="light"] #theme-toggle svg:first-child,
-[data-theme="dark"] #theme-toggle svg:last-child,
 #menu-toggle[aria-expanded="false"] svg:last-child,
 #menu-toggle[aria-expanded="true"] svg:first-child {
   display: none;

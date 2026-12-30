@@ -41,7 +41,13 @@ function goodapps_illustration( $name, $width ) {
 		'sparkle' => 1,
 	);
 
-	return goodapps_svg( 'illustrations', $name, $width, round( $width * $shapes[ $name ] ) );
+	$drawing = goodapps_svg( 'illustrations', $name, $width, round( $width * $shapes[ $name ] ) );
+
+	// The sun turns into a moon in dark mode, so it needs both
+	if ( 'sun' === $name && preg_match( '#<use[^>]*/>#', $drawing, $sun ) ) {
+		$drawing = str_replace( $sun[0], $sun[0] . str_replace( '#sun', '#moon', $sun[0] ), $drawing );
+	}
+	return $drawing;
 }
 
 function goodapps_svg( $file, $id, $width, $height, $label = '' ) {
