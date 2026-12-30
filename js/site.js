@@ -211,10 +211,17 @@ if (songbird) {
     tilting = requestAnimationFrame(step);
   }
 
-  songbird.addEventListener('click', () => {
+  function sing() {
     if ('singing' in songbird.dataset) return;
     songbird.dataset.singing = '';
     tilt(16, 1900, 2);
+  }
+
+  songbird.addEventListener('click', sing);
+
+  // It also sings when the moon comes out
+  themeToggle.addEventListener('click', () => {
+    if (root.dataset.theme === 'dark') sing();
   });
 
   // Now and then, a small tilt of the head
