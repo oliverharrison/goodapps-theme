@@ -41,4 +41,37 @@ a.brushed {
     background: currentColor;
     mask: url("../images/underline.svg") center / 100% 100% no-repeat;
   }
+
+  &:is(:hover, :focus-visible)::after {
+    animation: redraw 0.6s ease-out;
+  }
+}
+
+// Brushed underlines are drawn from left to right
+@keyframes draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes redraw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  h1 em::after,
+  :is(hgroup, header) + a::after,
+  a.brushed::after {
+    animation: none !important;
+  }
 }
