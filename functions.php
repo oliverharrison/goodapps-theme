@@ -241,6 +241,9 @@ add_action( 'wp_head', 'goodapps_set_theme', 1 );
 function goodapps_set_theme() {
 	echo "<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')</script>\n";
 
+	// Filtering or searching the guide reloads the page, so its opening animation is skipped.
+	echo "<script>if (location.search) document.documentElement.dataset.filtered = ''</script>\n";
+
 	// The logo was just clicked, so its heart is still full. The note is only for this page load.
 	echo "<script>if (sessionStorage.getItem('heart')) { sessionStorage.removeItem('heart'); document.documentElement.dataset.arriving = '' }</script>\n";
 }

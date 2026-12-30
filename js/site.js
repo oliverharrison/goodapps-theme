@@ -338,6 +338,32 @@ if (!stillness.matches && !location.search) {
   document.addEventListener('focusin', (event) => deals.get(event.target.closest('.cards > li'))?.finish());
 }
 
+// Slide a sheet of paper up under its text the first time it scrolls into view.
+// CSS does this for the panel at the top of a page, so it's right from the first moment.
+if (!stillness.matches) {
+  const slides = new Map();
+
+  const sliding = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting, boundingClientRect }) => {
+      if (!isIntersecting && boundingClientRect.bottom >= 0) return;
+      slides.get(target).play();
+      sliding.unobserve(target);
+    });
+  }, { rootMargin: '0px 0px -15% 0px' });
+
+  document.querySelectorAll('.paper').forEach((panel) => {
+    const slide = panel.animate([
+      { opacity: 0, transform: 'translateY(2.5rem) rotate(0.6deg)' },
+      { opacity: 1, transform: 'none' },
+    ], { duration: 800, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)', fill: 'backwards', pseudoElement: '::before' });
+    slide.pause();
+    slides.set(panel, slide);
+    sliding.observe(panel);
+  });
+
+  addEventListener('beforeprint', () => slides.forEach((slide) => slide.finish()));
+}
+
 // The logo. Let its heart fill in before going to the homepage,
 // unless the link is being opened in another tab or window.
 document.querySelectorAll('a[rel="home"]').forEach((logo) => {
