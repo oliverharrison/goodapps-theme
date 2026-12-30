@@ -1,0 +1,90 @@
+/* ======================
+  HEARTS
+  An outline until a visitor clicks it, then filled in.
+  ====================== */
+[data-love] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  border-color: var(--control-border);
+  background: none;
+  color: var(--text);
+
+  &:is(:hover, :active, :focus) {
+    border-color: var(--control-border);
+    background: var(--hover);
+    color: var(--text);
+  }
+
+  &[aria-pressed="false"] svg + svg,
+  &[aria-pressed="true"] svg:first-child,
+  strong:empty {
+    display: none;
+  }
+
+  // Clicks are counted with JavaScript, so there's nothing to click without it
+  @media (scripting: none) {
+    display: none;
+  }
+}
+
+// The heart sits beside "Get the app"
+main > header p:has([data-love]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.cards article > footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+// Without a privacy label, the heart joins the row of platforms instead of leaving a gap
+.cards article > footer:not(:has(mark)) {
+  margin-top: -2.1rem;
+}
+
+.cards [data-love] {
+  position: relative;
+  z-index: 2; // Above the link that covers the card
+  min-height: 2.2rem; // Big enough to tap
+  min-width: 2.2rem;
+  justify-content: center;
+  margin: -0.4rem -0.5rem -0.4rem auto;
+  padding: 0 0.5rem;
+  border: 0;
+  font-size: var(--text-label);
+
+  // The words float above the heart, for a mouse or keyboard. On a touch screen, the heart filling in says enough.
+  span {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.2rem);
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-uneven);
+    background: var(--text);
+    color: var(--background);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  &:focus-visible span {
+    opacity: 1;
+  }
+
+  @media (hover: hover) {
+    &:hover span {
+      opacity: 1;
+    }
+  }
+}
