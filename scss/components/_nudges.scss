@@ -23,7 +23,7 @@ main > header > img {
 
 [data-pushed] {
   transform: translate(var(--push)) scale(1.05);
-  transition: transform 0.16s cubic-bezier(0.3, 1.8, 0.5, 1) !important; // a quick bump, then a slower return
+  transition: transform 0.22s cubic-bezier(0.3, 1.8, 0.5, 1) !important; // a quick bump, then a slower return
 }
 
 @media (prefers-reduced-motion: reduce) {
