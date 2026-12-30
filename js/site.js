@@ -337,27 +337,32 @@ document.querySelectorAll('.cards article, main > header:has(> img)').forEach((h
   holder.addEventListener('pointerleave', letGo);
 });
 
-// Deal the cards onto the page as they scroll into view, one after another.
+// Deal the cards onto the page as they scroll into view, one after another and each a
+// little differently. Any card already on screen before this runs is left where it is.
 // Not after filtering or sorting, when people just want to see the results.
 if (!stillness.matches && !location.search) {
   const deals = new Map();
+  const between = (low, high) => low + Math.random() * (high - low);
+  const painted = performance.getEntriesByType('paint').length > 0;
 
   const dealing = new IntersectionObserver((entries) => {
     let turn = 0;
     entries.forEach(({ target, isIntersecting, boundingClientRect }) => {
       const passed = boundingClientRect.bottom < 0;
       if (!isIntersecting && !passed) return;
-      if (!passed) deals.get(target).effect.updateTiming({ delay: turn++ * 70 });
+      if (!passed) deals.get(target).effect.updateTiming({ delay: turn++ * 80 + between(0, 50) });
       deals.get(target).play();
       dealing.unobserve(target);
     });
   }, { rootMargin: '0px 0px -8% 0px' });
 
-  document.querySelectorAll('.cards > li').forEach((card, i) => {
+  document.querySelectorAll('.cards > li').forEach((card) => {
+    if (painted && card.getBoundingClientRect().top < innerHeight) return;
+    const side = Math.random() < 0.5 ? -1 : 1;
     const deal = card.animate([
-      { opacity: 0, transform: `translate(${i % 2 ? -14 : 14}px, 28px) rotate(${i % 2 ? -2 : 2}deg)` },
-      { opacity: 1, transform: 'none' },
-    ], { duration: 550, easing: 'cubic-bezier(0.3, 0.7, 0.3, 1)', fill: 'backwards' });
+      { transform: `translate(${side * between(4, 16)}px, ${between(36, 64)}px) rotate(${side * between(0.8, 2.6)}deg)` },
+      { transform: 'none' },
+    ], { duration: between(480, 680), easing: 'cubic-bezier(0.2, 0.75, 0.25, 1)', fill: 'backwards' });
     deal.pause();
     deals.set(card, deal);
     dealing.observe(card);
