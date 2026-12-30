@@ -257,3 +257,34 @@ document.querySelectorAll('.cards article, main > header:has(> img)').forEach((h
   });
   holder.addEventListener('pointerleave', letGo);
 });
+
+// Deal the cards onto the page as they scroll into view, one after another.
+// Not after filtering or sorting, when people just want to see the results.
+if (!stillness.matches && !location.search) {
+  const deals = new Map();
+
+  const dealing = new IntersectionObserver((entries) => {
+    let turn = 0;
+    entries.forEach(({ target, isIntersecting, boundingClientRect }) => {
+      const passed = boundingClientRect.bottom < 0;
+      if (!isIntersecting && !passed) return;
+      if (!passed) deals.get(target).effect.updateTiming({ delay: turn++ * 70 });
+      deals.get(target).play();
+      dealing.unobserve(target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+
+  document.querySelectorAll('.cards > li').forEach((card, i) => {
+    const deal = card.animate([
+      { opacity: 0, transform: `translate(${i % 2 ? -14 : 14}px, 28px) rotate(${i % 2 ? -2 : 2}deg)` },
+      { opacity: 1, transform: 'none' },
+    ], { duration: 550, easing: 'cubic-bezier(0.3, 0.7, 0.3, 1)', fill: 'backwards' });
+    deal.pause();
+    deals.set(card, deal);
+    dealing.observe(card);
+  });
+
+  // Never leave a card out when printing or when the keyboard reaches it first
+  addEventListener('beforeprint', () => deals.forEach((deal) => deal.finish()));
+  document.addEventListener('focusin', (event) => deals.get(event.target.closest('.cards > li'))?.finish());
+}
