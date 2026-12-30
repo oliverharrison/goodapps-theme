@@ -77,21 +77,6 @@ mark {
     color: var(--transparent-text);
   }
 
-  // Not a privacy label, so it's plainer and follows the theme like the platform tags
-  &[data-open-source] {
-    --light-art: inherit;
-    --dark-art: inherit;
-    background: var(--tag);
-
-    a {
-      color: inherit;
-    }
-  }
-
-  &:has(+ mark) {
-    margin-right: var(--space-1);
-  }
-
   &[data-privacy="varies"] {
     background: var(--varies);
     color: var(--varies-text);

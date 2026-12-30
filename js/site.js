@@ -113,3 +113,22 @@ loveButtons.forEach((button) => {
     sending = false;
   });
 });
+
+// Open source bookmarks. A tap opens one; tapping anywhere else, or Escape, closes it.
+const bookmarks = document.querySelectorAll('[data-open-source] > button');
+
+function openBookmark(chosen) {
+  bookmarks.forEach((bookmark) => bookmark.setAttribute('aria-expanded', bookmark === chosen));
+}
+
+document.addEventListener('click', (event) => {
+  const bookmark = event.target.closest('[data-open-source] > button');
+  openBookmark(bookmark?.getAttribute('aria-expanded') === 'false' ? bookmark : null);
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  // Don't leave the keyboard on a link that's about to be hidden
+  document.activeElement.closest('[data-open-source]')?.querySelector('button').focus();
+  openBookmark(null);
+});

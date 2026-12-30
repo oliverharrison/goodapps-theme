@@ -1,0 +1,146 @@
+/* ======================
+  OPEN SOURCE BOOKMARK
+  A strip of paper folded over the top edge from behind. It slides up a little
+  when it's pointed at or pressed, and its words appear above it.
+  ====================== */
+[data-open-source] {
+  --width: 2.2rem;
+  --drop: 2.1rem; // How far it hangs down
+  --fold: 0.4rem; // How far it stands above the edge
+  --slide: 0rem;
+
+  position: absolute;
+  top: calc(-1 * var(--fold));
+  right: 1.2rem;
+  width: var(--width);
+  height: calc(var(--drop) + var(--fold));
+
+  // The strip coming up from behind the paper, in shadow
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    inset: 0.1rem -0.2rem auto 0.15rem;
+    height: 1.4rem;
+    border-radius: 0.35rem 0.5rem 0 0;
+    background: color-mix(in srgb, var(--teal), #0b2a26 45%);
+    rotate: 2deg;
+  }
+
+  &::before,
+  > button {
+    translate: 0 calc(-1 * var(--slide));
+    transition: translate 0.25s cubic-bezier(0.3, 0.7, 0.3, 1.4);
+  }
+
+  > button {
+    // Light icon on dark green, and the other way round in dark mode
+    --light-art: none;
+    --dark-art: inline;
+
+    position: relative;
+    z-index: 2; // Above the link that covers a card
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: var(--fold) 0 0;
+    border: 0;
+    border-radius: 0.35rem 0.4rem 0.75rem 0.6rem / 0.35rem 0.3rem 0.6rem 0.75rem;
+    // Shaded where it bends, then catching the light just below
+    background: linear-gradient(
+      color-mix(in srgb, var(--teal), #0b2a26 22%),
+      color-mix(in srgb, var(--teal), #fffdf7 10%) calc(var(--fold) * 1.1),
+      var(--teal) calc(var(--fold) * 2)
+    );
+    box-shadow: 0 0.1rem 0.15rem rgb(13 23 18 / 0.35);
+  }
+
+  // The bubble. Hidden from the keyboard and screen readers until it's open.
+  > p {
+    position: absolute;
+    z-index: 3;
+    right: -0.3rem;
+    bottom: calc(100% + 0.5rem);
+    width: max-content;
+    margin: 0;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-uneven);
+    background: var(--text);
+    color: var(--background);
+    font-size: var(--text-label);
+    font-weight: 600;
+    line-height: 1.2rem;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.2s, visibility 0.2s;
+
+    // Keeps the bubble open while the mouse moves up to it
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 100% 0 auto;
+      height: 0.6rem;
+    }
+  }
+
+  a {
+    display: block;
+    color: inherit;
+  }
+}
+
+[data-theme="dark"] [data-open-source] > button {
+  --light-art: inline;
+  --dark-art: none;
+}
+
+@mixin open {
+  --slide: 0.3rem;
+
+  > p {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+[data-open-source]:has([aria-expanded="true"]) {
+  @include open;
+}
+
+@media (hover: hover) {
+  [data-open-source]:hover {
+    @include open;
+  }
+}
+
+// Long names stay clear of it
+.cards article:has(> [data-open-source]) > header {
+  padding-right: 2.6rem;
+}
+
+// Bigger on the app's own page
+main > header > [data-open-source] {
+  --width: 2.8rem;
+  --drop: 2.9rem;
+  --fold: 0.5rem;
+
+  right: clamp(1.2rem, 4vw, 2.4rem);
+
+  svg {
+    scale: 1.25;
+  }
+
+  > p {
+    padding: 0.4rem 0.9rem;
+    font-size: var(--text-card);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-open-source]::before,
+  [data-open-source] > button {
+    transition: none;
+  }
+}

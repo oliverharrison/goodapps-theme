@@ -52,30 +52,31 @@ function goodapps_privacy_badge( $label ) {
 	);
 }
 
-/* A badge for open source apps, linked to the code when we know where it is. */
-function goodapps_open_source_badge() {
-	if ( ! get_field( 'open_source' ) ) {
+/**
+ * The bookmark on open source apps. Its bubble opens with a tap, a mouse or the keyboard.
+ *
+ * @param string $url Where the code is, to link to it from the bubble.
+ */
+function goodapps_open_source_bookmark( $url = '' ) {
+	if ( ! get_field( 'open_source', get_the_ID() ) ) {
 		return '';
 	}
-	$url   = get_field( 'source_url' );
-	$label = esc_html__( 'Open source', 'goodapps-guide' );
+	$label = __( 'Open source', 'goodapps-guide' );
 	return sprintf(
-		'<mark data-open-source>%s %s</mark>',
-		goodapps_icon( 'open-source', 22 ),
-		$url ? sprintf( '<a href="%s">%s</a>', esc_url( $url ), $label ) : $label
+		'<div data-open-source><button type="button" aria-expanded="false">%s</button><p>%s%s</p></div>',
+		goodapps_icon( 'open-source', 25, $label ),
+		esc_html( $label ),
+		$url ? sprintf( ' <a href="%s">%s</a>', esc_url( $url ), esc_html__( 'See the code', 'goodapps-guide' ) ) : ''
 	);
 }
 
-/* A list of platforms with their icons, always in the same order. Can end with an "Open source" tag. */
-function goodapps_platform_tags( $slugs, $open_source = false ) {
+/* A list of platforms with their icons, always in the same order. */
+function goodapps_platform_tags( $slugs ) {
 	$items = '';
 	foreach ( goodapps_platforms() as $slug => $name ) {
 		if ( in_array( $slug, $slugs, true ) ) {
 			$items .= '<li>' . goodapps_icon( $slug, 20 ) . esc_html( $name ) . '</li>';
 		}
-	}
-	if ( $open_source ) {
-		$items .= '<li>' . goodapps_icon( 'open-source', 20 ) . esc_html__( 'Open source', 'goodapps-guide' ) . '</li>';
 	}
 	return $items ? "<ul class=\"tags\">$items</ul>" : '';
 }

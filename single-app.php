@@ -48,7 +48,7 @@ $summarised = array_filter( array_column( $policies, 3 ) );
 		<div>
 			<h1><?php the_title(); ?></h1>
 			<p><?php echo esc_html( get_field( 'tagline' ) ); ?></p>
-			<?php echo goodapps_privacy_badge( goodapps_app_privacy() ), goodapps_open_source_badge(); ?>
+			<?php echo goodapps_privacy_badge( goodapps_app_privacy() ); ?>
 			<p>
 				<?php if ( $links ) { ?>
 					<a href="#get" role="button"><?php esc_html_e( 'Get the app', 'goodapps-guide' ); ?></a>
@@ -56,7 +56,7 @@ $summarised = array_filter( array_column( $policies, 3 ) );
 				<?php echo goodapps_love_button(); ?>
 			</p>
 		</div>
-		<?php echo goodapps_illustration( 'sprig', 250 ); ?>
+		<?php echo goodapps_illustration( 'sprig', 250 ), goodapps_open_source_bookmark( get_field( 'source_url' ) ); ?>
 	</header>
 
 	<div class="with-aside">
