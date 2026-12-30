@@ -27,16 +27,12 @@ use[href*="illustrations"][href$="#sun"] {
 
 [data-theme="dark"] use[href*="illustrations"][href$="#sun"],
 :root:not([data-theme="dark"]) use[href*="illustrations"][href$="#moon"],
-[data-theme="light"] #theme-toggle svg:first-child,
-[data-theme="dark"] #theme-toggle svg:last-child {
+[data-theme="light"] #theme-toggle svg:first-of-type,
+[data-theme="dark"] #theme-toggle svg:last-of-type {
   --shine: 0.55;
   --star: 0;
   opacity: 0;
   transform: rotate(-80deg) scale(0.7);
-}
-
-#theme-toggle svg {
-  grid-area: 1 / 1;
 }
 
 @keyframes shine {

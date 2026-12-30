@@ -241,6 +241,9 @@ add_action( 'wp_head', 'goodapps_set_theme', 1 );
 function goodapps_set_theme() {
 	echo "<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')</script>\n";
 
+	// Animations follow the device's reduced motion setting, unless the visitor has chosen with the button in the header.
+	echo "<script>document.documentElement.dataset.motion = localStorage.getItem('motion') || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduce' : 'full')</script>\n";
+
 	// The logo was just clicked, so its heart is still full. The note is only for this page load.
 	echo "<script>if (sessionStorage.getItem('heart')) { sessionStorage.removeItem('heart'); document.documentElement.dataset.arriving = '' }</script>\n";
 }

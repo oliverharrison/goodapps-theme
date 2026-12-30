@@ -1,3 +1,5 @@
+@use "../settings/popover" as *;
+
 /* ======================
   HEARTS AND OPEN SOURCE MARKS
   Both are outlines until they're clicked. Pointing at a heart turns it coral
@@ -176,22 +178,10 @@ main > header a[data-open-source] {
 
 // The words slide up above them. On a touch screen, the heart filling in says enough.
 .cards :is([data-love] > span, [data-open-source] > p) {
-  position: absolute;
-  right: 0;
+  @include popover(0.5rem);
+
   bottom: calc(100% + 0.2rem);
-  width: max-content;
-  margin: 0;
-  padding: 0.2rem 0.6rem;
-  border-radius: var(--radius-uneven);
-  background: var(--text);
-  color: var(--background);
-  font-size: var(--text-label);
-  font-weight: 600;
-  line-height: 1.2rem;
   visibility: hidden;
-  opacity: 0;
-  translate: 0 0.5rem;
-  transition: opacity 0.2s, translate 0.25s ease-out, visibility 0.2s;
 }
 
 .cards [data-love] > span {
@@ -213,18 +203,12 @@ main > header a[data-open-source] {
   }
 }
 
-@mixin bubble {
-  visibility: visible;
-  opacity: 1;
-  translate: 0 0;
-}
-
 .cards :is([data-love]:focus-visible > span, [aria-expanded="true"] + p) {
-  @include bubble;
+  @include popover-open;
 }
 
 @media (hover: hover) {
   .cards :is([data-love]:hover > span, [data-open-source]:hover > p) {
-    @include bubble;
+    @include popover-open;
   }
 }

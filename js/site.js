@@ -3,17 +3,20 @@
 const root = document.documentElement;
 const themeToggle = document.getElementById('theme-toggle');
 
-function showTheme(theme) {
-  root.dataset.theme = theme;
-  themeToggle.setAttribute('aria-pressed', theme === 'dark');
-}
-
-showTheme(root.dataset.theme);
-
 themeToggle.addEventListener('click', () => {
-  const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  showTheme(theme);
-  localStorage.setItem('theme', theme);
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('theme', root.dataset.theme);
+});
+
+// Animations on and off, in the same way. Anything still waiting to move settles straight away.
+const stillness = {
+  get matches() { return root.dataset.motion === 'reduce'; },
+};
+
+document.getElementById('motion-toggle').addEventListener('click', () => {
+  root.dataset.motion = stillness.matches ? 'full' : 'reduce';
+  localStorage.setItem('motion', root.dataset.motion);
+  if (stillness.matches) dispatchEvent(new Event('still'));
 });
 
 // The menu on small screens
@@ -95,7 +98,7 @@ loveButtons.forEach((button) => {
 
   function fillIn() {
     button.removeAttribute('data-filling');
-    if (loved.includes(id) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (loved.includes(id) && !stillness.matches) {
       button.querySelector('svg:last-of-type').animate({ scale: [0.7, 1.25, 1] }, { duration: 350, easing: 'ease-out' });
     }
   }
@@ -157,8 +160,6 @@ document.addEventListener('keydown', (event) => {
   document.activeElement.closest('[data-open-source]')?.querySelector('button')?.focus();
   openMark(null);
 });
-
-const stillness = matchMedia('(prefers-reduced-motion: reduce)');
 
 // The songbird. Its head and body are one shape, so its neck bends: every point
 // turns around the neck, fully at the head and not at all by the wing.
@@ -368,8 +369,8 @@ if (!stillness.matches && !location.search) {
     dealing.observe(card);
   });
 
-  // Never leave a card out when printing or when the keyboard reaches it first
-  addEventListener('beforeprint', () => deals.forEach((deal) => deal.finish()));
+  // Never leave a card out when printing, when animations are turned off, or when the keyboard reaches it first
+  ['beforeprint', 'still'].forEach((type) => addEventListener(type, () => deals.forEach((deal) => deal.finish())));
   document.addEventListener('focusin', (event) => deals.get(event.target.closest('.cards > li'))?.finish());
 }
 
@@ -396,7 +397,7 @@ if (!stillness.matches) {
     sliding.observe(panel);
   });
 
-  addEventListener('beforeprint', () => slides.forEach((slide) => slide.finish()));
+  ['beforeprint', 'still'].forEach((type) => addEventListener(type, () => slides.forEach((slide) => slide.finish())));
 }
 
 // The logo. Let its heart fill in before going to the homepage,
