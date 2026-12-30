@@ -242,13 +242,3 @@ article {
 .cards > li:active {
   @include fan;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .cards *,
-  .cards *::before,
-  .cards *::after,
-  .cards > li::before,
-  .cards > li::after {
-    transition: none;
-  }
-}

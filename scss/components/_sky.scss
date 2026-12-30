@@ -44,11 +44,3 @@ use[href*="illustrations"][href$="#sun"] {
     --shine: 0.55;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  use[href*="illustrations"],
-  #theme-toggle svg {
-    animation: none !important;
-    transition: none !important;
-  }
-}

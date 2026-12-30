@@ -228,15 +228,3 @@ main > header a[data-open-source] {
     @include bubble;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  [data-love],
-  [data-open-source] > button,
-  .cards :is([data-love] > span, [data-open-source] > p) {
-    transition: none;
-  }
-
-  .cards :is([data-love] > span, [data-open-source] > p) {
-    translate: 0 0;
-  }
-}

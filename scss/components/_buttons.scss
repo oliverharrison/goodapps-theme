@@ -24,11 +24,6 @@ button,
       transform: translate(0.05rem, -0.1rem) rotate(-0.8deg) scale(1.04);
     }
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    transform: none !important;
-    transition: none;
-  }
 }
 
 // Focus outlines follow the shape of whatever they're on
@@ -84,13 +79,5 @@ a.brushed {
 
   to {
     clip-path: inset(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  h1 em::after,
-  :is(hgroup, header) + a::after,
-  a.brushed::after {
-    animation: none !important;
   }
 }

@@ -1,0 +1,36 @@
+/* ======================
+  REDUCED MOTION
+  Everything stays still when a visitor turns animations off in the header, or
+  when their device asks for it. js/site.js checks the same data-motion.
+  ====================== */
+@mixin still {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  // Things that move when they're pointed at. Cards still get a deeper shadow.
+  :is(button, [type="submit"], [type="reset"], [role="button"], a[data-open-source]),
+  [data-nudge] > *,
+  .cards > li::before,
+  .cards > li::after,
+  .cards article,
+  .cards article::before,
+  .cards article > header img,
+  main > header > img {
+    transform: none !important;
+  }
+}
+
+[data-motion="reduce"] {
+  @include still;
+}
+
+// Before the visitor's choice is known, or without JavaScript
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) {
+    @include still;
+  }
+}

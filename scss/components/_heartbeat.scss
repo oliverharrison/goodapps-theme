@@ -74,9 +74,3 @@ a[rel="home"][data-going] {
     --filled: 1;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  a[rel="home"] {
-    animation: none !important;
-  }
-}

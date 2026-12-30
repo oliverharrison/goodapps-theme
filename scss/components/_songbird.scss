@@ -131,9 +131,3 @@
     opacity: 1;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  #songbird g {
-    animation: none !important;
-  }
-}
