@@ -93,6 +93,11 @@ main > header mark {
   }
 }
 
+// As many cards to a row as fit comfortably, however many versions an app has
+.with-aside .grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+}
+
 .with-aside .grid article {
   display: grid;
   gap: var(--space-2);

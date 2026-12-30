@@ -10,6 +10,14 @@
             "instructions": "One short line for the app card."
         },
         {
+            "key": "field_app_description",
+            "label": "About the app",
+            "name": "description",
+            "type": "textarea",
+            "rows": 6,
+            "instructions": "A paragraph or two for the app\u2019s own page. Leave a blank line between paragraphs."
+        },
+        {
             "key": "field_app_icon",
             "label": "Icon",
             "name": "icon",
@@ -95,7 +103,9 @@
                         "ios": "iOS",
                         "ipados": "iPadOS",
                         "macos": "macOS",
-                        "linux": "Linux"
+                        "linux": "Linux",
+                        "windows": "Windows",
+                        "android": "Android"
                     },
                     "parent_repeater": "field_app_versions"
                 },
@@ -104,7 +114,7 @@
                     "label": "Link",
                     "name": "link",
                     "type": "url",
-                    "instructions": "App Store, Flathub, or the download page.",
+                    "instructions": "App Store, Google Play, Flathub, or the download page.",
                     "parent_repeater": "field_app_versions"
                 },
                 {
@@ -141,9 +151,10 @@
                         "class": "",
                         "id": ""
                     },
-                    "instructions": "Linux apps and Mac apps outside the App Store have no Apple label.",
+                    "instructions": "Linux and Windows apps, and Mac apps outside the App Store, have no store label.",
                     "choices": {
                         "app-store": "App Store label",
+                        "google-play": "Google Play data safety",
                         "assessment": "Our assessment"
                     },
                     "parent_repeater": "field_app_versions"
@@ -463,5 +474,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1798600849
+    "modified": 1798670000
 }

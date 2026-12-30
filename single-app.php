@@ -13,6 +13,7 @@ $links       = goodapps_app_links();
 $review      = get_field( 'review' );
 $rating      = get_field( 'rating' );
 $credit      = get_field( 'submission_credit' );
+$description = get_field( 'description' );
 $similar     = goodapps_similar_apps();
 $suggest     = add_query_arg( 'about', get_the_ID(), home_url( '/suggest-a-change/' ) );
 
@@ -72,6 +73,13 @@ $summarised = array_filter( array_column( $policies, 3 ) );
 				</section>
 			<?php } ?>
 
+			<?php if ( $description ) { ?>
+				<section>
+					<h2><?php esc_html_e( 'About the app', 'goodapps-guide' ); ?></h2>
+					<?php echo wpautop( esc_html( $description ) ); ?>
+				</section>
+			<?php } ?>
+
 			<?php if ( $versions ) { ?>
 				<section>
 					<h2><?php esc_html_e( 'Privacy by platform', 'goodapps-guide' ); ?></h2>
@@ -81,7 +89,11 @@ $summarised = array_filter( array_column( $policies, 3 ) );
 								<?php
 								echo goodapps_platform_tags( (array) $version['platforms'] ), goodapps_privacy_badge( $version['privacy'] );
 
-								$source   = $version['privacy'] ? ( 'app-store' === $version['privacy_source'] ? __( 'From the App Store label.', 'goodapps-guide' ) : __( 'Our own check.', 'goodapps-guide' ) ) : __( 'We haven’t checked this one yet.', 'goodapps-guide' );
+								$sources  = array(
+									'app-store'   => __( 'From the App Store label.', 'goodapps-guide' ),
+									'google-play' => __( 'From the Data safety section on Google Play.', 'goodapps-guide' ),
+								);
+								$source   = $version['privacy'] ? $sources[ $version['privacy_source'] ] ?? __( 'Our own check.', 'goodapps-guide' ) : __( 'We haven’t checked this one yet.', 'goodapps-guide' );
 								/* translators: %s: a date */
 								$verified = $version['verified'] ? ' ' . sprintf( __( 'Last verified %s', 'goodapps-guide' ), $version['verified'] ) : '';
 								?>
