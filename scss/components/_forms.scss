@@ -17,8 +17,25 @@ textarea {
 }
 
 label,
-legend {
+legend,
+fieldset legend {
   font-size: var(--text-card);
+  font-weight: 600;
+}
+
+label small,
+fieldset small {
+  font-weight: 400;
+}
+
+// Errors are written out under the field, so Pico's faint icon isn't needed
+[aria-invalid="true"] {
+  --pico-icon-invalid: none;
+}
+
+[aria-invalid="true"] + small,
+fieldset:has([aria-invalid="true"]) > small {
+  color: var(--error);
   font-weight: 600;
 }
 
