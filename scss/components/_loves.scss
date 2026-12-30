@@ -52,6 +52,10 @@ main > header p:has([data-love]) {
   margin-top: -2.1rem;
 }
 
+.cards article:not(:has(mark)) > .tags {
+  padding-right: 2.8rem; // Room for the heart
+}
+
 .cards [data-love] {
   position: relative;
   z-index: 2; // Above the link that covers the card

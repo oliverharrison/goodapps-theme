@@ -68,6 +68,10 @@ main > header > img {
 
 main > header mark {
   margin-bottom: var(--space-3);
+
+  &:has(+ mark) {
+    margin-bottom: var(--space-1);
+  }
 }
 
 .screenshots {

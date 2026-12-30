@@ -48,7 +48,7 @@ $summarised = array_filter( array_column( $policies, 3 ) );
 		<div>
 			<h1><?php the_title(); ?></h1>
 			<p><?php echo esc_html( get_field( 'tagline' ) ); ?></p>
-			<?php echo goodapps_privacy_badge( goodapps_app_privacy() ); ?>
+			<?php echo goodapps_privacy_badge( goodapps_app_privacy() ), goodapps_open_source_badge(); ?>
 			<p>
 				<?php if ( $links ) { ?>
 					<a href="#get" role="button"><?php esc_html_e( 'Get the app', 'goodapps-guide' ); ?></a>

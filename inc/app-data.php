@@ -52,13 +52,30 @@ function goodapps_privacy_badge( $label ) {
 	);
 }
 
-/* A list of platforms with their icons, always in the same order. */
-function goodapps_platform_tags( $slugs ) {
+/* A badge for open source apps, linked to the code when we know where it is. */
+function goodapps_open_source_badge() {
+	if ( ! get_field( 'open_source' ) ) {
+		return '';
+	}
+	$url   = get_field( 'source_url' );
+	$label = esc_html__( 'Open source', 'goodapps-guide' );
+	return sprintf(
+		'<mark data-open-source>%s %s</mark>',
+		goodapps_icon( 'open-source', 22 ),
+		$url ? sprintf( '<a href="%s">%s</a>', esc_url( $url ), $label ) : $label
+	);
+}
+
+/* A list of platforms with their icons, always in the same order. Can end with an "Open source" tag. */
+function goodapps_platform_tags( $slugs, $open_source = false ) {
 	$items = '';
 	foreach ( goodapps_platforms() as $slug => $name ) {
 		if ( in_array( $slug, $slugs, true ) ) {
 			$items .= '<li>' . goodapps_icon( $slug, 20 ) . esc_html( $name ) . '</li>';
 		}
+	}
+	if ( $open_source ) {
+		$items .= '<li>' . goodapps_icon( 'open-source', 20 ) . esc_html__( 'Open source', 'goodapps-guide' ) . '</li>';
 	}
 	return $items ? "<ul class=\"tags\">$items</ul>" : '';
 }
