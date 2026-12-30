@@ -1,3 +1,5 @@
+@use "../settings/popover" as *;
+
 /* ======================
   SITE HEADER
   ====================== */
@@ -66,17 +68,67 @@ body > header {
   }
 }
 
+// Animations and light or dark. Each has two icons and two sets of words, for what a click will do.
+#motion-toggle,
+#theme-toggle {
+  position: relative;
+
+  svg {
+    grid-area: 1 / 1;
+  }
+
+  span {
+    @include popover(-0.5rem);
+
+    top: calc(100% + 0.3rem);
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  &:focus-visible span {
+    @include popover-open;
+  }
+
+  @media (hover: hover) {
+    &:hover span {
+      @include popover-open;
+    }
+  }
+
+  @media (scripting: none) {
+    display: none;
+  }
+}
+
+#motion-toggle {
+  margin-right: calc(var(--space-1) - var(--space-3)); // Sit close to its neighbour
+
+  svg {
+    transition: opacity 0.35s, transform 0.35s cubic-bezier(0.3, 0.7, 0.3, 1);
+  }
+}
+
+[data-motion="full"] #motion-toggle svg:last-of-type,
+[data-motion="reduce"] #motion-toggle svg:first-of-type {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+[data-motion="full"] #motion-toggle span:last-of-type,
+[data-motion="reduce"] #motion-toggle span:first-of-type,
+[data-theme="light"] #theme-toggle span:last-of-type,
+[data-theme="dark"] #theme-toggle span:first-of-type {
+  display: none;
+}
+
 // Show the icon for what the button does next
-[data-theme="light"] #theme-toggle svg:first-child,
-[data-theme="dark"] #theme-toggle svg:last-child,
 #menu-toggle[aria-expanded="false"] svg:last-child,
 #menu-toggle[aria-expanded="true"] svg:first-child {
   display: none;
 }
 
 @media (min-width: 56em) {
-  #menu-toggle,
-  body > header a[rel="home"] svg:last-child {
+  #menu-toggle {
     display: none;
   }
 }
@@ -85,16 +137,28 @@ body > header {
   body > header {
     padding-block: var(--space-2);
 
-    a[rel="home"] {
-      margin-right: auto;
+    nav {
+      column-gap: 0; // The buttons have room of their own around their icons
+    }
 
-      svg:first-child {
-        display: none;
+    // The logo takes whatever room the three buttons leave, up to its full size
+    a[rel="home"] {
+      width: min(14.7rem, 100% - 6.7rem);
+      margin-right: auto;
+      padding-right: var(--space-1);
+
+      svg {
+        width: 100% !important; // instead of the size on the image
       }
+    }
+
+    #motion-toggle {
+      margin-right: 0;
     }
 
     #menu-toggle {
       order: 1;
+      margin-right: -0.5rem; // Lines its icon up with the edge of the page
     }
 
     nav > #menu {

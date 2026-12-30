@@ -1,0 +1,27 @@
+/* ======================
+  NUDGES
+  Small shifts when something is pointed at. js/site.js picks the direction.
+  ====================== */
+$settle: 0.45s cubic-bezier(0.3, 0.7, 0.3, 1);
+
+// Privacy labels: a different way each time
+[data-nudge] > * {
+  transition: transform $settle;
+}
+
+@media (hover: hover) {
+  [data-nudge] > :hover {
+    transform: translate(var(--nudge, 0, 0)) rotate(var(--tilt, 0deg));
+  }
+}
+
+// App logos: pushed away from the pointer
+.cards article > header img,
+main > header > img {
+  transition: transform $settle;
+}
+
+[data-pushed] {
+  transform: translate(var(--push)) scale(1.05);
+  transition: transform 0.22s cubic-bezier(0.3, 1.8, 0.5, 1) !important; // a quick bump, then a slower return
+}

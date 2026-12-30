@@ -1,0 +1,88 @@
+/* ======================
+  THE LOGO
+  The paper under "guide" levels out when pointed at, and the heart beats.
+  When clicked, the heart grows and fills in, and js/site.js
+  waits for that before going to the homepage, where it empties again.
+  ====================== */
+@property --beat {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1; // the heart's size
+}
+
+@property --filled {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --level {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg; // how far the paper has turned from its usual lean
+}
+
+a[rel="home"] {
+  transition: --level 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@media (hover: hover) {
+  a[rel="home"]:hover {
+    --level: 3deg;
+    animation: heartbeat 1.2s ease-in-out infinite;
+  }
+}
+
+a[rel="home"][data-going] {
+  animation: fill-heart 0.45s ease-out forwards;
+}
+
+[data-arriving] body > header a[rel="home"]:not([data-going]) {
+  animation: empty-heart 0.9s 0.2s ease-in-out backwards;
+
+  @media (hover: hover) {
+    &:hover {
+      animation: empty-heart 0.9s 0.2s ease-in-out backwards, heartbeat 1.2s 1.3s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes empty-heart {
+  from {
+    --beat: 1.25;
+    --filled: 1;
+  }
+}
+
+@keyframes heartbeat {
+  0%,
+  60%,
+  100% {
+    --beat: 1;
+  }
+
+  15% {
+    --beat: 1.22;
+  }
+
+  30% {
+    --beat: 1.02;
+  }
+
+  43% {
+    --beat: 1.14;
+  }
+}
+
+@keyframes fill-heart {
+  45% {
+    --beat: 1.35;
+    --filled: 0;
+  }
+
+  80%,
+  100% {
+    --beat: 1.25;
+    --filled: 1;
+  }
+}

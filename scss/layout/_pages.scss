@@ -39,6 +39,12 @@ h1 em {
     height: 0.26em;
     background: var(--coral);
     mask: url("../images/underline.svg") center / 100% 100% no-repeat;
+    animation: draw 0.7s 0.4s ease-out backwards;
+  }
+
+  // Keeping the first drawing in the list stops it running again afterwards
+  &:hover::after {
+    animation: draw 0.7s 0.4s ease-out backwards, redraw 0.6s ease-out;
   }
 }
 
@@ -48,14 +54,15 @@ body {
   overflow-x: clip;
 }
 
-// The homepage paper, the only one with two drawings: the songbird and the sun
-main > header:has(> svg + svg) {
+// The homepage paper, with the songbird and the sun
+main > header:has(> #songbird) {
+  > #songbird,
   > svg {
     grid-area: 2 / 1;
   }
 
   // The sun sits above the bird, at the top right
-  > svg:last-child {
+  > svg {
     z-index: -1;
     place-self: start end;
     width: clamp(3rem, 9vw, 6rem);
@@ -67,11 +74,12 @@ main > header:has(> svg + svg) {
     grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
     padding-block: var(--space-4);
 
+    > #songbird,
     > svg {
       grid-area: 1 / 2;
     }
 
-    > svg:not(:last-child) {
+    > #songbird {
       justify-self: start;
     }
   }

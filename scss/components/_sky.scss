@@ -1,0 +1,42 @@
+/* ======================
+  SUN AND MOON
+  The sun illustration becomes a moon in dark mode, and so does the button
+  in the header. Each turns as it comes and goes.
+  ====================== */
+@property --shine {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1; // how far the sun's rays have grown
+}
+
+@property --star {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1; // 0 is behind the moon, 1 is in its place beside it
+}
+
+use[href*="illustrations"]:is([href$="#sun"], [href$="#moon"]),
+#theme-toggle svg {
+  transform-origin: center;
+  transition: opacity 0.35s, transform 0.6s cubic-bezier(0.3, 0.7, 0.3, 1), --shine 0.6s 0.15s, --star 1.2s 0.35s cubic-bezier(0.45, 0.1, 0.3, 1);
+}
+
+use[href*="illustrations"][href$="#sun"] {
+  animation: shine 0.9s 0.3s cubic-bezier(0.3, 0.7, 0.3, 1) backwards;
+}
+
+[data-theme="dark"] use[href*="illustrations"][href$="#sun"],
+:root:not([data-theme="dark"]) use[href*="illustrations"][href$="#moon"],
+[data-theme="light"] #theme-toggle svg:first-of-type,
+[data-theme="dark"] #theme-toggle svg:last-of-type {
+  --shine: 0.55;
+  --star: 0;
+  opacity: 0;
+  transform: rotate(-80deg) scale(0.7);
+}
+
+@keyframes shine {
+  from {
+    --shine: 0.55;
+  }
+}

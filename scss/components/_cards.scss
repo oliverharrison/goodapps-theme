@@ -38,7 +38,7 @@ article {
   > li {
     // Which way this card fans, and the colours behind it
     --turn: 1;
-    --tilt: calc(var(--turn) * -0.7deg); // js/site.js picks a new one on each hover
+    --tilt: calc(var(--turn) * -0.7deg); // js/site.js works it out on each hover
     --back: var(--fan-coral);
     --middle: var(--fan-mustard);
     --front: var(--fan-leaf);
@@ -221,7 +221,7 @@ article {
   }
 
   article {
-    transform: translateY(-0.2rem) rotate(var(--tilt));
+    transform: translate(var(--push, 0, 0)) translateY(-0.1rem) rotate(var(--tilt));
 
     &::before {
       transform: translate(calc(var(--turn) * -0.3rem), 0.45rem) rotate(calc(var(--turn) * -3deg));
@@ -241,14 +241,4 @@ article {
 
 .cards > li:active {
   @include fan;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cards *,
-  .cards *::before,
-  .cards *::after,
-  .cards > li::before,
-  .cards > li::after {
-    transition: none;
-  }
 }
