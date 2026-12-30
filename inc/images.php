@@ -67,7 +67,7 @@ function goodapps_svg( $file, $id, $width, $height, $label = '' ) {
 }
 
 /**
- * The songbird sings when it's clicked. It's drawn right in the page, not linked
+ * The songbird sings when it's clicked, and sleeps in dark mode. It's drawn right in the page, not linked
  * like the others, so js/site.js can bend its neck and CSS can move its notes.
  */
 function goodapps_songbird( $width ) {
@@ -77,7 +77,7 @@ function goodapps_songbird( $width ) {
 	}
 	return sprintf(
 		'<button type="button" id="songbird" aria-label="%s"><svg aria-hidden="true" viewBox="0 0 500 452" style="width:%srem">%s</svg></button>',
-		esc_attr__( 'Make the bird sing', 'goodapps-guide' ),
+		esc_attr__( 'Say hello to the bird', 'goodapps-guide' ),
 		$width / 20,
 		$songbird[1]
 	);
