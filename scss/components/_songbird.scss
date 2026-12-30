@@ -3,6 +3,7 @@
   By day, click it and it sings: js/site.js tilts its head back, its eyes close, and
   its notes float away from its beak while new ones take their place.
   In dark mode it falls asleep, and z Z Z takes the place of the notes.
+  A click wakes it for a moment.
   ====================== */
 #songbird {
   justify-self: center;
@@ -22,16 +23,24 @@
     overflow: visible;
   }
 
-  // Open, closed while it sings, or asleep in dark mode
+  // Its beak is open in the drawing, with a closed one for sleeping
+  &:not([data-shut]) [data-beak="shut"],
+  &[data-shut] [data-beak]:not([data-beak="shut"]) {
+    display: none;
+  }
+
+  // Open, closed while it sings, or asleep in dark mode, unless it's just been woken
   [data-eye],
   [data-zed] {
     display: none;
   }
 
+  &[data-awake] [data-eye="open"],
+
   :root:not([data-theme="dark"]) &:not([data-eyes="closed"]) [data-eye="open"],
   :root:not([data-theme="dark"]) &[data-eyes="closed"] [data-eye="closed"],
-  [data-theme="dark"] & [data-eye="asleep"],
-  [data-theme="dark"] & [data-zed] {
+  [data-theme="dark"] &:not([data-awake]) [data-eye="asleep"],
+  [data-theme="dark"] &:not([data-awake]) [data-zed] {
     display: inline;
   }
 

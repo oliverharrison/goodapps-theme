@@ -167,7 +167,7 @@ const songbird = document.getElementById('songbird');
 if (songbird) {
   const neck = [215, 195];
   const jaw = [166, 157];
-  const closing = { upper: -34, lower: 6 }; // how far each half of the beak turns to shut
+  const closing = { upper: -34, lower: 6 }; // how far each half of the beak turns before the closed one takes over
   const shapes = [...songbird.querySelectorAll('[data-bends]')].map((path) => ({ path, points: readPoints(path) }));
   const isNight = () => root.dataset.theme === 'dark';
   let sleepiness = 0; // 0 is awake, 1 is asleep
@@ -200,6 +200,7 @@ if (songbird) {
   // Draw it with its head tilted back this far. Asleep, its head drops and its beak shuts.
   function draw(tilt) {
     const degrees = tilt - 13 * sleepiness;
+    songbird.toggleAttribute('data-shut', sleepiness > 0.6);
     shapes.forEach(({ path, points }) => {
       const shut = (closing[path.dataset.beak] ?? 0) * sleepiness;
       path.setAttribute('d', points.map((piece) => `M${piece.map((point) => {
@@ -212,7 +213,7 @@ if (songbird) {
   }
 
   // Run a movement from 0 to 1. With reduced motion, go straight to the end.
-  function play(duration, frame) {
+  function play(duration, frame, next) {
     cancelAnimationFrame(moving);
     const start = performance.now();
 
@@ -223,6 +224,7 @@ if (songbird) {
       frame(1);
       delete songbird.dataset.eyes;
       delete songbird.dataset.singing;
+      next?.();
     };
     moving = requestAnimationFrame(step);
   }
@@ -236,27 +238,45 @@ if (songbird) {
     });
   }
 
-  // By day it sings. At night it only snores.
+  // Its head drops and z Z Z drifts up. It's asleep well before the last Z.
+  function fallAsleep() {
+    const from = sleepiness;
+    delete songbird.dataset.eyes;
+    delete songbird.dataset.awake;
+    songbird.dataset.singing = '';
+    play(3400, (done) => {
+      const part = Math.min(1, done / 0.35);
+      sleepiness = from + (1 - from) * part * part * (3 - 2 * part);
+      draw(0);
+    });
+  }
+
+  function wake(duration, next) {
+    const from = sleepiness;
+    delete songbird.dataset.eyes;
+    delete songbird.dataset.singing;
+    songbird.dataset.awake = '';
+    play(duration, (done) => {
+      sleepiness = from * (1 - Math.min(1, done * duration / 220));
+      draw(0);
+    }, next);
+  }
+
+  // By day it sings. At night it wakes with a start, then nods off again.
   songbird.addEventListener('click', () => {
+    if (isNight()) {
+      if (!('awake' in songbird.dataset)) wake(1000, fallAsleep);
+      return;
+    }
     if ('singing' in songbird.dataset) return;
     songbird.dataset.singing = '';
-    if (isNight()) nod(4, 3400);
-    else nod(16, 1900, 2);
+    nod(16, 1900, 2);
   });
 
   // Fall asleep when the moon comes out, and wake with the sun
   themeToggle.addEventListener('click', () => {
-    const from = sleepiness;
-    const to = isNight() ? 1 : 0;
-    const share = to ? 0.35 : 1; // it's asleep well before the last Z
-    delete songbird.dataset.eyes;
-    delete songbird.dataset.singing;
-    if (to) songbird.dataset.singing = '';
-    play(to ? 3400 : 500, (done) => {
-      const part = Math.min(1, done / share);
-      sleepiness = from + (to - from) * part * part * (3 - 2 * part);
-      draw(0);
-    });
+    if (isNight()) fallAsleep();
+    else wake(500, () => delete songbird.dataset.awake);
   });
 
   if (isNight()) {
@@ -266,9 +286,11 @@ if (songbird) {
 
   // Now and then, a small tilt of the head, or a snore
   setInterval(() => {
-    if (document.hidden || stillness.matches || 'eyes' in songbird.dataset || 'singing' in songbird.dataset) return;
-    if (isNight()) songbird.click();
-    else nod(4, 900);
+    if (document.hidden || stillness.matches || 'eyes' in songbird.dataset || 'singing' in songbird.dataset || 'awake' in songbird.dataset) return;
+    if (isNight()) {
+      songbird.dataset.singing = '';
+      nod(4, 3400);
+    } else nod(4, 900);
   }, 9000);
 }
 
