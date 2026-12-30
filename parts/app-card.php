@@ -11,6 +11,6 @@ $platforms  = wp_list_pluck( get_the_terms( get_the_ID(), 'app_platform' ) ?: ar
 		</header>
 		<p><?php echo esc_html( get_field( 'tagline', get_the_ID() ) ); ?></p>
 		<?php echo goodapps_platform_tags( $platforms ); ?>
-		<footer><?php echo goodapps_privacy_badge( goodapps_app_privacy() ), goodapps_love_button( get_the_title() ), goodapps_open_source_mark(); ?></footer>
+		<footer><?php echo goodapps_privacy_badge( goodapps_app_privacy() ), goodapps_love_button( get_the_title() ), goodapps_open_source_mark( true ); ?></footer>
 	</article>
 </li>
