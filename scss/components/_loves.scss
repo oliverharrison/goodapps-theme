@@ -106,12 +106,33 @@
   }
 }
 
+@mixin stacked {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 // They sit beside "Get the app"
 main > header p:has([data-love]) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
+
+  // Without room for the buttons and the number of hearts, each gets its own line,
+  // so nothing moves when the number appears
+  @container (max-width: 19.5rem) {
+    @include stacked;
+  }
+
+  &:has([data-open-source]) {
+    @container (max-width: 28.5rem) {
+      @include stacked;
+    }
+  }
+}
+
+main > header > div:has([data-love]) {
+  container-type: inline-size;
 }
 
 // On an app's page the mark looks like the heart's button when it links to the code

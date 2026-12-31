@@ -65,10 +65,22 @@ nav[aria-label="Breadcrumb"] {
 @media (min-width: 48em) {
   main > header:has(> img) {
     grid-template-columns: auto 1fr auto;
+    column-gap: var(--space-4);
     align-items: start;
 
     > svg {
       align-self: center;
+    }
+  }
+}
+
+// On tablets, the words need the room more than the illustration does
+@media (min-width: 48em) and (max-width: 61.99em) {
+  main > header:has(> img) {
+    grid-template-columns: auto 1fr;
+
+    > svg {
+      display: none;
     }
   }
 }
