@@ -84,7 +84,8 @@ if (filters) {
     });
     showPartly();
   });
-  addEventListener('pageshow', showPartly);
+  showPartly();
+  addEventListener('pageshow', showPartly); // coming back with the Back button
 
   document.addEventListener('change', (event) => {
     const isSort = event.target.name === 'sort';
