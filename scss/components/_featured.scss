@@ -17,6 +17,7 @@
 
   article:has(h3 a:focus-visible)::after {
     border-image-source: var(--sheet-focus);
+    background: none;
   }
 
   header strong {
