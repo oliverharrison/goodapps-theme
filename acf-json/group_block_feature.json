@@ -1,0 +1,94 @@
+{
+	"key": "group_block_feature",
+	"title": "Block: Featured app",
+	"fields": [
+		{
+			"key": "field_block_feature_heading",
+			"label": "Heading",
+			"name": "heading",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "Leave it empty to use the label from Apps > Featured.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": "",
+			"placeholder": "",
+			"prepend": "",
+			"append": ""
+		},
+		{
+			"key": "field_block_feature_app",
+			"label": "App",
+			"name": "app",
+			"aria-label": "",
+			"type": "post_object",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"post_type": [
+				"app"
+			],
+			"post_status": [
+				"publish"
+			],
+			"taxonomy": "",
+			"return_format": "id",
+			"multiple": 0,
+			"allow_null": 1,
+			"allow_in_bindings": 0,
+			"bidirectional": 0,
+			"ui": 1,
+			"bidirectional_target": []
+		},
+		{
+			"key": "field_block_feature_note",
+			"label": "Why you picked it",
+			"name": "note",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "Leave it empty to use the start of the app’s description.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": "",
+			"placeholder": "",
+			"prepend": "",
+			"append": ""
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "block",
+				"operator": "==",
+				"value": "goodapps/feature"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "normal",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "",
+	"show_in_rest": 0,
+	"modified": 1798728600
+}

@@ -20,11 +20,18 @@ get_header();
 				<h1><?php echo wp_kses_post( preg_replace( '/^[^:]+: /', '', get_the_archive_title() ) ); ?></h1>
 			<?php } ?>
 		</div>
-		<?php echo goodapps_illustration( 'sun', 180 ); ?>
+		<?php echo is_post_type_archive( 'review' ) ? goodapps_illustration( 'feather', 180 ) : goodapps_illustration( 'sun', 180 ); ?>
 	</header>
 
 	<section aria-label="<?php esc_attr_e( 'Results', 'goodapps-guide' ); ?>">
 		<?php if ( have_posts() ) { ?>
+			<h2>
+				<?php
+				$count = $wp_query->found_posts;
+				/* translators: %d: how many there are */
+				echo esc_html( sprintf( is_post_type_archive( 'review' ) ? _n( '%d review', '%d reviews', $count, 'goodapps-guide' ) : _n( '%d result', '%d results', $count, 'goodapps-guide' ), $count ) );
+				?>
+			</h2>
 			<ul class="cards">
 				<?php
 				while ( have_posts() ) {

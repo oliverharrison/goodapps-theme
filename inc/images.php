@@ -30,14 +30,21 @@ function goodapps_logo( $version = 'wide' ) {
 }
 
 /**
- * Get an illustration at a given width: "bird", "sprig", "sun" or "sparkle".
+ * Get an illustration at a given width. The names are the ids in images/illustrations.svg.
  */
 function goodapps_illustration( $name, $width ) {
 	$shapes = array(
-		'bird'    => 390 / 440,
-		'sprig'   => 215 / 340,
-		'sun'     => 1,
-		'sparkle' => 1,
+		'bird'      => 390 / 440,
+		'sprig'     => 215 / 340,
+		'sun'       => 1,
+		'sparkle'   => 1,
+		'birdhouse' => 300 / 260,
+		'nest'      => 230 / 340,
+		'feather'   => 280 / 250,
+		'acorn'     => 280 / 260,
+		'mushroom'  => 260 / 290,
+		'snail'     => 240 / 340,
+		'magnifier' => 1,
 	);
 
 	$drawing = goodapps_svg( 'illustrations', $name, $width, round( $width * $shapes[ $name ] ) );
@@ -47,6 +54,24 @@ function goodapps_illustration( $name, $width ) {
 		$drawing = str_replace( $sun[0], $sun[0] . str_replace( '#sun', '#moon', $sun[0] ), $drawing );
 	}
 	return $drawing;
+}
+
+/**
+ * One of the smaller drawings, so pages of the same kind don't all look alike.
+ * Each page always gets the same one.
+ */
+function goodapps_page_illustration() {
+	$widths = array(
+		'sprig'     => 250,
+		'acorn'     => 170,
+		'mushroom'  => 200,
+		'snail'     => 230,
+		'birdhouse' => 165,
+		'nest'      => 250,
+		'feather'   => 165,
+	);
+	$name   = array_keys( $widths )[ crc32( (string) get_post_field( 'post_name' ) ) % count( $widths ) ];
+	return goodapps_illustration( $name, $widths[ $name ] );
 }
 
 function goodapps_svg( $file, $id, $width, $height, $label = '' ) {

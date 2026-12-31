@@ -1,0 +1,143 @@
+{
+	"key": "group_featured_guide",
+	"title": "Featured in the guide",
+	"fields": [
+		{
+			"key": "field_feature_label",
+			"label": "Label",
+			"name": "feature_label",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "Shown on every featured app.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "A favourite of ours",
+			"maxlength": "",
+			"placeholder": "",
+			"prepend": "",
+			"append": ""
+		},
+		{
+			"key": "field_strip_app",
+			"label": "Above the guide",
+			"name": "strip_app",
+			"aria-label": "",
+			"type": "post_object",
+			"instructions": "A slim banner at the top of the guide.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"post_type": [
+				"app"
+			],
+			"post_status": [
+				"publish"
+			],
+			"taxonomy": "",
+			"return_format": "id",
+			"multiple": 0,
+			"allow_null": 1,
+			"allow_in_bindings": 0,
+			"bidirectional": 0,
+			"ui": 1,
+			"bidirectional_target": []
+		},
+		{
+			"key": "field_strip_note",
+			"label": "Why you picked it",
+			"name": "strip_note",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "Leave it empty to use the app’s tagline.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": "",
+			"placeholder": "",
+			"prepend": "",
+			"append": ""
+		},
+		{
+			"key": "field_guide_feature_app",
+			"label": "Between the apps",
+			"name": "feature_app",
+			"aria-label": "",
+			"type": "post_object",
+			"instructions": "A wide card after the first few rows, while nothing is filtered.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"post_type": [
+				"app"
+			],
+			"post_status": [
+				"publish"
+			],
+			"taxonomy": "",
+			"return_format": "id",
+			"multiple": 0,
+			"allow_null": 1,
+			"allow_in_bindings": 0,
+			"bidirectional": 0,
+			"ui": 1,
+			"bidirectional_target": []
+		},
+		{
+			"key": "field_guide_feature_note",
+			"label": "Why you picked it",
+			"name": "feature_note",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "Leave it empty to use the app’s tagline.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": "",
+			"placeholder": "",
+			"prepend": "",
+			"append": ""
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "options_page",
+				"operator": "==",
+				"value": "featured-apps"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "normal",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "",
+	"show_in_rest": 0,
+	"modified": 1798728600
+}

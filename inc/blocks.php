@@ -157,7 +157,7 @@ function goodapps_page_content( $pattern = '' ) {
 	$html    = '';
 	$writing = '';
 	foreach ( parse_blocks( $content ) as $block ) {
-		if ( in_array( $block['blockName'], array( 'goodapps/paper', 'goodapps/cards', 'core/group' ), true ) || goodapps_has_sidebar( $block ) ) {
+		if ( in_array( $block['blockName'], array( 'goodapps/paper', 'goodapps/cards', 'goodapps/feature', 'core/group' ), true ) || goodapps_has_sidebar( $block ) ) {
 			$html   .= goodapps_prose( $writing ) . serialize_block( $block );
 			$writing = '';
 		} else {

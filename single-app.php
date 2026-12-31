@@ -58,7 +58,7 @@ $summarised = array_filter( array_column( $policies, 3 ) );
 				<?php echo goodapps_love_button(), goodapps_open_source_mark(); ?>
 			</p>
 		</div>
-		<?php echo goodapps_illustration( 'sprig', 250 ); ?>
+		<?php echo goodapps_page_illustration(); ?>
 	</header>
 
 	<div class="with-aside">

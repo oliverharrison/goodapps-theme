@@ -10,6 +10,9 @@ require get_theme_file_path( 'inc/apps.php' );
 require get_theme_file_path( 'inc/app-data.php' );
 require get_theme_file_path( 'inc/guide.php' );
 
+/* Featured apps */
+require get_theme_file_path( 'inc/featured.php' );
+
 /* Hearts from visitors */
 require get_theme_file_path( 'inc/loves.php' );
 
@@ -18,6 +21,9 @@ require get_theme_file_path( 'inc/forms.php' );
 
 /* Logo, icons and favicon */
 require get_theme_file_path( 'inc/images.php' );
+
+/* Descriptions and pictures for search engines and shared links */
+require get_theme_file_path( 'inc/sharing.php' );
 
 /* Menus */
 require get_theme_file_path( 'inc/menus.php' );

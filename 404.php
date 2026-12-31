@@ -6,7 +6,7 @@
 			<p><?php esc_html_e( 'This page has moved or never existed.', 'goodapps-guide' ); ?></p>
 			<a href="<?php echo esc_url( get_post_type_archive_link( 'app' ) ); ?>" role="button"><?php esc_html_e( 'Browse the guide', 'goodapps-guide' ); ?></a>
 		</div>
-		<?php echo goodapps_illustration( 'bird', 270 ); ?>
+		<?php echo goodapps_illustration( 'birdhouse', 210 ); ?>
 	</header>
 </main>
 <?php

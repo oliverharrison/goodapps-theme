@@ -102,8 +102,8 @@ function goodapps_platforms() {
 	);
 }
 
-function goodapps_app_icon( $size = 'thumbnail' ) {
-	$icon = get_field( 'icon', get_the_ID() ); // The ID matters inside a block, which has fields of its own
+function goodapps_app_icon( $size = 'thumbnail', $post_id = null ) {
+	$icon = get_field( 'icon', $post_id ?: get_the_ID() ); // The ID matters inside a block, which has fields of its own
 	$id   = is_array( $icon ) ? $icon['ID'] : $icon;
 	return $id ? wp_get_attachment_image( $id, $size, false, array( 'alt' => '' ) ) : '';
 }

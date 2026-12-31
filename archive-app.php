@@ -29,8 +29,10 @@ get_header();
 				<input type="search" name="q" form="filters" value="<?php echo esc_attr( $filters['q'] ); ?>" placeholder="<?php esc_attr_e( 'Name, category or platform', 'goodapps-guide' ); ?>">
 			</label>
 		</div>
-		<?php echo goodapps_illustration( 'bird', 270 ); ?>
+		<?php echo goodapps_illustration( 'magnifier', 230 ); ?>
 	</header>
+
+	<?php goodapps_guide_strip(); ?>
 
 	<div class="with-sidebar">
 		<form id="filters" action="<?php echo esc_url( get_post_type_archive_link( 'app' ) ); ?>">
@@ -80,7 +82,11 @@ get_header();
 			<?php if ( have_posts() ) { ?>
 				<ul class="cards">
 					<?php
+					$feature = goodapps_guide_feature();
 					while ( have_posts() ) {
+						if ( $feature && $feature[2] === $wp_query->current_post + 1 ) {
+							goodapps_feature_card( $feature[0], $feature[1] );
+						}
 						the_post();
 						get_template_part( 'parts/app-card' );
 					}
@@ -98,7 +104,7 @@ get_header();
 			} else {
 				?>
 				<div class="empty">
-					<?php echo goodapps_illustration( 'bird', 270 ); ?>
+					<?php echo goodapps_illustration( 'nest', 270 ); ?>
 					<h3><?php esc_html_e( 'Nothing on this branch', 'goodapps-guide' ); ?></h3>
 					<p><?php esc_html_e( 'No apps match those choices. Try removing one.', 'goodapps-guide' ); ?></p>
 					<a href="<?php echo esc_url( get_post_type_archive_link( 'app' ) ); ?>" role="button"><?php esc_html_e( 'See every app', 'goodapps-guide' ); ?></a>
