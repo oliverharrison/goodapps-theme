@@ -1,17 +1,55 @@
 /* ======================
   SITE FOOTER
   ====================== */
+body {
+  min-height: 100dvh;
+}
+
 body > footer {
+  // On a short page, sit at the bottom of the window
+  position: sticky;
+  top: 100%;
+  isolation: isolate;
   margin-top: var(--section-gap);
-  padding-block: var(--space-6);
-  border-top: 1px solid var(--border);
+  padding-block: calc(var(--space-6) + 1rem) var(--space-6);
   font-size: var(--text-card);
+
+  // A band with a hand-cut top edge, which stays the same size on every screen
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--footer);
+    mask:
+      url("../images/footer-edge.svg") 0 0 / 1600px 28px repeat-x,
+      linear-gradient(#000 0 0) 0 26px / 100% calc(100% - 26px) no-repeat;
+  }
 
   > div {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-3) var(--space-6);
+  }
+
+  // The bird sits across the edge
+  > div > svg {
+    margin-block: -7.5rem -1rem;
+  }
+
+  @media (max-width: 61.99em) {
+    > div {
+      position: relative;
+    }
+
+    > div > svg {
+      position: absolute;
+      top: -7.2rem;
+      right: var(--pico-spacing);
+      max-width: 8rem;
+      margin: 0;
+    }
   }
 
   nav {

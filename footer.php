@@ -5,6 +5,7 @@
 				<p><?php bloginfo( 'description' ); ?></p>
 				<?php goodapps_menu( 'footer' ); ?>
 			</nav>
+			<?php echo goodapps_illustration( 'bird', 220 ); ?>
 		</div>
 	</footer>
 	<?php wp_footer(); ?>
