@@ -22,6 +22,7 @@ $others = get_posts(
 	<nav aria-label="<?php esc_attr_e( 'Breadcrumb', 'goodapps-guide' ); ?>">
 		<ul>
 			<li><a href="<?php echo esc_url( get_post_type_archive_link( 'post' ) ); ?>"><?php echo esc_html( goodapps_list_page( 'reviews' )[0] ); ?></a></li>
+			<li aria-current="page"><?php the_title(); ?></li>
 		</ul>
 	</nav>
 

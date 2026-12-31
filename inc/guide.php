@@ -6,7 +6,7 @@
  * so it works without JavaScript and any view can be bookmarked or shared.
  */
 
-/* The visitor's choices. Only values that exist are kept. */
+/* The visitor's choices. Only values that exist are kept. A category, platform or privacy page counts as choosing it. */
 function goodapps_filters() {
 	static $filters;
 	if ( isset( $filters ) ) {
@@ -16,7 +16,7 @@ function goodapps_filters() {
 	$filters = array( 'q' => sanitize_text_field( wp_unslash( is_string( $_GET['q'] ?? null ) ? $_GET['q'] : '' ) ) );
 
 	foreach ( array( 'platform', 'privacy', 'category' ) as $name ) {
-		$slugs            = array_map( 'sanitize_title', array_filter( (array) ( $_GET[ $name ] ?? array() ), 'is_string' ) );
+		$slugs            = array_map( 'sanitize_title', array_filter( array_merge( (array) ( $_GET[ $name ] ?? array() ), (array) get_query_var( "app_$name" ) ), 'is_string' ) );
 		$filters[ $name ] = array_values( array_filter( array_unique( $slugs ), fn( $slug ) => term_exists( $slug, "app_$name" ) ) );
 	}
 

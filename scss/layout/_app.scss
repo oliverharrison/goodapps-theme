@@ -39,14 +39,25 @@ nav[aria-label="Breadcrumb"] {
   font-size: var(--text-card);
   font-weight: 600;
 
-  li {
-    padding-block: 0;
+  ul {
+    flex-wrap: wrap;
+    margin-left: 0;
   }
 
-  li + li::before {
-    content: "/";
-    margin-right: var(--space-2);
+  li {
+    padding: 0;
+  }
+
+  [aria-current] {
     color: var(--muted);
+  }
+
+  // After each link, so a second line on a phone doesn't start with a slash
+  li:not(:last-child)::after {
+    content: "/";
+    margin-inline: 0.5rem;
+    color: var(--muted);
+    font-weight: 400;
   }
 }
 
