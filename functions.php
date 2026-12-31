@@ -22,6 +22,9 @@ require get_theme_file_path( 'inc/forms.php' );
 /* Logo, icons and favicon */
 require get_theme_file_path( 'inc/images.php' );
 
+/* Descriptions and pictures for search engines and shared links */
+require get_theme_file_path( 'inc/sharing.php' );
+
 /* Menus */
 require get_theme_file_path( 'inc/menus.php' );
 
