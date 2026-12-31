@@ -18,7 +18,8 @@
 			},
 			"choices": {
 				"app": "Newest apps",
-				"post": "Latest reviews"
+				"review": "Latest reviews",
+				"post": "Latest blog posts"
 			},
 			"default_value": "app",
 			"return_format": "value",
@@ -54,7 +55,7 @@
 			"name": "link_text",
 			"aria-label": "",
 			"type": "text",
-			"instructions": "Goes to the guide or the reviews page. Leave it empty for no link.",
+			"instructions": "Goes to the guide, the reviews or the blog. Leave it empty for no link.",
 			"required": 0,
 			"conditional_logic": 0,
 			"wrapper": {
@@ -109,5 +110,5 @@
 	"active": true,
 	"description": "",
 	"show_in_rest": 0,
-	"modified": 1798558000
+	"modified": 1798725293
 }

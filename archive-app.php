@@ -4,14 +4,8 @@
  */
 
 $filters    = goodapps_filters();
-$categories = get_terms(
-	array(
-		'taxonomy' => 'app_category',
-		'orderby'  => 'count',
-		'order'    => 'DESC',
-	)
-);
-$categories = array_map( 'wp_specialchars_decode', array_column( $categories, 'name', 'slug' ) );
+$groups     = goodapps_category_groups();
+$categories = array_merge( array_column( $groups, 'name', 'slug' ), ...array_column( $groups, 'categories' ) );
 $privacy    = array_diff_key( array_map( fn( $label ) => $label[0], goodapps_privacy_labels() ), array( 'varies' => '' ) );
 $platforms  = get_terms( array( 'taxonomy' => 'app_platform', 'fields' => 'slugs' ) ); // Only the ones with apps
 $options    = array(
@@ -46,7 +40,7 @@ get_header();
 				goodapps_filter_group( 'platform', __( 'Platform', 'goodapps-guide' ), $options['platform'] );
 				goodapps_filter_group( 'privacy', __( 'Data collection', 'goodapps-guide' ), $options['privacy'] );
 				goodapps_filter_group( 'source', __( 'Source code', 'goodapps-guide' ), $options['source'] );
-				goodapps_filter_group( 'category', __( 'Category', 'goodapps-guide' ), $options['category'] );
+				goodapps_category_filter( $groups );
 				?>
 				<button><?php esc_html_e( 'Show apps', 'goodapps-guide' ); ?></button>
 			</details>

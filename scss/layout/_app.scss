@@ -291,10 +291,11 @@ dd {
 
   strong {
     display: block;
+    width: fit-content;
     color: var(--teal);
   }
 
-  a:hover strong {
-    text-decoration: underline;
+  a:is(:hover, :focus-visible) strong {
+    --line-drawn: 100%;
   }
 }

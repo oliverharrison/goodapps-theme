@@ -1,6 +1,7 @@
 <?php
-/* The newest apps or reviews. */
+/* The newest apps, reviews or blog posts. */
 $type  = get_field( 'show' ) ?: 'app';
+$more  = get_field( 'link_text' ) ? get_post_type_archive_link( $type ) : ''; // The blog has no address until it has a page
 $items = get_posts(
 	array(
 		'post_type'   => $type,
@@ -15,8 +16,8 @@ if ( ! $items ) {
 <section>
 	<header>
 		<h2><?php echo esc_html( get_field( 'heading' ) ); ?></h2>
-		<?php if ( get_field( 'link_text' ) ) { ?>
-			<a class="brushed" href="<?php echo esc_url( get_post_type_archive_link( $type ) ); ?>"><?php echo esc_html( get_field( 'link_text' ) ); ?></a>
+		<?php if ( $more ) { ?>
+			<a class="brushed" href="<?php echo esc_url( $more ); ?>"><?php echo esc_html( get_field( 'link_text' ) ); ?></a>
 		<?php } ?>
 	</header>
 	<?php goodapps_cards( $items, 'app' === $type ? 'app-card' : 'review-card' ); ?>

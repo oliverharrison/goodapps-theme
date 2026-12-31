@@ -1,9 +1,16 @@
 <?php
+/**
+ * A review or a blog post.
+ */
 get_header();
 the_post();
 
+$is_review = 'review' === get_post_type();
+$list      = get_post_type_archive_link( get_post_type() ); // The blog has none until it has a page
+$list_name = $is_review ? goodapps_list_page( 'reviews' )[0] : get_the_title( get_option( 'page_for_posts' ) );
+
 // The app this review is chosen on
-$apps = get_posts(
+$apps = ! $is_review ? array() : get_posts(
 	array(
 		'post_type'   => 'app',
 		'numberposts' => 1,
@@ -13,18 +20,21 @@ $apps = get_posts(
 );
 $others = get_posts(
 	array(
+		'post_type'    => get_post_type(),
 		'numberposts'  => 3,
 		'post__not_in' => array( get_the_ID() ),
 	)
 );
 ?>
 <main id="content" class="container">
-	<nav aria-label="<?php esc_attr_e( 'Breadcrumb', 'goodapps-guide' ); ?>">
-		<ul>
-			<li><a href="<?php echo esc_url( get_post_type_archive_link( 'post' ) ); ?>"><?php echo esc_html( goodapps_list_page( 'reviews' )[0] ); ?></a></li>
-			<li aria-current="page"><?php the_title(); ?></li>
-		</ul>
-	</nav>
+	<?php if ( $list ) { ?>
+		<nav aria-label="<?php esc_attr_e( 'Breadcrumb', 'goodapps-guide' ); ?>">
+			<ul>
+				<li><a href="<?php echo esc_url( $list ); ?>"><?php echo esc_html( $list_name ); ?></a></li>
+				<li aria-current="page"><?php the_title(); ?></li>
+			</ul>
+		</nav>
+	<?php } ?>
 
 	<header>
 		<div>
@@ -49,7 +59,7 @@ $others = get_posts(
 
 	<?php if ( $others ) { ?>
 		<section>
-			<h2><?php esc_html_e( 'More reviews', 'goodapps-guide' ); ?></h2>
+			<h2><?php $is_review ? esc_html_e( 'More reviews', 'goodapps-guide' ) : esc_html_e( 'More from the blog', 'goodapps-guide' ); ?></h2>
 			<?php goodapps_cards( $others, 'review-card' ); ?>
 		</section>
 	<?php } ?>

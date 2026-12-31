@@ -168,7 +168,7 @@ function pico_remove_admin_bar_wp_menu() {
 	$wp_admin_bar->remove_menu( 'wp-logo' );
 }
 
-/* Block editor: used for reviews and pages, and styled to match the site. Apps keep their form. */
+/* Block editor: used for reviews, blog posts and pages, and styled to match the site. Apps keep their form. */
 add_action( 'after_setup_theme', 'goodapps_editor_styles' );
 function goodapps_editor_styles() {
 	add_theme_support( 'editor-styles' );

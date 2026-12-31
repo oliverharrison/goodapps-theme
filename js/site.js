@@ -67,6 +67,26 @@ if (filters) {
   panel.open = wide.matches;
   wide.addEventListener('change', () => { panel.open = wide.matches; });
 
+  // A group and the categories inside it take turns: choosing one lets go of the other
+  const groups = [...filters.querySelectorAll('.group')].map((group) => ({
+    whole: group.querySelector('input'),
+    parts: [...group.querySelectorAll(':scope > details input')],
+  }));
+
+  function showPartly() {
+    groups.forEach(({ whole, parts }) => { whole.indeterminate = !whole.checked && parts.some((part) => part.checked); });
+  }
+
+  filters.addEventListener('change', ({ target }) => {
+    groups.forEach(({ whole, parts }) => {
+      if (target === whole && whole.checked) parts.forEach((part) => { part.checked = false; });
+      if (parts.includes(target) && target.checked) whole.checked = false;
+    });
+    showPartly();
+  });
+  showPartly();
+  addEventListener('pageshow', showPartly); // coming back with the Back button
+
   document.addEventListener('change', (event) => {
     const isSort = event.target.name === 'sort';
     if (isSort || (event.target.form === filters && event.target.type === 'checkbox' && wide.matches)) {
@@ -345,11 +365,11 @@ document.querySelectorAll('.cards article, main > header:has(> img)').forEach((h
 
 // Deal the cards onto the page as they scroll into view, one after another and each a
 // little differently. Any card already on screen before this runs is left where it is.
-// Not after filtering or sorting, when people just want to see the results.
-if (!stillness.matches && !location.search) {
+// After filtering or sorting, the first screenful is there straight away.
+if (!stillness.matches) {
   const deals = new Map();
   const between = (low, high) => low + Math.random() * (high - low);
-  const painted = performance.getEntriesByType('paint').length > 0;
+  const ready = location.search || performance.getEntriesByType('paint').length > 0;
 
   const dealing = new IntersectionObserver((entries) => {
     let turn = 0;
@@ -363,7 +383,7 @@ if (!stillness.matches && !location.search) {
   }, { rootMargin: '0px 0px -8% 0px' });
 
   document.querySelectorAll('.cards > li').forEach((card) => {
-    if (painted && card.getBoundingClientRect().top < innerHeight) return;
+    if (ready && card.getBoundingClientRect().top < innerHeight) return;
     const side = Math.random() < 0.5 ? -1 : 1;
     const deal = card.animate([
       { transform: `translate(${side * between(4, 16)}px, ${between(36, 64)}px) rotate(${side * between(0.8, 2.6)}deg)` },

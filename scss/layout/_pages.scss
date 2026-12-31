@@ -29,6 +29,7 @@ main > header svg + h1 {
 
 h1 em {
   position: relative;
+  isolation: isolate;
   color: var(--teal);
   white-space: nowrap;
 
@@ -36,6 +37,7 @@ h1 em {
     content: "";
     position: absolute;
     inset: auto -0.02em -0.12em;
+    z-index: -1; // behind the tail of the p
     height: 0.26em;
     background: var(--coral);
     mask: url("../images/underline.svg") center / 100% 100% no-repeat;
@@ -153,9 +155,4 @@ main > header:has(> #songbird) {
 form fieldset label {
   display: inline-block;
   margin-right: var(--space-3);
-}
-
-#filters fieldset label {
-  display: block;
-  margin-right: 0;
 }

@@ -61,6 +61,37 @@ a.brushed {
   }
 }
 
+// Links without a line get one drawn from left to right when they're pointed at.
+// The menus, breadcrumbs, and "Get the app".
+nav li a,
+#get strong {
+  --line-drawn: 0%;
+
+  background: linear-gradient(currentcolor, currentcolor) 0 100% / var(--line-drawn) 0.1rem no-repeat content-box;
+  text-decoration: none;
+  transition: background-size 0.3s ease-out, color 0.2s;
+}
+
+nav li a:is(:hover, :focus-visible) {
+  --line-drawn: 100%;
+}
+
+// Links in text always have a line, which is drawn again
+:is(.prose, p, dd) a:not([role], [class], [data-open-source]) {
+  background: linear-gradient(currentcolor, currentcolor) 0 100% / 100% 0.08rem no-repeat;
+  text-decoration: none;
+
+  &:is(:hover, :focus-visible) {
+    animation: redraw-line 0.45s ease-out;
+  }
+}
+
+@keyframes redraw-line {
+  from {
+    background-size: 0% 0.08rem;
+  }
+}
+
 // Brushed underlines are drawn from left to right
 @keyframes draw {
   from {
