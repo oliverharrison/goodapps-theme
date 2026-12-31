@@ -57,7 +57,14 @@
 				"songbird": "Songbird and sun",
 				"bird": "Bird",
 				"sprig": "Sprig",
-				"sun": "Sun"
+				"sun": "Sun",
+				"birdhouse": "Birdhouse",
+				"nest": "Nest",
+				"feather": "Feather",
+				"acorn": "Acorn",
+				"mushroom": "Mushroom",
+				"snail": "Snail",
+				"magnifier": "Magnifying glass"
 			},
 			"default_value": false,
 			"return_format": "value",
@@ -86,5 +93,5 @@
 	"active": true,
 	"description": "",
 	"show_in_rest": 0,
-	"modified": 1798558000
+	"modified": 1798729200
 }
