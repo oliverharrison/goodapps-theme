@@ -10,7 +10,7 @@ main > header,
   display: grid;
   align-items: center;
   gap: var(--space-3) var(--space-6);
-  padding: clamp(var(--space-4), 5vw, var(--space-8)) clamp(var(--space-3), 5vw, var(--space-8));
+  padding: clamp(var(--space-6), 5vw, var(--space-8)) clamp(var(--space-3), 5vw, var(--space-8));
 
   &::before {
     content: "";

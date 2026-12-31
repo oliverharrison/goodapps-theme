@@ -41,6 +41,7 @@ $summarised = array_filter( array_column( $policies, 3 ) );
 			<?php if ( $category ) { ?>
 				<li><a href="<?php echo esc_url( get_term_link( $category ) ); ?>"><?php echo $category->name; ?></a></li>
 			<?php } ?>
+			<li aria-current="page"><?php the_title(); ?></li>
 		</ul>
 	</nav>
 
