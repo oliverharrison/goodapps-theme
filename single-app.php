@@ -67,7 +67,7 @@ $summarised = array_filter( array_column( $policies, 3 ) );
 					<h2><?php esc_html_e( 'A look inside', 'goodapps-guide' ); ?></h2>
 					<ul class="screenshots" tabindex="0" aria-label="<?php esc_attr_e( 'Screenshots', 'goodapps-guide' ); ?>">
 						<?php foreach ( $screenshots as $image ) { ?>
-							<li><a href="<?php echo esc_url( $image['url'] ); ?>"><?php echo wp_get_attachment_image( $image['ID'], 'medium_large' ); ?></a></li>
+							<li<?php echo $image['width'] > $image['height'] ? ' class="wide"' : ''; ?>><a href="<?php echo esc_url( $image['url'] ); ?>"><?php echo wp_get_attachment_image( $image['ID'], 'medium_large' ); ?></a></li>
 						<?php } ?>
 					</ul>
 				</section>

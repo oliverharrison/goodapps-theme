@@ -8,7 +8,15 @@
   *::before,
   *::after {
     animation: none !important;
-    transition: none !important;
+  }
+
+  // The lightbox needs its short fade to know when it has opened or closed
+  :not(.pswp, .pswp *) {
+    &,
+    &::before,
+    &::after {
+      transition: none !important;
+    }
   }
 
   // Things that move when they're pointed at. Cards still get a deeper shadow.
@@ -25,6 +33,10 @@
 
   a[rel="home"] {
     --level: 0deg !important;
+  }
+
+  .screenshots {
+    --lift: 0rem !important;
   }
 }
 

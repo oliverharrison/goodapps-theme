@@ -37,6 +37,11 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+// Screenshots slide from one to the next in the lightbox plugin, unless animations are off
+document.querySelector('.screenshots')?.addEventListener('click', () => {
+  if (window.lbwpsOptions) lbwpsOptions.desktop_slider = stillness.matches ? '0' : '1';
+});
+
 // Push each card away from the side the mouse comes in from. The further from the
 // middle it's pushed, the more it turns, up to a degree, like a card on a table.
 document.querySelectorAll('.cards > li').forEach((card) => {

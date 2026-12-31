@@ -96,3 +96,11 @@ function goodapps_favicon() {
 		esc_url( get_theme_file_uri( 'images/apple-touch-icon.png' ) )
 	);
 }
+
+/**
+ * Screenshots open larger with the Lightbox with PhotoSwipe plugin.
+ * Only load it on app pages that have some. scss/components/_lightbox.scss styles it.
+ */
+add_filter( 'lbwps_enabled', function() {
+	return is_singular( 'app' ) && get_field( 'screenshots' );
+} );
