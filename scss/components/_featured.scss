@@ -5,6 +5,20 @@
   A wide card with screenshots on coloured paper. It fans out and is dealt in
   like the cards around it. The slim one above the guide is a single link.
   ====================== */
+// The sheet's pieces can show faint seams when a card tilts, so there's plain paper under them
+@mixin under-sheet {
+  background: linear-gradient(var(--sheet-fill) 0 0) center / calc(100% - 1rem) calc(100% - 1rem) no-repeat;
+}
+
+.cards > .feature,
+.strip {
+  --sheet-fill: #fffdf7;
+
+  [data-theme="dark"] & {
+    --sheet-fill: #1e554c;
+  }
+}
+
 .cards > .feature {
   grid-column: 1 / -1;
 
@@ -12,12 +26,12 @@
   article::after {
     border: 1px solid transparent;
     border-image: var(--card-sheet) 30 fill / 1.5rem;
-    background: none;
+    @include under-sheet;
   }
 
   article:has(h3 a:focus-visible)::after {
     border-image-source: var(--sheet-focus);
-    background: none;
+    @include under-sheet;
   }
 
   header strong {
@@ -132,7 +146,7 @@
   padding: var(--space-2) var(--space-3);
   border: 1px solid transparent;
   border-image: var(--sheet) 30 fill / 1.5rem;
-  background: none;
+  @include under-sheet;
   color: var(--text);
   font-size: var(--text-card);
   line-height: 1.4rem;
