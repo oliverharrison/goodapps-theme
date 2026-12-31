@@ -1,0 +1,74 @@
+{
+	"key": "group_featured_category",
+	"title": "Featured app",
+	"fields": [
+		{
+			"key": "field_category_feature_app",
+			"label": "Featured app",
+			"name": "feature_app",
+			"aria-label": "",
+			"type": "post_object",
+			"instructions": "A wide card in the middle of this category’s apps. It appears once the category has six apps.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"post_type": [
+				"app"
+			],
+			"post_status": [
+				"publish"
+			],
+			"taxonomy": "",
+			"return_format": "id",
+			"multiple": 0,
+			"allow_null": 1,
+			"allow_in_bindings": 0,
+			"bidirectional": 0,
+			"ui": 1,
+			"bidirectional_target": []
+		},
+		{
+			"key": "field_category_feature_note",
+			"label": "Why you picked it",
+			"name": "feature_note",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "Leave it empty to use the app’s tagline.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": "",
+			"placeholder": "",
+			"prepend": "",
+			"append": ""
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "taxonomy",
+				"operator": "==",
+				"value": "app_category"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "normal",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "",
+	"show_in_rest": 0,
+	"modified": 1798728600
+}

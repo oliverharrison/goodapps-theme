@@ -32,6 +32,8 @@ get_header();
 		<?php echo goodapps_illustration( 'bird', 270 ); ?>
 	</header>
 
+	<?php goodapps_guide_strip(); ?>
+
 	<div class="with-sidebar">
 		<form id="filters" action="<?php echo esc_url( get_post_type_archive_link( 'app' ) ); ?>">
 			<details>
@@ -80,7 +82,11 @@ get_header();
 			<?php if ( have_posts() ) { ?>
 				<ul class="cards">
 					<?php
+					$feature = goodapps_guide_feature();
 					while ( have_posts() ) {
+						if ( $feature && $feature[2] === $wp_query->current_post + 1 ) {
+							goodapps_feature_card( $feature[0], $feature[1] );
+						}
 						the_post();
 						get_template_part( 'parts/app-card' );
 					}
