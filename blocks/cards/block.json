@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "goodapps/cards",
 	"title": "Cards",
-	"description": "The newest apps or reviews, with a heading and a link.",
+	"description": "The newest apps, reviews or blog posts, with a heading and a link.",
 	"category": "theme",
 	"icon": "grid-view",
 	"textdomain": "goodapps-guide",

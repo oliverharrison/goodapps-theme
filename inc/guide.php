@@ -47,8 +47,8 @@ function goodapps_list_page( $slug ) {
 	return $pages[ $slug ] = $text;
 }
 
-/* Call it "The guide" in the browser tab too. */
-add_filter( 'post_type_archive_title', fn( $title, $type ) => 'app' === $type ? goodapps_list_page( 'apps' )[0] : $title, 10, 2 );
+/* Use those titles in the browser tab too. */
+add_filter( 'post_type_archive_title', fn( $title, $type ) => in_array( $type, array( 'app', 'review' ), true ) ? goodapps_list_page( $type . 's' )[0] : $title, 10, 2 );
 
 add_action( 'pre_get_posts', 'goodapps_filter_apps' );
 function goodapps_filter_apps( $query ) {

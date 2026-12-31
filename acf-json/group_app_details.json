@@ -434,7 +434,7 @@
             "name": "review",
             "type": "post_object",
             "post_type": [
-                "post"
+                "review"
             ],
             "allow_null": 1,
             "return_format": "id",
@@ -474,5 +474,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1798670000
+    "modified": 1798725293
 }

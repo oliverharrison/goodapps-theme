@@ -1,16 +1,18 @@
 <?php
 /**
- * The reviews page, plus any other list of posts, such as search results.
+ * The reviews page and the blog, plus any other list of posts, such as search results.
  */
 get_header();
 ?>
 <main id="content" class="container">
 	<header>
 		<div>
-			<?php if ( is_home() ) { ?>
+			<?php if ( is_post_type_archive( 'review' ) ) { ?>
 				<?php echo goodapps_icon( 'review', 56 ); ?>
 				<h1><?php echo esc_html( goodapps_list_page( 'reviews' )[0] ); ?></h1>
 				<p><?php echo esc_html( goodapps_list_page( 'reviews' )[1] ); ?></p>
+			<?php } elseif ( is_home() ) { ?>
+				<h1><?php echo esc_html( single_post_title( '', false ) ?: __( 'Blog', 'goodapps-guide' ) ); ?></h1>
 			<?php } elseif ( is_search() ) { ?>
 				<h1><?php esc_html_e( 'Search results', 'goodapps-guide' ); ?></h1>
 				<p><?php /* translators: %s: the words searched for */ printf( esc_html__( 'For “%s”', 'goodapps-guide' ), get_search_query() ); ?></p>

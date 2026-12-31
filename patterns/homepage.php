@@ -32,7 +32,7 @@
 <!-- wp:goodapps/labels {"name": "goodapps/labels", "data": {"layout": "grid", "_layout": "field_block_labels_layout"}, "mode": "preview"} /--></section>
 <!-- /wp:group -->
 
-<!-- wp:goodapps/cards {"name": "goodapps/cards", "data": {"show": "post", "_show": "field_block_cards_show", "heading": <?php echo goodapps_block_text( __( 'Latest reviews', 'goodapps-guide' ) ); ?>, "_heading": "field_block_cards_heading", "link_text": <?php echo goodapps_block_text( __( 'All reviews', 'goodapps-guide' ) ); ?>, "_link_text": "field_block_cards_link", "count": "3", "_count": "field_block_cards_count"}, "mode": "preview"} /-->
+<!-- wp:goodapps/cards {"name": "goodapps/cards", "data": {"show": "review", "_show": "field_block_cards_show", "heading": <?php echo goodapps_block_text( __( 'Latest reviews', 'goodapps-guide' ) ); ?>, "_heading": "field_block_cards_heading", "link_text": <?php echo goodapps_block_text( __( 'All reviews', 'goodapps-guide' ) ); ?>, "_link_text": "field_block_cards_link", "count": "3", "_count": "field_block_cards_count"}, "mode": "preview"} /-->
 
 <!-- wp:goodapps/paper {"name": "goodapps/paper", "data": {"icon": "suggest", "_icon": "field_block_paper_icon", "illustration": "sprig", "_illustration": "field_block_paper_illustration"}, "mode": "preview"} -->
 <!-- wp:heading -->
