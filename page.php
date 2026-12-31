@@ -14,7 +14,7 @@ the_post();
 					<p><?php echo esc_html( get_the_excerpt() ); ?></p>
 				<?php } ?>
 			</div>
-			<?php echo is_page( 'about' ) ? goodapps_illustration( 'bird', 250 ) : goodapps_illustration( 'sprig', 250 ); ?>
+			<?php echo goodapps_page_illustration(); ?>
 		</header>
 	<?php } ?>
 

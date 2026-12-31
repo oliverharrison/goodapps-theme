@@ -44,7 +44,7 @@ $others = get_posts(
 			<?php } ?>
 			<small><?php echo goodapps_icon( 'review', 24 ); ?> <time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time></small>
 		</div>
-		<?php echo goodapps_illustration( 'sprig', 250 ); ?>
+		<?php echo goodapps_page_illustration(); ?>
 	</header>
 
 	<div class="with-aside">

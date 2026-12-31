@@ -20,7 +20,7 @@ get_header();
 				<h1><?php echo wp_kses_post( preg_replace( '/^[^:]+: /', '', get_the_archive_title() ) ); ?></h1>
 			<?php } ?>
 		</div>
-		<?php echo goodapps_illustration( 'sun', 180 ); ?>
+		<?php echo is_post_type_archive( 'review' ) ? goodapps_illustration( 'feather', 180 ) : goodapps_illustration( 'sun', 180 ); ?>
 	</header>
 
 	<section aria-label="<?php esc_attr_e( 'Results', 'goodapps-guide' ); ?>">
