@@ -1,0 +1,68 @@
+/* ======================
+  LIGHTBOX
+  The site's colours for the Lightbox with PhotoSwipe plugin.
+  It's always dark green, so any screenshot stands out.
+  ====================== */
+:root .pswp {
+  --pswp-bg: #0b2a26;
+  --pswp-placeholder-bg: #17493f;
+  --pswp-icon-color: #fbf4e8;
+  --pswp-icon-color-secondary: #0b2a26;
+  --pswp-icon-stroke-color: #0b2a26;
+}
+
+// Pico would lay the slides out as a row of buttons, and fill the real buttons in
+:root .pswp__item[role="group"] {
+  display: block;
+  position: absolute;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  &[aria-hidden="true"] {
+    pointer-events: none;
+  }
+
+  > .pswp__zoom-wrap {
+    position: absolute;
+    margin: 0;
+  }
+}
+
+:root .pswp .pswp__button {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.pswp__img {
+  border-radius: 0.8rem;
+}
+
+// The page behind stays put
+html:has(.pswp--open) {
+  overflow: hidden;
+}
+
+.pswp__counter {
+  font-size: var(--text-card) !important;
+  text-shadow: none !important;
+}
+
+.pswp__button:focus-visible {
+  outline: 3px solid #ffc24d !important;
+  outline-offset: -6px;
+  border-radius: 0.8rem;
+}
+
+// The screenshot rises into place, as if lifted off the page
+.pswp--open .pswp__scroll-wrap {
+  animation: lift-out 0.45s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+@keyframes lift-out {
+  from {
+    translate: 0 2.5rem;
+    scale: 0.94;
+  }
+}
