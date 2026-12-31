@@ -26,6 +26,10 @@
   a[rel="home"] {
     --level: 0deg !important;
   }
+
+  .screenshots {
+    --lift: 0rem !important;
+  }
 }
 
 [data-motion="reduce"] {
