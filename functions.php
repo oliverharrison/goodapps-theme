@@ -13,6 +13,9 @@ require get_theme_file_path( 'inc/guide.php' );
 /* Featured apps */
 require get_theme_file_path( 'inc/featured.php' );
 
+/* What's still to review, on the Apps screen */
+require get_theme_file_path( 'inc/review-list.php' );
+
 /* Hearts from visitors */
 require get_theme_file_path( 'inc/loves.php' );
 
