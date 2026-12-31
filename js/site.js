@@ -67,6 +67,25 @@ if (filters) {
   panel.open = wide.matches;
   wide.addEventListener('change', () => { panel.open = wide.matches; });
 
+  // A group and the categories inside it take turns: choosing one lets go of the other
+  const groups = [...filters.querySelectorAll('.group')].map((group) => ({
+    whole: group.querySelector('input'),
+    parts: [...group.querySelectorAll(':scope > details input')],
+  }));
+
+  function showPartly() {
+    groups.forEach(({ whole, parts }) => { whole.indeterminate = !whole.checked && parts.some((part) => part.checked); });
+  }
+
+  filters.addEventListener('change', ({ target }) => {
+    groups.forEach(({ whole, parts }) => {
+      if (target === whole && whole.checked) parts.forEach((part) => { part.checked = false; });
+      if (parts.includes(target) && target.checked) whole.checked = false;
+    });
+    showPartly();
+  });
+  addEventListener('pageshow', showPartly);
+
   document.addEventListener('change', (event) => {
     const isSort = event.target.name === 'sort';
     if (isSort || (event.target.form === filters && event.target.type === 'checkbox' && wide.matches)) {

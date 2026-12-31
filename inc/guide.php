@@ -141,26 +141,81 @@ function goodapps_url_without( $name, $value = null ) {
 	return add_query_arg( urlencode_deep( array_filter( $filters ) ), get_post_type_archive_link( 'app' ) );
 }
 
-/* A group of checkboxes for one filter. Long groups tuck the rest away. */
-function goodapps_filter_group( $name, $legend, $options, $show = 6 ) {
-	$chosen = goodapps_filters()[ $name ];
-	$boxes  = array();
+/* One checkbox in the filters. */
+function goodapps_filter_box( $name, $slug, $label ) {
+	return sprintf(
+		'<label><input type="checkbox" name="%s[]" value="%s"%s> %s</label>',
+		esc_attr( $name ),
+		esc_attr( $slug ),
+		checked( in_array( (string) $slug, goodapps_filters()[ $name ], true ), true, false ),
+		esc_html( $label )
+	);
+}
 
+/* A set of checkboxes for one filter. */
+function goodapps_filter_group( $name, $legend, $options ) {
+	echo '<fieldset><legend>', esc_html( $legend ), '</legend>';
 	foreach ( $options as $slug => $label ) {
-		$boxes[] = sprintf(
-			'<label><input type="checkbox" name="%s[]" value="%s"%s> %s</label>',
-			esc_attr( $name ),
-			esc_attr( $slug ),
-			checked( in_array( $slug, $chosen, true ), true, false ),
-			esc_html( $label )
-		);
+		echo goodapps_filter_box( $name, $slug, $label );
 	}
+	echo '</fieldset>';
+}
 
-	echo '<fieldset><legend>', esc_html( $legend ), '</legend>', implode( '', array_slice( $boxes, 0, $show ) );
-	if ( count( $boxes ) > $show ) {
-		$open = array_intersect( array_slice( array_keys( $options ), $show ), $chosen );
-		/* translators: %d: number of choices */
-		printf( '<details%s><summary>%s</summary>%s</details>', $open ? ' open' : '', esc_html( sprintf( __( 'Show all %d', 'goodapps-guide' ), count( $boxes ) ) ), implode( '', array_slice( $boxes, $show ) ) );
+/**
+ * The categories that have apps, inside their groups, with the fullest first. A group is a
+ * category with others under it (Apps > Categories > Parent Category).
+ */
+function goodapps_category_groups() {
+	$terms = get_terms(
+		array(
+			'taxonomy' => 'app_category',
+			'orderby'  => 'count',
+			'order'    => 'DESC',
+		)
+	);
+
+	$groups = array();
+	foreach ( $terms as $term ) {
+		if ( ! $term->parent ) {
+			$groups[ $term->term_id ] = array(
+				'slug'       => $term->slug,
+				'name'       => wp_specialchars_decode( $term->name ),
+				'apps'       => $term->count,
+				'categories' => array(),
+			);
+		}
+	}
+	foreach ( $terms as $term ) {
+		if ( isset( $groups[ $term->parent ] ) ) {
+			$groups[ $term->parent ]['categories'][ $term->slug ] = wp_specialchars_decode( $term->name );
+			$groups[ $term->parent ]['apps']                     += $term->count;
+		}
+	}
+	usort( $groups, fn( $a, $b ) => $b['apps'] <=> $a['apps'] );
+	return $groups;
+}
+
+/* The category filter. Each group can be chosen whole, or opened to choose from inside it. */
+function goodapps_category_filter( $groups ) {
+	echo '<fieldset><legend>', esc_html__( 'Category', 'goodapps-guide' ), '</legend>';
+	foreach ( $groups as $group ) {
+		$whole = goodapps_filter_box( 'category', $group['slug'], $group['name'] );
+		if ( ! $group['categories'] ) {
+			echo $whole;
+			continue;
+		}
+		$boxes = '';
+		foreach ( $group['categories'] as $slug => $name ) {
+			$boxes .= goodapps_filter_box( 'category', $slug, $name );
+		}
+		printf(
+			'<div class="group">%s<details%s><summary aria-label="%s"></summary>%s</details></div>',
+			$whole,
+			array_intersect( array_keys( $group['categories'] ), goodapps_filters()['category'] ) ? ' open' : '',
+			/* translators: %s: a group of categories */
+			esc_attr( sprintf( __( 'Categories in %s', 'goodapps-guide' ), $group['name'] ) ),
+			$boxes
+		);
 	}
 	echo '</fieldset>';
 }
