@@ -10,6 +10,9 @@ require get_theme_file_path( 'inc/apps.php' );
 require get_theme_file_path( 'inc/app-data.php' );
 require get_theme_file_path( 'inc/guide.php' );
 
+/* Featured apps */
+require get_theme_file_path( 'inc/featured.php' );
+
 /* Hearts from visitors */
 require get_theme_file_path( 'inc/loves.php' );
 
